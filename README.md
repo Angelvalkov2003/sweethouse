@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sweet House – Розовата къща
 
-## Getting Started
+Сайтът на сладкарница и кафе Sweet House в Стамболийски: меню, торти по поръчка, детски събития, онлайн заявки и админ панел за собственика.
 
-First, run the development server:
+Технологии: Next.js 16 (App Router, TypeScript), Tailwind CSS v4, Supabase (база данни), Cloudinary (снимки), Resend (имейли), Vercel (хостинг).
+
+## Какво има в сайта
+
+| Страница | Адрес |
+| --- | --- |
+| Начало | `/` |
+| Меню | `/menu` |
+| Торти по поръчка + форма | `/torti-po-poruchka` |
+| Детски събития + запитване | `/sabitiya` |
+| За нас | `/za-nas` |
+| Контакти, карта, часове | `/kontakti` |
+| Моята поръчка (списък от менюто) | `/poruchka` |
+| Благодарим | `/poruchka/blagodarim` |
+| Поверителност | `/poveritelnost` |
+| Админ панел | `/admin` |
+
+Всяка заявка (от менюто, торта, събитие) се записва в базата и идва като имейл на `CONTACT_EMAIL`. Ако клиентът е оставил имейл, получава и потвърждение. Плащане онлайн няма – заявката е потвърдена, след като магазинът се обади.
+
+Сайтът работи и без Supabase: тогава показва данните от `src/config/site.ts`, а заявките идват само по имейл (с номер `SH-E…`). Админ панелът изисква Supabase.
+
+## Първо пускане на компютъра
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # после попълни стойностите
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Нужен е Node.js 20 или по-нов.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 1. Supabase (база данни)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Създай проект в [supabase.com](https://supabase.com) – регион **Frankfurt (eu-central-1)**.
+2. Отвори **SQL Editor**, постави цялото съдържание на `supabase/database.sql` и натисни **Run**.
+   - Файлът създава всички таблици, правила за достъп (RLS) и примерни данни.
+   - **Внимание:** пускането му отново изтрива всички данни и започва наново. Пусни го само веднъж, при първоначалната настройка.
+3. От **Project Settings → API** копирай в `.env.local`:
+   - `NEXT_PUBLIC_SUPABASE_URL` – Project URL
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` (или `NEXT_PUBLIC_SUPABASE_ANON_KEY`) – публичният ключ
+   - `SUPABASE_SERVICE_ROLE_KEY` – тайният ключ (никога не го слагай с `NEXT_PUBLIC_`)
 
-## Learn More
+Примерните продукти в менюто са маркирани като „пример“. Смени ги с истинските от админ панела → Меню. Докато има примерни, на таблото стои напомняне.
 
-To learn more about Next.js, take a look at the following resources:
+## 2. Админ панел
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Адрес: `/admin`
+- Паролата е в `ADMIN_PASSWORD` в `.env.local` (и във Vercel).
+- `ADMIN_SESSION_SECRET` е случаен низ от поне 32 символа. Нов се прави така:
+  ```bash
+  node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+  ```
+- След 5 грешни опита за 15 минути входът се заключва временно.
+- Ако смениш паролата или тайната, всички влезли сесии излизат.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+От панела се управляват заявките, менюто и категориите (с подреждане чрез влачене), събитията, галерията, често задаваните въпроси и настройките (промоция, приемане на заявки, работно време, контакти).
 
-## Deploy on Vercel
+## 3. Vercel (публикуване)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. В [vercel.com](https://vercel.com) → **Add New → Project** → импортирай GitHub репото `sweethouse`.
+2. В **Settings → Environment Variables** добави всички променливи от `.env.example` със стойностите от `.env.local`.
+3. Регионът е зададен във `vercel.json` (`fra1`, Франкфурт – най-близо до България и до базата).
+4. **Deploy.**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 4. След като има домейн
+
+1. Свържи домейна във Vercel (**Settings → Domains**).
+2. Смени `NEXT_PUBLIC_SITE_URL` на истинския адрес (напр. `https://sweethouse.bg`) и пусни нов deploy – от него зависят sitemap, споделянето в социалните мрежи и Google.
+3. **Resend:** добави домейна в [resend.com/domains](https://resend.com/domains) и копирай DNS записите при регистратора.
+4. След потвърждение смени `RESEND_FROM_EMAIL` на адрес от домейна, напр. `Sweet House <poruchki@sweethouse.bg>`.
+
+> Докато `RESEND_FROM_EMAIL` е `onboarding@resend.dev`, Resend доставя имейли **само до адреса на собственика на Resend акаунта**. Потвържденията до клиенти няма да стигат, докато не се потвърди домейн.
+
+`CONTACT_EMAIL` е адресът, на който идват заявките.
+
+## Снимки
+
+- Снимките на сайта са в `public/images/` (оптимизирани WebP).
+- Оригиналите стоят в `snimki/` (не са в git). След като добавиш нова снимка там, впиши я в `scripts/prepare-assets.mjs` и пусни:
+  ```bash
+  node scripts/prepare-assets.mjs
+  ```
+  Скриптът прави и иконите (favicon, иконата за телефон) от логото.
+- Снимките на продукти, категории и галерия се качват от админ панела в Cloudinary.
+
+## Какво трябва да провериш преди пускане
+
+- [ ] Истинското меню и цените (сега има примерни продукти).
+- [ ] Работното време, телефонът и адресът в админ → Настройки.
+- [ ] Страницата **Поверителност** (`/poveritelnost`) е чернова – прегледай я (по възможност с юрист).
+- [ ] Още снимки на продукти и на заведението.
+- [ ] Промоцията в лентата горе (админ → Настройки).
+
+## Команди
+
+```bash
+npm run dev     # локален сървър
+npm run build   # production build
+npm run lint    # проверка на кода
+npx tsc --noEmit
+```
+
+## Сигурност
+
+- Ключовете стоят само в `.env.local` (не е в git) и във Vercel. `.env.example` е шаблон с празни стойности.
+- `SUPABASE_SERVICE_ROLE_KEY`, `CLOUDINARY_URL`, `RESEND_API_KEY` и `ADMIN_*` се ползват само на сървъра.
+- Ако ключ попадне в git или някъде публично – смени го веднага в съответната услуга.

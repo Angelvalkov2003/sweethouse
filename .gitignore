@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# keep the env template
+!.env.example
+
+# project prompt (contains keys) and raw photo originals
+sweethouse-claude-code-prompt.md
+PROMPT.md
+/snimki/
+
+# local tooling output
+/.playwright-mcp/
+/screenshots/
+
+# Claude local settings
+/.claude/settings.local.json

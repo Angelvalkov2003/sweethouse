@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Sweet House design tokens. The default Tailwind palette is removed:
+   only the brand colours exist. See docs/design-plan.md.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-petal: #f1dfdd;
+  --color-blush: #eeaac3;
+  --color-rose: #d86587;
+  --color-wine: #76172d;
+  --color-plum: #4a202a;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--font-yeseva), "Times New Roman", serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
+
+  --text-display: clamp(2.75rem, 5.6vw + 1rem, 5rem);
+  --text-display--line-height: 1.05;
+  --text-h2: clamp(2rem, 2.6vw + 1.2rem, 3.25rem);
+  --text-h2--line-height: 1.1;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.25;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+
+  --radius-ui: 4px;
+
+  --shadow-sticker: 0 6px 16px -6px rgb(74 32 42 / 0.18);
+
+  --container-site: 75rem;
+
+  --animate-arch-open: arch-open 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise: rise 450ms ease-out 850ms both;
+
+  @keyframes arch-open {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-petal);
+    color: var(--color-plum);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-feature-settings: "locl";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (min-width: 768px) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-wine);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-plum);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  /* Body link: wine, underlined, thicker on hover. */
+  .link {
+    color: var(--color-wine);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness 120ms;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Boiserie panel: two thin rose lines, like the wall mouldings. */
+  .panel {
+    position: relative;
+    border: 1px solid var(--color-rose);
+    padding: 1.75rem;
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid var(--color-rose);
+    pointer-events: none;
+  }
+  @media (min-width: 768px) {
+    .panel {
+      padding: 2.5rem;
+    }
+  }
+
+  /* Cornice divider: a double line like the dado rail. */
+  .cornice {
+    height: 6px;
+    border-top: 1px solid var(--color-rose);
+    border-bottom: 1px solid var(--color-rose);
+  }
+
+  /* The arch: semicircle on top (huge radius is clamped to half the width). */
+  .arch {
+    border-radius: 9999px 9999px 0 0;
+    overflow: hidden;
+  }
+  .arch-frame {
+    border-radius: 9999px 9999px 0 0;
+    border: 1px solid var(--color-rose);
+    padding: 6px;
+  }
+  .arch-frame > .arch-frame-inner {
+    border-radius: 9999px 9999px 0 0;
+    border: 1px solid var(--color-wine);
+    padding: 6px;
+  }
+
+  /* Dotted leader between a menu item name and price. */
+  .leader {
+    flex: 1 1 auto;
+    min-width: 1.5rem;
+    border-bottom: 2px dotted var(--color-rose);
+    transform: translateY(-0.35em);
+  }
+
+  .prose-sweet p + p {
+    margin-top: 1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-promo-dismissed] .promo-bar {
+  display: none;
+}
