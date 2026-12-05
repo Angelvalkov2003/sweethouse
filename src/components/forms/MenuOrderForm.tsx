@@ -23,6 +23,7 @@ function mailtoHref(items: CartItem[], email: string) {
 export function MenuOrderForm({ settings }: { settings: FormSettings }) {
   const items = useCart();
   const { total, hasUnpriced } = cartTotalCents(items);
+  const allUnpriced = items.length > 0 && items.every((i) => i.price_cents === null);
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: { pickupDate: "", pickupTime: "", name: "", phone: "", email: "", note: "", consent: false, website: "" },
@@ -95,11 +96,17 @@ export function MenuOrderForm({ settings }: { settings: FormSettings }) {
           ))}
         </ul>
         <div className="mt-2 border-t border-rose pt-4">
-          <p className="flex items-baseline justify-between gap-4 text-lg">
-            <span>Ориентировъчно</span>
-            <span className="font-semibold tabular-nums">{formatPrice(total)}</span>
-          </p>
-          {hasUnpriced && <p className="mt-1 text-small">Някои продукти са с цена при запитване – ще ти я кажем по телефона.</p>}
+          {allUnpriced ? (
+            <p className="text-lg">Цената е при запитване – ще ти я кажем по телефона.</p>
+          ) : (
+            <>
+              <p className="flex items-baseline justify-between gap-4 text-lg">
+                <span>Ориентировъчно</span>
+                <span className="font-semibold tabular-nums">{formatPrice(total)}</span>
+              </p>
+              {hasUnpriced && <p className="mt-1 text-small">Някои продукти са с цена при запитване – ще ти я кажем по телефона.</p>}
+            </>
+          )}
           <p className="mt-1 text-small">Крайната сума потвърждаваме при обаждането.</p>
         </div>
         <p className="mt-6 text-small">
