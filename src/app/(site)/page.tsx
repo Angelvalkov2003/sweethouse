@@ -93,22 +93,14 @@ export default async function HomePage() {
 
       {/* 4. Custom cakes */}
       <Section cornice labelledBy="cakes-heading">
-        <Container className="grid items-start gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-          <Photo
-            src={PHOTOS.tortaZaiche.src}
-            alt={PHOTOS.tortaZaiche.alt}
-            sizes="(min-width: 768px) 40vw, 90vw"
-            framed
-            reveal
-            className="mx-auto w-full max-w-[26rem]"
-          />
+        <Container className="grid items-center gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
           <div>
             <SectionHeading
               id="cakes-heading"
               title="Кажи ни повода&nbsp;– тортата е наша грижа."
               intro="Рожден ден, детски празник или друг специален повод. Изпрати идея, снимка или само възрастта на рожденика – останалото ще уточним заедно."
             />
-            <div className="panel mt-10" {...reveal("right", 150)}>
+            <div className="panel mt-10" {...reveal("left", 150)}>
               <OrderSteps />
             </div>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4" {...reveal("up", 250)}>
@@ -118,13 +110,21 @@ export default async function HomePage() {
               </ButtonLink>
             </div>
           </div>
+          <Photo
+            src={PHOTOS.tortaZaiche.src}
+            alt={PHOTOS.tortaZaiche.alt}
+            sizes="(min-width: 768px) 40vw, 90vw"
+            framed
+            reveal={150}
+            className="mx-auto w-full max-w-[26rem]"
+          />
         </Container>
       </Section>
 
       {/* 5. Birthdays & workshops */}
       <Section tone="petal" labelledBy="events-heading">
-        <Container className="grid items-center gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
-          <div>
+        <Container className="grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+          <div className="md:order-2">
             <SectionHeading
               id="events-heading"
               title="Рожден ден с торта, свещички и много смях."
@@ -142,7 +142,7 @@ export default async function HomePage() {
             alt={PHOTOS.interiorDivani.alt}
             sizes="(min-width: 768px) 36vw, 90vw"
             reveal={150}
-            className="mx-auto w-full max-w-[24rem]"
+            className="mx-auto w-full max-w-[24rem] md:order-1"
           />
         </Container>
       </Section>

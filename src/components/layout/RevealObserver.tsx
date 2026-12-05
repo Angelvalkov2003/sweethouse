@@ -21,7 +21,8 @@ export function RevealObserver() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (!e.isIntersecting) continue;
+          // Reveal when in view, or when already scrolled past (page opened lower down).
+          if (!e.isIntersecting && e.boundingClientRect.bottom > 0) continue;
           (e.target as HTMLElement).dataset.revealed = "";
           io.unobserve(e.target);
         }
