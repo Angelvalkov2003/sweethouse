@@ -8,6 +8,8 @@ import { Header } from "./Header";
 import { MobileBar } from "./MobileBar";
 import { PromoBar } from "./PromoBar";
 import { promoScript } from "./promo-script";
+import { RevealObserver } from "./RevealObserver";
+import { REVEAL_SCRIPT } from "@/lib/reveal";
 
 /** Header, promo strip, footer and mobile bar around every public page. */
 export async function SiteChrome({ children }: { children: ReactNode }) {
@@ -41,6 +43,7 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
 
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
       {promo && <script dangerouslySetInnerHTML={{ __html: promoScript(promoKey) }} />}
       <a
         href="#main"
@@ -55,6 +58,7 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
       </main>
       <Footer settings={settings} />
       <MobileBar phone={settings.phone} />
+      <RevealObserver />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

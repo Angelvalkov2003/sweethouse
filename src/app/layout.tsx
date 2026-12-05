@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="bg" className={`${yeseva.variable} ${onest.variable}`}>
+    <html lang="bg" className={`${yeseva.variable} ${onest.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh bg-petal text-plum">
         {children}
         <Analytics />

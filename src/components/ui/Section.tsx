@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { reveal } from "@/lib/reveal";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-site px-5 sm:px-8 ${className}`}>{children}</div>;
@@ -24,7 +25,7 @@ export function Section({ id, children, className = "", tone = "petal", cornice 
     >
       {cornice && (
         <Container>
-          <div className="cornice" aria-hidden="true" />
+          <div className="cornice origin-left" aria-hidden="true" {...reveal("line")} />
         </Container>
       )}
       <div className="py-24 md:py-36">{children}</div>
@@ -45,10 +46,14 @@ export function SectionHeading({
 }) {
   return (
     <div className={`max-w-[40rem] ${className}`}>
-      <h2 id={id} className="text-h2">
+      <h2 id={id} className="text-h2" {...reveal("up")}>
         {title}
       </h2>
-      {intro && <p className="mt-5 max-w-[60ch] leading-relaxed text-plum/85">{intro}</p>}
+      {intro && (
+        <p className="mt-5 max-w-[60ch] leading-relaxed text-plum/85" {...reveal("up", 150)}>
+          {intro}
+        </p>
+      )}
     </div>
   );
 }

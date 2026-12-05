@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS, SITE } from "@/config/site";
 import { getGallery, getHomeCategories, getSettings } from "@/lib/data/public";
+import { reveal } from "@/lib/reveal";
 
 export const revalidate = 3600;
 
@@ -20,7 +21,7 @@ export default async function HomePage() {
       {/* 1. Hero */}
       <section aria-labelledby="hero-heading" className="overflow-hidden">
         <Container className="grid items-center gap-10 pb-20 pt-8 md:grid-cols-[1.05fr_0.95fr] md:gap-20 md:pb-32 md:pt-20">
-          <div className="relative order-1 mx-auto w-full max-w-[15.5rem] sm:max-w-[22rem] md:order-2 md:max-w-[30rem]">
+          <div className="relative order-2 mx-auto w-full max-w-[17rem] sm:max-w-[22rem] md:max-w-[30rem]">
             <ArchImage
               src={PHOTOS.interiorVitrina.src}
               alt={PHOTOS.interiorVitrina.alt}
@@ -32,7 +33,7 @@ export default async function HomePage() {
             />
           </div>
 
-          <div className="order-2 md:order-1">
+          <div className="order-1">
             <h1 id="hero-heading" className="text-display motion-safe:animate-hero-drop">
               Заслужаваш торта и&nbsp;кафе.
             </h1>
@@ -60,7 +61,7 @@ export default async function HomePage() {
           />
           <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
             {withPhoto.map((c, i) => (
-              <li key={c.slug}>
+              <li key={c.slug} {...reveal("up", (i % 4) * 120)}>
                 <Link href={`/menu#${c.slug}`} className="group block">
                   <ArchImage
                     src={c.image_url}
@@ -77,7 +78,7 @@ export default async function HomePage() {
             ))}
           </ul>
           {withoutPhoto.length > 0 && (
-            <p className="mt-10 text-lg">
+            <p className="mt-10 text-lg" {...reveal("up")}>
               Още в менюто:{" "}
               {withoutPhoto.map((c, i) => (
                 <span key={c.slug}>
@@ -101,6 +102,7 @@ export default async function HomePage() {
             ratio="4 / 5"
             sizes="(min-width: 768px) 40vw, 90vw"
             framed
+            reveal
             className="mx-auto w-full max-w-[26rem]"
           />
           <div>
@@ -109,10 +111,10 @@ export default async function HomePage() {
               title="Кажи ни повода&nbsp;– тортата е наша грижа."
               intro="Рожден ден, детски празник или друг специален повод. Изпрати идея, снимка или само възрастта на рожденика – останалото ще уточним заедно."
             />
-            <div className="panel mt-10">
+            <div className="panel mt-10" {...reveal("right", 150)}>
               <OrderSteps />
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4" {...reveal("up", 250)}>
               <ButtonLink href="/torti-po-poruchka#zayavka">Поръчай торта</ButtonLink>
               <ButtonLink href="/torti-po-poruchka" variant="quiet">
                 Повече за тортите
@@ -131,7 +133,7 @@ export default async function HomePage() {
               title="Рожден ден с торта, свещички и много смях."
               intro="Организираме детски работилници, рождени дни и тематични събития в Розовата къща. Кажи ни датата и колко деца ще дойдат – ще измислим останалото заедно."
             />
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4" {...reveal("up", 250)}>
               <ButtonLink href="/sabitiya#zapitvane">Изпрати запитване</ButtonLink>
               <ButtonLink href="/sabitiya" variant="quiet">
                 Виж събитията
@@ -143,6 +145,7 @@ export default async function HomePage() {
             alt={PHOTOS.interiorDivani.alt}
             ratio="3 / 4"
             sizes="(min-width: 768px) 36vw, 90vw"
+            reveal={150}
             className="mx-auto w-full max-w-[24rem]"
           />
         </Container>
@@ -158,7 +161,7 @@ export default async function HomePage() {
               intro="Някои от тортите и сладкишите, които сме правили. Новите показваме първо в Instagram."
             />
             {settings.instagram_url && (
-              <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className="link text-lg">
+              <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className="link text-lg" {...reveal("left", 200)}>
                 @{SITE.instagramHandle} в Instagram
               </a>
             )}

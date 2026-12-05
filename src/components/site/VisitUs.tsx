@@ -6,6 +6,7 @@ import { mapsEmbed, mapsLink } from "@/lib/maps";
 import type { SiteSettings } from "@/types/database";
 import { OpenStatus } from "@/components/layout/OpenStatus";
 import { MapEmbed } from "./MapEmbed";
+import { reveal } from "@/lib/reveal";
 
 /** Hours, address, parking and the click-to-load map. */
 export function VisitUs({
@@ -23,7 +24,7 @@ export function VisitUs({
   return (
     <Container>
       <div className="grid gap-10 md:grid-cols-[1fr_1.15fr] md:gap-14">
-        <div className="panel">
+        <div className="panel" {...reveal("left")}>
           <As id={headingId} className={As === "h1" ? "text-display" : "text-h2"}>
             {title}
           </As>
@@ -65,7 +66,9 @@ export function VisitUs({
           </dl>
         </div>
 
-        <MapEmbed embedUrl={mapsEmbed(settings)} linkUrl={mapsLink(settings)} address={settings.address} />
+        <div {...reveal("right", 150)}>
+          <MapEmbed embedUrl={mapsEmbed(settings)} linkUrl={mapsLink(settings)} address={settings.address} />
+        </div>
       </div>
     </Container>
   );

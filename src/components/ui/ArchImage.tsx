@@ -1,3 +1,4 @@
+import { reveal as revealProps } from "@/lib/reveal";
 import { SmartImage } from "./SmartImage";
 
 type ArchImageProps = {
@@ -11,6 +12,8 @@ type ArchImageProps = {
   framed?: boolean;
   /** Play the one-off "arch opens" animation (hero only). */
   animate?: boolean;
+  /** Open the arch when it scrolls into view (delay in ms, or true for none). */
+  reveal?: boolean | number;
   className?: string;
 };
 
@@ -23,8 +26,10 @@ export function ArchImage({
   priority = false,
   framed = false,
   animate = false,
+  reveal,
   className = "",
 }: ArchImageProps) {
+  const rv = reveal === undefined || reveal === false ? {} : revealProps("arch", typeof reveal === "number" ? reveal : 0);
   const inner = (
     <div
       className={`arch relative bg-blush ${animate ? "animate-arch-open" : ""}`}
@@ -45,9 +50,14 @@ export function ArchImage({
     </div>
   );
 
-  if (!framed) return <div className={className}>{inner}</div>;
+  if (!framed)
+    return (
+      <div className={className} {...rv}>
+        {inner}
+      </div>
+    );
   return (
-    <div className={`arch-frame ${className}`}>
+    <div className={`arch-frame ${className}`} {...rv}>
       <div className="arch-frame-inner">{inner}</div>
     </div>
   );

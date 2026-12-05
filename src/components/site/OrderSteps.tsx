@@ -1,3 +1,5 @@
+import { reveal } from "@/lib/reveal";
+
 const STEPS = [
   { title: "Изпращаш заявка", text: "Повод, вкус, брой парчета и снимка за вдъхновение, ако имаш." },
   { title: "Обаждаме ти се", text: "Уточняваме детайлите и цената по телефона." },
@@ -9,7 +11,7 @@ export function OrderSteps({ className = "" }: { className?: string }) {
   return (
     <ol className={`space-y-6 ${className}`}>
       {STEPS.map((s, i) => (
-        <li key={s.title} className="grid grid-cols-[2.75rem_1fr] gap-4">
+        <li key={s.title} className="grid grid-cols-[2.75rem_1fr] gap-4" {...reveal("up", 200 + i * 150)}>
           <span
             aria-hidden="true"
             className="flex size-11 items-center justify-center rounded-full border border-rose font-display text-xl text-wine"
