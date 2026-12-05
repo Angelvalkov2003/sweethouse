@@ -41,8 +41,8 @@ npm run dev                  # http://localhost:3000
    - **Внимание:** пускането му отново изтрива всички данни и започва наново. Пусни го само веднъж, при първоначалната настройка.
 3. От **Project Settings → API** копирай в `.env.local`:
    - `NEXT_PUBLIC_SUPABASE_URL` – Project URL
-   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` (или `NEXT_PUBLIC_SUPABASE_ANON_KEY`) – публичният ключ
-   - `SUPABASE_SERVICE_ROLE_KEY` – тайният ключ (никога не го слагай с `NEXT_PUBLIC_`)
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` – публичният ключ (`sb_publishable_…`; старият anon ключ също работи като `NEXT_PUBLIC_SUPABASE_ANON_KEY`)
+   - `SUPABASE_SERVICE_ROLE_KEY` – тайният ключ (`sb_secret_…` или старият service_role; никога не го слагай с `NEXT_PUBLIC_`)
 
 Примерните продукти в менюто са маркирани като „пример“. Смени ги с истинските от админ панела → Меню. Докато има примерни, на таблото стои напомняне.
 
