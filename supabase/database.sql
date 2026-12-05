@@ -245,9 +245,19 @@ create policy "Публично четене на видимите снимки"
 create policy "Публично четене на видимите въпроси" on public.faqs
   for select to anon, authenticated using (is_visible);
 
--- Изрично: без права за анонимни върху поръчките и опитите за вход
-revoke all on public.orders from anon, authenticated;
-revoke all on public.admin_login_attempts from anon, authenticated;
+-- Права за Data API – изрично, за да работи и когато в Supabase е изключено
+-- „Grant API access to new tables automatically“.
+--   service_role (само сървърът) – пълен достъп;
+--   anon / authenticated – само четене на публичното съдържание (RLS филтрира видимото).
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
+
+revoke all on all tables in schema public from anon, authenticated;
+grant select on public.site_settings, public.categories, public.products,
+  public.events, public.gallery_images, public.faqs to anon, authenticated;
+-- orders и admin_login_attempts: без никакви права за anon / authenticated.
 
 -- ---------------------------------------------------------------------
 -- 6. Начални данни
