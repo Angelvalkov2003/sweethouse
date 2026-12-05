@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Bow } from "@/components/brand/Bow";
 import { AddToOrder } from "@/components/menu/AddToOrder";
 import { CategoryNav } from "@/components/menu/CategoryNav";
 import { SmartImage } from "@/components/ui/SmartImage";
@@ -26,7 +27,7 @@ export default async function MenuPage() {
     <>
       <Container className="pb-12 pt-14 text-center md:pb-16 md:pt-24">
         <h1 className="text-display">Меню</h1>
-        <Ornament className="mx-auto mt-6" />
+        <Bow className="mt-6" />
         <p className="mx-auto mt-6 max-w-[52ch] text-lg leading-relaxed text-plum/90">
           Всичко се приготвя на място. Отбележи какво искаш да вземеш, а ние ще ти се обадим, за да потвърдим заявката.
         </p>
@@ -67,7 +68,7 @@ export default async function MenuPage() {
                     <h2 id={`${c.slug}-h`} className="text-[2.1rem] leading-tight md:text-[2.6rem]">
                       {c.name}
                     </h2>
-                    <Ornament className="mx-auto mt-4" />
+                    <Bow className="mt-4" />
                     {c.description && <p className="mx-auto mt-4 max-w-[52ch] text-plum/85">{c.description}</p>}
                   </div>
                   <ul className="mt-8 divide-y divide-rose/25">
@@ -130,16 +131,5 @@ function MenuItem({ product: p, ordersEnabled }: { product: Product; ordersEnabl
         </div>
       )}
     </li>
-  );
-}
-
-/** Small arch between two hairlines – the menu-card flourish. */
-function Ornament({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 16" className={`block h-4 w-[7.5rem] text-rose ${className}`} aria-hidden="true">
-      <path d="M0 12h46M74 12h46" stroke="currentColor" strokeWidth="1" />
-      <path d="M52 14V9a8 8 0 0 1 16 0v5" fill="none" stroke="currentColor" strokeWidth="1" />
-      <path d="M56 14V9.5a4 4 0 0 1 8 0V14" fill="none" stroke="currentColor" strokeWidth="1" />
-    </svg>
   );
 }

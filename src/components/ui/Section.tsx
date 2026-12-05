@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Bow } from "@/components/brand/Bow";
 import { reveal } from "@/lib/reveal";
 
 export function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -49,6 +50,7 @@ export function SectionHeading({
       <h2 id={id} className="text-h2" {...reveal("up")}>
         {title}
       </h2>
+      <Bow align="left" className="mt-5" {...reveal("left", 100)} />
       {intro && (
         <p className="mt-5 max-w-[60ch] leading-relaxed text-plum/85" {...reveal("up", 150)}>
           {intro}
