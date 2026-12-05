@@ -303,25 +303,27 @@ insert into public.categories (name, slug, description, image_url, sort_order) v
   ('Освежаващи напитки', 'napitki',           null, null, 70);
 
 -- Примерни продукти (is_sample = true): редактирай ги или ги изтрий от админа.
-insert into public.products (category_id, name, slug, description, price_cents, unit, is_sample, is_orderable, sort_order)
-select c.id, p.name, p.slug, p.description, null, p.unit, true, p.orderable, p.sort_order
+-- Примерни цени и снимки (в Cloudinary, sweethouse/products): тортите, бенто тортата, тарталетите и кейк попсовете са
+-- снимки на сладкарницата, останалите са свободни снимки от Unsplash. Сменят се от админа (тогава is_sample става false).
+insert into public.products (category_id, name, slug, description, price_cents, image_url, unit, is_sample, is_orderable, sort_order)
+select c.id, p.name, p.slug, p.description, p.price_cents, p.image_url, p.unit, true, p.orderable, p.sort_order
 from (values
-  ('torti-po-poruchka', 'Торта за рожден ден',       'torta-za-rozhden-den',     'Примерен продукт – смени описанието и цената.', 'кг',     false, 10),
-  ('torti-po-poruchka', 'Торта за детски празник',   'torta-za-detski-praznik',  'Примерен продукт – смени описанието и цената.', 'кг',     false, 20),
-  ('torti-po-poruchka', 'Торта за специален повод',  'torta-za-specialen-povod', 'Примерен продукт – смени описанието и цената.', 'кг',     false, 30),
-  ('bento-torti',       'Бенто торта',               'bento-torta',              'Примерен продукт – смени описанието и цената.', 'бр.',    true,  10),
-  ('bento-torti',       'Бенто торта с надпис',      'bento-torta-s-nadpis',     'Примерен продукт – смени описанието и цената.', 'бр.',    true,  20),
-  ('deserti',           'Авторски десерт',           'avtorski-desert',          'Примерен продукт – смени описанието и цената.', 'парче',  true,  20),
-  ('deserti',           'Чийзкейк',                  'chiizkeik',                'Примерен продукт – смени описанието и цената.', 'парче',  true,  30),
-  ('sladkishi',         'Тарталети',                 'tarteleti',                'Примерен продукт – смени описанието и цената.', 'бр.',    true,  10),
-  ('sladkishi',         'Сладкиш на деня',           'sladkish-na-deniya',       'Примерен продукт – смени описанието и цената.', 'парче',  true,  20),
-  ('kafe',              'Еспресо',                   'espreso',                  'Примерен продукт – смени описанието и цената.', 'чаша',   false, 10),
-  ('kafe',              'Капучино',                  'kapuchino',                'Примерен продукт – смени описанието и цената.', 'чаша',   false, 20),
-  ('bubble-tea',        'Bubble tea класически',     'bubble-tea-klasicheski',   'Примерен продукт – смени описанието и цената.', 'чаша',   false, 10),
-  ('bubble-tea',        'Bubble tea плодов',         'bubble-tea-plodov',        'Примерен продукт – смени описанието и цената.', 'чаша',   false, 20),
-  ('napitki',           'Лимонада',                  'limonada',                 'Примерен продукт – смени описанието и цената.', 'чаша',   false, 10),
-  ('napitki',           'Студена напитка',           'studena-napitka',          'Примерен продукт – смени описанието и цената.', 'чаша',   false, 20)
-) as p(category_slug, name, slug, description, unit, orderable, sort_order)
+  ('torti-po-poruchka', 'Торта за рожден ден',       'torta-za-rozhden-den',     'Примерен продукт – смени описанието и цената.', 'кг',     false, 10, 3200, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496186/sweethouse/products/torta-za-rozhden-den.webp'),
+  ('torti-po-poruchka', 'Торта за детски празник',   'torta-za-detski-praznik',  'Примерен продукт – смени описанието и цената.', 'кг',     false, 20, 3500, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496186/sweethouse/products/torta-za-detski-praznik.webp'),
+  ('torti-po-poruchka', 'Торта за специален повод',  'torta-za-specialen-povod', 'Примерен продукт – смени описанието и цената.', 'кг',     false, 30, 3800, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496187/sweethouse/products/torta-za-specialen-povod.webp'),
+  ('bento-torti',       'Бенто торта',               'bento-torta',              'Примерен продукт – смени описанието и цената.', 'бр.',    true,  10, 1800, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496187/sweethouse/products/bento-torta.webp'),
+  ('bento-torti',       'Бенто торта с надпис',      'bento-torta-s-nadpis',     'Примерен продукт – смени описанието и цената.', 'бр.',    true,  20, 2100, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496190/sweethouse/products/bento-torta-s-nadpis.jpg'),
+  ('deserti',           'Авторски десерт',           'avtorski-desert',          'Примерен продукт – смени описанието и цената.', 'парче',  true,  20, 550, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496191/sweethouse/products/avtorski-desert.webp'),
+  ('deserti',           'Чийзкейк',                  'chiizkeik',                'Примерен продукт – смени описанието и цената.', 'парче',  true,  30, 490, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496192/sweethouse/products/chiizkeik.jpg'),
+  ('sladkishi',         'Тарталети',                 'tarteleti',                'Примерен продукт – смени описанието и цената.', 'бр.',    true,  10, 280, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496193/sweethouse/products/tarteleti.webp'),
+  ('sladkishi',         'Сладкиш на деня',           'sladkish-na-deniya',       'Примерен продукт – смени описанието и цената.', 'парче',  true,  20, 390, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496194/sweethouse/products/sladkish-na-deniya.jpg'),
+  ('kafe',              'Еспресо',                   'espreso',                  'Примерен продукт – смени описанието и цената.', 'чаша',   false, 10, 180, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496195/sweethouse/products/espreso.jpg'),
+  ('kafe',              'Капучино',                  'kapuchino',                'Примерен продукт – смени описанието и цената.', 'чаша',   false, 20, 290, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496196/sweethouse/products/kapuchino.jpg'),
+  ('bubble-tea',        'Bubble tea класически',     'bubble-tea-klasicheski',   'Примерен продукт – смени описанието и цената.', 'чаша',   false, 10, 450, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496197/sweethouse/products/bubble-tea-klasicheski.jpg'),
+  ('bubble-tea',        'Bubble tea плодов',         'bubble-tea-plodov',        'Примерен продукт – смени описанието и цената.', 'чаша',   false, 20, 490, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496198/sweethouse/products/bubble-tea-plodov.jpg'),
+  ('napitki',           'Лимонада',                  'limonada',                 'Примерен продукт – смени описанието и цената.', 'чаша',   false, 10, 390, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496199/sweethouse/products/limonada.jpg'),
+  ('napitki',           'Студена напитка',           'studena-napitka',          'Примерен продукт – смени описанието и цената.', 'чаша',   false, 20, 350, 'https://res.cloudinary.com/dx3ynnumm/image/upload/v1796496200/sweethouse/products/studena-napitka.jpg')
+) as p(category_slug, name, slug, description, unit, orderable, sort_order, price_cents, image_url)
 join public.categories c on c.slug = p.category_slug;
 
 -- Галерия: реалните снимки на сладкарницата (в public/images)

@@ -10,7 +10,7 @@ export function AddToOrder({ id, name, price_cents, unit }: Props) {
   const inCart = useCart().find((i) => i.id === id)?.quantity ?? 0;
 
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 sm:flex-row-reverse">
+    <div className="mt-5 flex flex-col items-center gap-2">
       <button
         type="button"
         onClick={() => addToCart({ id, name, price_cents, unit }, 1)}
@@ -22,7 +22,7 @@ export function AddToOrder({ id, name, price_cents, unit }: Props) {
         </svg>
         {inCart > 0 ? "Добави още" : "Добави"}
       </button>
-      <span role="status" className="text-small text-plum/80">
+      <span role="status" className="min-h-6 text-[0.85rem] text-plum/80">
         {inCart > 0 && (
           <>
             <svg viewBox="0 0 16 16" className="mr-1.5 inline size-3.5 align-[-2px] text-rose" aria-hidden="true">
