@@ -35,7 +35,7 @@ export function CategoryNav({ categories }: { categories: { slug: string; name: 
   return (
     <nav
       aria-label="Категории в менюто"
-      className="sticky top-[4.5rem] z-20 border-y border-rose/40 bg-petal md:top-20"
+      className="sticky top-[4.5rem] z-20 border-y border-rose/30 bg-white md:top-20"
     >
       <ul
         ref={listRef}

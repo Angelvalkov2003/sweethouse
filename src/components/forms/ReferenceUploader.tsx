@@ -84,9 +84,9 @@ export function ReferenceUploader({
       <ul className="flex flex-wrap gap-3">
         {value.map((img, i) => (
           <li key={img.public_id} className="relative">
-            <div className="arch h-28 w-20 bg-blush">
+            <div className="size-24 overflow-hidden bg-petal">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img.url.replace("/upload/", "/upload/c_fill,w_160,h_224,f_auto,q_auto/")} alt={`Снимка ${i + 1}`} className="size-full object-cover" />
+              <img src={img.url.replace("/upload/", "/upload/c_fill,w_192,h_192,f_auto,q_auto/")} alt={`Снимка ${i + 1}`} className="size-full object-cover" />
             </div>
             <button
               type="button"
@@ -101,7 +101,7 @@ export function ReferenceUploader({
           <li>
             <label
               htmlFor={id}
-              className="flex h-28 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-t-full border border-dashed border-rose text-center transition-colors hover:border-wine hover:bg-blush/20 text-small text-wine focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-wine"
+              className="flex size-24 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-rose text-center transition-colors hover:border-wine hover:bg-blush/20 text-small text-wine focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-wine"
             >
               <span aria-hidden="true" className="text-2xl leading-none">
                 +

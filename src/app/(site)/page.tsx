@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ArchGallery } from "@/components/site/ArchGallery";
+import { PhotoGallery } from "@/components/site/PhotoGallery";
 import { OrderSteps } from "@/components/site/OrderSteps";
 import { VisitUs } from "@/components/site/VisitUs";
-import { ArchImage } from "@/components/ui/ArchImage";
+import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS, SITE } from "@/config/site";
@@ -13,7 +13,7 @@ export const revalidate = 3600;
 
 export default async function HomePage() {
   const [settings, categories, gallery] = await Promise.all([getSettings(), getHomeCategories(), getGallery()]);
-  const withPhoto = categories.filter((c) => c.image_url).slice(0, 4);
+  const withPhoto = categories.filter((c) => c.image_url).slice(0, 3);
   const withoutPhoto = categories.filter((c) => !withPhoto.includes(c));
 
   return (
@@ -21,12 +21,11 @@ export default async function HomePage() {
       {/* 1. Hero */}
       <section aria-labelledby="hero-heading" className="overflow-hidden">
         <Container className="grid items-center gap-10 pb-20 pt-8 md:grid-cols-[1.05fr_0.95fr] md:gap-20 md:pb-32 md:pt-20">
-          <div className="relative order-2 mx-auto w-full max-w-[17rem] sm:max-w-[22rem] md:max-w-[30rem]">
-            <ArchImage
+          <div className="relative order-2 mx-auto w-full max-w-[22rem] sm:max-w-[26rem] md:max-w-[32rem]">
+            <Photo
               src={PHOTOS.interiorVitrina.src}
               alt={PHOTOS.interiorVitrina.alt}
-              ratio="3 / 4"
-              sizes="(min-width: 768px) 30rem, 22rem"
+              sizes="(min-width: 768px) 32rem, 90vw"
               priority
               framed
               animate
@@ -59,16 +58,15 @@ export default async function HomePage() {
             title="Какво правим"
             intro="Торти, десерти и сладкиши – приготвени на място, с подбрани продукти. А към тях – кафе."
           />
-          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+          <ul className="mt-14 grid gap-x-10 gap-y-14 sm:grid-cols-3">
             {withPhoto.map((c, i) => (
-              <li key={c.slug} {...reveal("up", (i % 4) * 120)}>
+              <li key={c.slug} {...reveal("up", i * 150)}>
                 <Link href={`/menu#${c.slug}`} className="group block">
-                  <ArchImage
+                  <Photo
                     src={c.image_url}
                     alt=""
-                    ratio="3 / 4"
-                    sizes="(min-width: 768px) 22vw, 45vw"
-                    priority={i < 2}
+                    sizes="(min-width: 640px) 30vw, 90vw"
+                    priority={i === 0}
                   />
                   <span className="mt-5 block text-center font-display text-[1.375rem] leading-tight text-wine group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 md:text-h3">
                     {c.name}
@@ -96,10 +94,9 @@ export default async function HomePage() {
       {/* 4. Custom cakes */}
       <Section cornice labelledBy="cakes-heading">
         <Container className="grid items-start gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-          <ArchImage
+          <Photo
             src={PHOTOS.tortaZaiche.src}
             alt={PHOTOS.tortaZaiche.alt}
-            ratio="4 / 5"
             sizes="(min-width: 768px) 40vw, 90vw"
             framed
             reveal
@@ -125,7 +122,7 @@ export default async function HomePage() {
       </Section>
 
       {/* 5. Birthdays & workshops */}
-      <Section tone="blush" labelledBy="events-heading">
+      <Section tone="petal" labelledBy="events-heading">
         <Container className="grid items-center gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
           <div>
             <SectionHeading
@@ -140,10 +137,9 @@ export default async function HomePage() {
               </ButtonLink>
             </div>
           </div>
-          <ArchImage
+          <Photo
             src={PHOTOS.interiorDivani.src}
             alt={PHOTOS.interiorDivani.alt}
-            ratio="3 / 4"
             sizes="(min-width: 768px) 36vw, 90vw"
             reveal={150}
             className="mx-auto w-full max-w-[24rem]"
@@ -167,7 +163,7 @@ export default async function HomePage() {
             )}
           </div>
           <div className="mt-12 pb-12">
-            <ArchGallery photos={gallery} />
+            <PhotoGallery photos={gallery} />
           </div>
         </Container>
       </Section>

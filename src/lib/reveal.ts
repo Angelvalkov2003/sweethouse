@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-export type RevealVariant = "up" | "left" | "right" | "zoom" | "arch" | "line";
+export type RevealVariant = "up" | "left" | "right" | "zoom" | "unveil" | "line";
 
 /**
  * Props that make an element animate in when it scrolls into view

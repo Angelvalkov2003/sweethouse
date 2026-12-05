@@ -30,6 +30,6 @@ export async function uploadToCloudinary(file: File, folder: "products" | "galle
   return { url: json.secure_url, public_id: json.public_id, width: json.width, height: json.height };
 }
 
-export function thumb(url: string, w = 240, h = 320) {
+export function thumb(url: string, w = 240, h = 240) {
   return url.includes("res.cloudinary.com") ? url.replace("/upload/", `/upload/c_fill,w_${w},h_${h},f_auto,q_auto/`) : url;
 }

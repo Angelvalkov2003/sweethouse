@@ -119,9 +119,9 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
                   <a href={img.url} target="_blank" rel="noopener noreferrer" className="block">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={img.url.replace("/upload/", "/upload/c_fill,w_240,h_320,f_auto,q_auto/")}
+                      src={img.url.replace("/upload/", "/upload/c_fill,w_288,h_288,f_auto,q_auto/")}
                       alt={`Снимка ${i + 1} от клиента`}
-                      className="arch h-40 w-30 object-cover"
+                      className="size-36 object-cover"
                     />
                   </a>
                 </li>

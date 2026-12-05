@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LogoLink } from "@/components/brand/Logo";
+import { Bow } from "@/components/brand/Bow";
+import { Logo, LogoLink } from "@/components/brand/Logo";
 import { buttonClass } from "@/components/ui/Button";
 import { NAV_LINKS } from "@/config/site";
 import { useCartCount } from "@/lib/cart";
 import { phoneToTel } from "@/lib/format";
 
-export function Header({ phone }: { phone: string }) {
+export function Header({ phone, address }: { phone: string; address: string }) {
   const pathname = usePathname();
   const count = useCartCount();
   const [open, setOpen] = useState(false);
@@ -33,8 +34,10 @@ export function Header({ phone }: { phone: string }) {
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    panelRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    // Focus the first link once the drawer has started sliding in.
+    const t = window.setTimeout(() => panelRef.current?.querySelector<HTMLAnchorElement>("nav a")?.focus({ preventScroll: true }), 120);
     return () => {
+      window.clearTimeout(t);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
@@ -43,7 +46,7 @@ export function Header({ phone }: { phone: string }) {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rose/30 bg-petal">
+    <header className="sticky top-0 z-40 border-b border-rose/25 bg-white">
       <div className="mx-auto flex h-[4.5rem] max-w-site items-center justify-between gap-6 px-5 sm:px-8 md:h-20">
         <LogoLink />
 
@@ -83,11 +86,7 @@ export function Header({ phone }: { phone: string }) {
           >
             <span className="sr-only">{open ? "Затвори менюто" : "Отвори менюто"}</span>
             <svg viewBox="0 0 24 24" className="size-7" aria-hidden="true">
-              {open ? (
-                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-              )}
+              <path d="M4 8h16M7 16h13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
             {count > 0 && !open && (
               <span aria-hidden="true" className="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-rose sm:hidden" />
@@ -96,21 +95,50 @@ export function Header({ phone }: { phone: string }) {
         </div>
       </div>
 
-      {/* Mobile panel */}
+      {/* Mobile drawer: slides in from the right over a softly dimmed page. */}
+      <div
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 z-50 bg-plum/35 transition-opacity duration-500 lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      />
       <div
         id="mobile-menu"
         ref={panelRef}
-        hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-[4.5rem] z-40 overflow-y-auto border-t border-rose/60 bg-petal motion-safe:animate-[rise_200ms_ease-out_both] md:top-20 lg:hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Меню"
+        inert={!open}
+        className={`fixed inset-y-0 right-0 z-50 flex w-[min(23rem,88vw)] flex-col overflow-y-auto border-l border-rose/30 bg-white transition-[translate,visibility] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${open ? "visible translate-x-0" : "invisible translate-x-full"}`}
       >
-        <nav aria-label="Мобилна навигация" className="mx-auto max-w-site px-5 pb-32 pt-6 sm:px-8">
+        <div className="flex h-[4.5rem] shrink-0 items-center justify-between border-b border-rose/25 px-6">
+          <Logo className="w-[7.5rem]" />
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              toggleRef.current?.focus();
+            }}
+            className="-mr-3 inline-flex size-12 items-center justify-center text-wine"
+          >
+            <span className="sr-only">Затвори менюто</span>
+            <svg viewBox="0 0 24 24" className="size-6" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Мобилна навигация" className="flex-1 px-6 pt-6">
           <ul>
-            {[{ href: "/", label: "Начало" }, ...NAV_LINKS, { href: "/poruchka", label: "Моята поръчка" }].map((l) => (
-              <li key={l.href} className="border-b border-rose/50">
+            {[{ href: "/", label: "Начало" }, ...NAV_LINKS, { href: "/poruchka", label: "Моята поръчка" }].map((l, i) => (
+              <li
+                key={l.href}
+                style={{ transitionDelay: open ? `${180 + i * 55}ms` : "0ms" }}
+                className={`border-b border-rose/20 transition-[opacity,translate] duration-500 ease-out ${open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"}`}
+              >
                 <Link
                   href={l.href}
                   aria-current={pathname === l.href ? "page" : undefined}
-                  className="flex min-h-14 items-center justify-between font-display text-[1.75rem] text-wine"
+                  className="flex min-h-[3.75rem] items-center justify-between font-display text-[1.6rem] text-wine aria-[current=page]:text-rose"
                 >
                   {l.label}
                   {l.href === "/poruchka" && count > 0 && (
@@ -120,10 +148,18 @@ export function Header({ phone }: { phone: string }) {
               </li>
             ))}
           </ul>
-          <a href={`tel:${phoneToTel(phone)}`} className="link mt-8 inline-block text-lg">
+        </nav>
+
+        <div className="shrink-0 px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-10">
+          <Bow align="left" />
+          <p className="mt-5 text-small leading-relaxed text-plum/80">{address}</p>
+          <a href={`tel:${phoneToTel(phone)}`} className="link mt-1 inline-block text-lg">
             {phone}
           </a>
-        </nav>
+          <Link href="/torti-po-poruchka#zayavka" className={buttonClass("primary", "mt-6 w-full")}>
+            Поръчай торта
+          </Link>
+        </div>
       </div>
     </header>
   );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ArchImage } from "@/components/ui/ArchImage";
+import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS } from "@/config/site";
@@ -29,28 +29,24 @@ export default async function AboutPage() {
       </PageIntro>
 
       <Container>
-        <div className="grid grid-cols-2 items-end gap-4 md:grid-cols-[1fr_1.25fr_1fr] md:gap-8">
-          <ArchImage
+        <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 md:gap-10">
+          <Photo
             src={PHOTOS.interiorZala.src}
             alt={PHOTOS.interiorZala.alt}
-            ratio="3 / 5"
-            sizes="(min-width: 768px) 28vw, 45vw"
+            sizes="(min-width: 768px) 30vw, 45vw"
             priority
           />
-          <ArchImage
+          <Photo
             src={PHOTOS.interiorVitrina.src}
             alt={PHOTOS.interiorVitrina.alt}
-            ratio="3 / 4"
-            sizes="(min-width: 768px) 36vw, 90vw"
-            framed
+            sizes="(min-width: 768px) 30vw, 90vw"
             priority
-            className="order-first col-span-2 mx-auto w-full max-w-[24rem] md:order-none md:col-span-1 md:max-w-none"
+            className="order-first col-span-2 md:order-none md:col-span-1"
           />
-          <ArchImage
+          <Photo
             src={PHOTOS.interiorDivani.src}
             alt={PHOTOS.interiorDivani.alt}
-            ratio="3 / 5"
-            sizes="(min-width: 768px) 28vw, 45vw"
+            sizes="(min-width: 768px) 30vw, 45vw"
           />
         </div>
       </Container>

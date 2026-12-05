@@ -11,7 +11,7 @@ export function MobileBar({ phone }: { phone: string }) {
   const pathname = usePathname();
   if (pathname.startsWith("/poruchka")) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-rose/60 bg-petal px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t border-rose/40 bg-white px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:hidden">
       <div className="grid grid-cols-2 gap-3">
         <a
           href={`tel:${phoneToTel(phone)}`}

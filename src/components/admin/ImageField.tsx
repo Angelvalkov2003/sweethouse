@@ -27,7 +27,7 @@ export function ImageField({
       <input type="hidden" name="image_url" value={url} />
       <input type="hidden" name="image_public_id" value={publicId} />
       <div className="flex items-end gap-4">
-        <div className="arch flex h-32 w-24 shrink-0 items-center justify-center bg-blush">
+        <div className="flex size-28 shrink-0 items-center justify-center overflow-hidden bg-petal">
           {url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={thumb(url)} alt="" className="size-full object-cover" />

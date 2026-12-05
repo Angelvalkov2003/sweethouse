@@ -10,19 +10,19 @@ type SectionProps = {
   id?: string;
   children: ReactNode;
   className?: string;
-  /** "blush" paints the section background; default is the site petal. */
-  tone?: "petal" | "blush";
+  /** "petal" paints a soft pink band; the default is the white page. */
+  tone?: "white" | "petal";
   /** Draws the cornice (double line) above the section. */
   cornice?: boolean;
   labelledBy?: string;
 };
 
-export function Section({ id, children, className = "", tone = "petal", cornice = false, labelledBy }: SectionProps) {
+export function Section({ id, children, className = "", tone = "white", cornice = false, labelledBy }: SectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`${tone === "blush" ? "bg-blush/35" : ""} ${className}`}
+      className={`${tone === "petal" ? "bg-petal" : ""} ${className}`}
     >
       {cornice && (
         <Container>

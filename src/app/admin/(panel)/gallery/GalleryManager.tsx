@@ -94,7 +94,7 @@ export function GalleryManager({ images }: { images: GalleryImage[] }) {
             {pending.map((p, i) => (
               <div key={p.public_id} className="flex items-end gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumb(p.url, 120, 160)} alt="" className="arch h-24 w-18 shrink-0 object-cover" />
+                <img src={thumb(p.url, 160, 160)} alt="" className="size-20 shrink-0 object-cover" />
                 <Input
                   wrapperClassName="flex-1"
                   label={`Описание на снимка ${i + 1}`}
@@ -139,7 +139,7 @@ function GalleryRow({ image, handle }: { image: GalleryImage; handle: React.Reac
     <div className="flex items-start gap-2 border-b border-rose/40 px-2 py-3 last:border-b-0">
       {handle}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={thumb(image.url, 120, 160)} alt="" className="arch h-24 w-18 shrink-0 object-cover" />
+      <img src={thumb(image.url, 160, 160)} alt="" className="size-20 shrink-0 object-cover" />
       <div className="min-w-0 flex-1">
         <form action={action} className="space-y-2">
           <input type="hidden" name="id" value={image.id} />

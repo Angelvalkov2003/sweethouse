@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArchImage } from "@/components/ui/ArchImage";
+import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
 import { PHOTOS } from "@/config/site";
@@ -41,10 +41,9 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
           </ButtonLink>
         </div>
       </div>
-      <ArchImage
+      <Photo
         src={PHOTOS.tarteleti.src}
         alt={PHOTOS.tarteleti.alt}
-        ratio="3 / 4"
         sizes="(min-width: 768px) 22rem, 70vw"
         framed
         className="mx-auto w-full max-w-[16rem] md:max-w-[22rem]"

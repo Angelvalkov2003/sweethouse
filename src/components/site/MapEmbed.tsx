@@ -2,7 +2,7 @@
 export function MapEmbed({ embedUrl, linkUrl, address }: { embedUrl: string; linkUrl: string; address: string }) {
   return (
     <div>
-      <div className="relative aspect-[4/3] w-full overflow-hidden border border-rose/60 bg-blush/40 md:aspect-auto md:h-full md:min-h-[26rem]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden border border-rose/40 bg-petal md:aspect-auto md:h-full md:min-h-[26rem]">
         <iframe
           src={embedUrl}
           title={`Карта: ${address}`}

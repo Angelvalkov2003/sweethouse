@@ -35,7 +35,7 @@
 
   --container-site: 75rem;
 
-  --animate-arch-open: arch-open 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-unveil: unveil 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-rise: rise 450ms ease-out 850ms both;
   /* Hero entrance, one after another: heading from above, text from the left, buttons from below. */
   --animate-hero-drop: hero-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
@@ -73,7 +73,7 @@
     }
   }
 
-  @keyframes arch-open {
+  @keyframes unveil {
     from {
       clip-path: inset(100% 0 0 0);
     }
@@ -95,7 +95,7 @@
 
 @layer base {
   html {
-    background: var(--color-petal);
+    background: var(--color-white);
     color: var(--color-plum);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
@@ -186,22 +186,6 @@
     border-bottom: 1px solid var(--color-rose);
   }
 
-  /* The arch: semicircle on top (huge radius is clamped to half the width). */
-  .arch {
-    border-radius: 9999px 9999px 0 0;
-    overflow: hidden;
-  }
-  .arch-frame {
-    border-radius: 9999px 9999px 0 0;
-    border: 1px solid var(--color-rose);
-    padding: 6px;
-  }
-  .arch-frame > .arch-frame-inner {
-    border-radius: 9999px 9999px 0 0;
-    border: 1px solid var(--color-wine);
-    padding: 6px;
-  }
-
   /* Dotted leader between a menu item name and price. */
   .leader {
     flex: 1 1 auto;
@@ -213,7 +197,7 @@
   /* The menu as a printed card: a soft paper sheet framed by the double moulding line. */
   .menu-card {
     position: relative;
-    background: color-mix(in srgb, var(--color-white) 42%, transparent);
+    background: color-mix(in srgb, var(--color-petal) 28%, var(--color-white));
     border: 1px solid color-mix(in srgb, var(--color-rose) 55%, transparent);
     padding: 2.25rem 1.25rem 2.5rem;
   }
@@ -244,7 +228,7 @@
   .field-line:-webkit-autofill:hover,
   .field-line:-webkit-autofill:focus {
     -webkit-text-fill-color: var(--color-plum);
-    box-shadow: 0 0 0 100px var(--color-petal) inset;
+    box-shadow: 0 0 0 100px var(--color-white) inset;
     transition: background-color 9999s;
   }
   .field-line::-webkit-calendar-picker-indicator {
@@ -317,12 +301,12 @@ html[data-motion="on"] [data-reveal="line"]:not([data-revealed]) {
   opacity: 1;
   transform: scaleX(0);
 }
-html[data-motion="on"] [data-reveal="arch"]:not([data-revealed]) {
+html[data-motion="on"] [data-reveal="unveil"]:not([data-revealed]) {
   opacity: 1;
   transform: none;
   clip-path: inset(100% 0 0 0);
 }
-html[data-motion="on"] [data-reveal="arch"][data-revealed] {
+html[data-motion="on"] [data-reveal="unveil"][data-revealed] {
   clip-path: inset(0 0 0 0);
 }
 

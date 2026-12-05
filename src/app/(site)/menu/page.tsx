@@ -126,7 +126,7 @@ function MenuItem({ product: p, ordersEnabled }: { product: Product; ordersEnabl
         )}
       </div>
       {p.image_url && (
-        <div className="arch relative w-24 shrink-0 self-start bg-blush sm:w-28" style={{ aspectRatio: "3 / 4" }}>
+        <div className="relative aspect-square w-24 shrink-0 self-start overflow-hidden bg-petal sm:w-28">
           <SmartImage src={p.image_url} alt={p.name} fill sizes="112px" className="object-cover" />
         </div>
       )}

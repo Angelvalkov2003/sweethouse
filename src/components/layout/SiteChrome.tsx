@@ -52,7 +52,7 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
         Към съдържанието
       </a>
       {promo && <PromoBar text={promo} storageKey={promoKey} />}
-      <Header phone={settings.phone} />
+      <Header phone={settings.phone} address={settings.address} />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>

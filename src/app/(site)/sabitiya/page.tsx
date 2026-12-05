@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EventInquiryForm } from "@/components/forms/EventInquiryForm";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ArchImage } from "@/components/ui/ArchImage";
+import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS } from "@/config/site";
@@ -32,10 +32,9 @@ export default async function EventsPage() {
       <PageIntro
         title="Събития в Розовата къща"
         aside={
-          <ArchImage
+          <Photo
             src={PHOTOS.interiorZala.src}
             alt={PHOTOS.interiorZala.alt}
-            ratio="3 / 4"
             sizes="(min-width: 768px) 22rem, 80vw"
             priority
             framed
@@ -65,7 +64,7 @@ export default async function EventsPage() {
         </Container>
       </Section>
 
-      <Section tone="blush" labelledBy="upcoming-h">
+      <Section tone="petal" labelledBy="upcoming-h">
         <Container>
           <SectionHeading id="upcoming-h" title="Предстоящи събития" />
           {events.length === 0 ? (
@@ -98,7 +97,7 @@ export default async function EventsPage() {
                     </p>
                   </div>
                   {e.image_url && (
-                    <ArchImage src={e.image_url} alt={e.title} ratio="3 / 4" sizes="8rem" className="w-28 md:w-32" />
+                    <Photo src={e.image_url} alt={e.title} sizes="8rem" className="w-28 md:w-32" />
                   )}
                 </li>
               ))}

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { CakeOrderForm } from "@/components/forms/CakeOrderForm";
-import { ArchGallery } from "@/components/site/ArchGallery";
+import { PhotoGallery } from "@/components/site/PhotoGallery";
 import { Faq } from "@/components/site/Faq";
 import { OrderSteps } from "@/components/site/OrderSteps";
 import { PageIntro } from "@/components/site/PageIntro";
-import { ArchImage } from "@/components/ui/ArchImage";
+import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS } from "@/config/site";
@@ -35,10 +35,9 @@ export default async function CustomCakesPage() {
       <PageIntro
         title="Торти по поръчка за всеки повод"
         aside={
-          <ArchImage
+          <Photo
             src={PHOTOS.tortaMiniMaus.src}
             alt={PHOTOS.tortaMiniMaus.alt}
-            ratio="3 / 4"
             sizes="(min-width: 768px) 24rem, 80vw"
             priority
             framed
@@ -58,10 +57,10 @@ export default async function CustomCakesPage() {
       <Section cornice labelledBy="occasions-h">
         <Container>
           <SectionHeading id="occasions-h" title="За какъв повод?" />
-          <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+          <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 md:gap-x-12 md:gap-y-16 lg:mx-auto lg:max-w-[56rem]">
             {OCCASIONS.map((o) => (
               <li key={o.title}>
-                <ArchImage src={o.photo.src} alt={o.photo.alt} ratio="3 / 4" sizes="(min-width: 768px) 22vw, 45vw" />
+                <Photo src={o.photo.src} alt={o.photo.alt} sizes="(min-width: 1024px) 26rem, 45vw" />
                 <h3 className="mt-4 text-[1.375rem] leading-tight md:text-h3">{o.title}</h3>
                 <p className="mt-1 text-small md:text-base">{o.text}</p>
               </li>
@@ -70,7 +69,7 @@ export default async function CustomCakesPage() {
         </Container>
       </Section>
 
-      <Section tone="blush" labelledBy="how-h">
+      <Section tone="petal" labelledBy="how-h">
         <Container className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <SectionHeading
             id="how-h"
@@ -117,7 +116,7 @@ export default async function CustomCakesPage() {
         <Container>
           <SectionHeading id="cake-gallery-h" title="Торти, които сме правили" />
           <div className="mt-12 pb-12">
-            <ArchGallery photos={gallery} />
+            <PhotoGallery photos={gallery} />
           </div>
         </Container>
       </Section>

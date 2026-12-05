@@ -1,5 +1,5 @@
 import { SiteChrome } from "@/components/layout/SiteChrome";
-import { ArchImage } from "@/components/ui/ArchImage";
+import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Section";
 import { PHOTOS } from "@/config/site";
@@ -20,10 +20,9 @@ export default function NotFound() {
             </ButtonLink>
           </div>
         </div>
-        <ArchImage
+        <Photo
           src={PHOTOS.kolednaElha.src}
           alt={PHOTOS.kolednaElha.alt}
-          ratio="3 / 4"
           sizes="(min-width: 768px) 22rem, 70vw"
           framed
           className="mx-auto w-full max-w-[16rem] md:max-w-[22rem]"

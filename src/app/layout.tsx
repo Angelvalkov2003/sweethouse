@@ -38,14 +38,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F1DFDD",
+  themeColor: "#FFFFFF",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="bg" className={`${yeseva.variable} ${onest.variable}`} suppressHydrationWarning>
-      <body className="min-h-dvh bg-petal text-plum">
+      <body className="min-h-dvh bg-white text-plum">
         {children}
         <Analytics />
         <SpeedInsights />
