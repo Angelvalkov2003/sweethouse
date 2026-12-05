@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE_NAME } from "@/config/site";
 
-/** The original logo files, untouched (converted 1:1 from the EPS sources). */
+/** The logo files, converted 1:1 from the EPS sources and recoloured to brand wine (#76172D). */
 export function Logo({ variant = "horizontal", className = "" }: { variant?: "horizontal" | "primary"; className?: string }) {
   const src = variant === "horizontal" ? "/brand/logo-horizontal.svg" : "/brand/logo-primary.svg";
   const [w, h] = variant === "horizontal" ? [2120, 813] : [953, 1192];
