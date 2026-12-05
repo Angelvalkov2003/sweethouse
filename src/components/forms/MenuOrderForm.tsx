@@ -49,11 +49,11 @@ export function MenuOrderForm({ settings }: { settings: FormSettings }) {
 
   return (
     <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-      <section aria-labelledby="order-list-h" className="panel lg:sticky lg:top-28">
+      <section aria-labelledby="order-list-h" className="menu-card !p-6 sm:!p-8 lg:sticky lg:top-28">
         <h2 id="order-list-h" className="text-h3">
           Твоят списък
         </h2>
-        <ul className="mt-4 divide-y divide-rose/50">
+        <ul className="mt-4 divide-y divide-rose/30">
           {items.map((i) => (
             <li key={i.id} className="py-4">
               <div className="flex items-baseline justify-between gap-4">
@@ -63,30 +63,25 @@ export function MenuOrderForm({ settings }: { settings: FormSettings }) {
                 </p>
               </div>
               <div className="mt-2 flex items-center gap-4">
-                <div className="inline-flex items-center rounded-ui border border-plum/40 bg-white" role="group" aria-label={`Количество за ${i.name}`}>
-                  <button
-                    type="button"
-                    className="inline-flex size-11 items-center justify-center text-wine"
-                    onClick={() => setQuantity(i.id, i.quantity - 1)}
-                    aria-label={i.quantity === 1 ? `Махни ${i.name}` : "Намали количеството"}
-                  >
-                    <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">
-                      <path d="M3 8h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                <label className="inline-flex items-center gap-2 text-small">
+                  <span className="sr-only">Количество за {i.name}</span>
+                  <span className="relative inline-flex">
+                    <select
+                      value={i.quantity}
+                      onChange={(e) => setQuantity(i.id, Number(e.target.value))}
+                      className="qty-select min-h-11 appearance-none border-0 border-b border-rose bg-transparent py-1 pl-1 pr-7 font-display text-lg text-wine tabular-nums focus:border-wine"
+                    >
+                      {Array.from({ length: Math.max(MAX_QTY, i.quantity) }, (_, n) => n + 1).map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
+                    <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute right-1 top-1/2 size-3.5 -translate-y-1/2 text-wine">
+                      <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                     </svg>
-                  </button>
-                  <output className="w-8 text-center font-semibold tabular-nums">{i.quantity}</output>
-                  <button
-                    type="button"
-                    className="inline-flex size-11 items-center justify-center text-wine disabled:opacity-40"
-                    onClick={() => setQuantity(i.id, i.quantity + 1)}
-                    disabled={i.quantity >= MAX_QTY}
-                    aria-label="Увеличи количеството"
-                  >
-                    <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">
-                      <path d="M3 8h10M8 3v10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                    </svg>
-                  </button>
-                </div>
+                  </span>
+                </label>
                 <span className="text-small">{i.unit}</span>
                 <button type="button" onClick={() => removeFromCart(i.id)} className="ml-auto min-h-11 text-small text-wine underline underline-offset-4">
                   Махни
@@ -95,7 +90,7 @@ export function MenuOrderForm({ settings }: { settings: FormSettings }) {
             </li>
           ))}
         </ul>
-        <div className="mt-2 border-t border-rose pt-4">
+        <div className="mt-2 border-t border-rose/50 pt-4">
           {allUnpriced ? (
             <p className="text-lg">Цената е при запитване – ще ти я кажем по телефона.</p>
           ) : (

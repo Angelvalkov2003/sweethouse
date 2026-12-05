@@ -50,8 +50,8 @@ export function CakeOrderForm({ settings }: { settings: FormSettings }) {
     >
       {formError && <FormAlert>{formError}</FormAlert>}
 
-      <fieldset className="space-y-5">
-        <legend className="font-display text-h3 text-wine">Тортата</legend>
+      <fieldset className="space-y-6 [&:not(:first-of-type)]:pt-6">
+        <legend className="mb-2 font-display text-h3 text-wine">Тортата</legend>
         <div className="grid gap-5 sm:grid-cols-2">
           <Select label="Повод" error={errors.occasion?.message} {...form.register("occasion")}>
             {CAKE_OCCASIONS.map((o) => (
@@ -109,13 +109,13 @@ export function CakeOrderForm({ settings }: { settings: FormSettings }) {
         />
       </fieldset>
 
-      <fieldset className="space-y-5">
-        <legend className="font-display text-h3 text-wine">Кога</legend>
+      <fieldset className="space-y-6 [&:not(:first-of-type)]:pt-6">
+        <legend className="mb-2 font-display text-h3 text-wine">Кога</legend>
         <PickupFields form={form} hours={settings.hours} leadDays={settings.cakeLeadDays} dateName="pickupDate" timeName="pickupTime" />
       </fieldset>
 
-      <fieldset className="space-y-5">
-        <legend className="font-display text-h3 text-wine">Твоите данни</legend>
+      <fieldset className="space-y-6 [&:not(:first-of-type)]:pt-6">
+        <legend className="mb-2 font-display text-h3 text-wine">Твоите данни</legend>
         <ContactFields form={form} />
       </fieldset>
 

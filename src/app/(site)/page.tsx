@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { OpenStatus } from "@/components/layout/OpenStatus";
 import { ArchGallery } from "@/components/site/ArchGallery";
 import { OrderSteps } from "@/components/site/OrderSteps";
 import { VisitUs } from "@/components/site/VisitUs";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
-import { Sticker } from "@/components/ui/Sticker";
 import { PHOTOS, SITE } from "@/config/site";
 import { getGallery, getHomeCategories, getSettings } from "@/lib/data/public";
 
@@ -16,14 +14,12 @@ export default async function HomePage() {
   const [settings, categories, gallery] = await Promise.all([getSettings(), getHomeCategories(), getGallery()]);
   const withPhoto = categories.filter((c) => c.image_url).slice(0, 4);
   const withoutPhoto = categories.filter((c) => !withPhoto.includes(c));
-  const promo = settings.promo_enabled && settings.promo_text ? settings.promo_text : null;
-  const promoParts = promo?.match(/^(.*?)\s+за\s+(.+)$/);
 
   return (
     <>
       {/* 1. Hero */}
       <section aria-labelledby="hero-heading" className="overflow-hidden">
-        <Container className="grid items-center gap-8 pb-16 pt-6 md:grid-cols-[1.05fr_0.95fr] md:gap-16 md:pb-24 md:pt-14">
+        <Container className="grid items-center gap-10 pb-20 pt-8 md:grid-cols-[1.05fr_0.95fr] md:gap-20 md:pb-32 md:pt-20">
           <div className="relative order-1 mx-auto w-full max-w-[15.5rem] sm:max-w-[22rem] md:order-2 md:max-w-[30rem]">
             <ArchImage
               src={PHOTOS.interiorVitrina.src}
@@ -34,59 +30,25 @@ export default async function HomePage() {
               framed
               animate
             />
-            {promo && settings.promo_sticker && (
-              <Link
-                href="#promo"
-                className="absolute -bottom-4 -right-3 rounded-full motion-safe:animate-rise sm:-right-10 md:-bottom-6 md:-right-14"
-                aria-label={`Промоция: ${promo}`}
-              >
-                <Sticker value={settings.promo_sticker} />
-              </Link>
-            )}
           </div>
 
-          <div className="order-2 motion-safe:animate-rise md:order-1">
-            <h1 id="hero-heading" className="text-display">
+          <div className="order-2 md:order-1">
+            <h1 id="hero-heading" className="text-display motion-safe:animate-hero-drop">
               Заслужаваш торта и&nbsp;кафе.
             </h1>
-            <p className="mt-6 max-w-[34rem] text-lg md:text-xl">
+            <p className="mt-7 max-w-[32rem] text-lg leading-relaxed text-plum/90 motion-safe:animate-hero-left md:text-xl md:leading-relaxed">
               Розовата къща на ул.&nbsp;„Търговска“&nbsp;78 в Стамболийски. Торти по поръчка, бенто торти, авторски
               десерти и bubble tea – всичко правим тук, на място.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 motion-safe:animate-hero-up">
               <ButtonLink href="/torti-po-poruchka#zayavka">Поръчай торта</ButtonLink>
               <ButtonLink href="/menu" variant="quiet" className="text-lg">
                 Виж менюто
               </ButtonLink>
             </div>
-            <OpenStatus hours={settings.opening_hours} className="mt-8 font-medium" />
           </div>
         </Container>
       </section>
-
-      {/* 2. Promo */}
-      {promo && (
-        <section id="promo" aria-labelledby="promo-heading" className="scroll-mt-28">
-          <Container>
-            <div className="panel grid items-center gap-6 md:grid-cols-[1fr_auto] md:gap-12">
-              <div>
-                <h2 id="promo-heading" className="text-h2">
-                  {promoParts ? promoParts[1] : promo}
-                </h2>
-                <p className="mt-3 max-w-[48ch]">
-                  Ела и виж коя е днешната торта. Седни на розовия диван и не бързай.
-                </p>
-              </div>
-              {promoParts && (
-                <p className="font-display text-[3.5rem] leading-none text-wine md:text-[5rem]" aria-label={`за ${promoParts[2]}`}>
-                  <span className="mr-3 align-middle font-sans text-xl text-plum md:text-2xl">за</span>
-                  {promoParts[2]}
-                </p>
-              )}
-            </div>
-          </Container>
-        </section>
-      )}
 
       {/* 3. What we make */}
       <Section labelledBy="make-heading">
@@ -107,7 +69,7 @@ export default async function HomePage() {
                     sizes="(min-width: 768px) 22vw, 45vw"
                     priority={i < 2}
                   />
-                  <span className="mt-4 block font-display text-[1.375rem] leading-tight text-wine group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 md:text-h3">
+                  <span className="mt-5 block text-center font-display text-[1.375rem] leading-tight text-wine group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 md:text-h3">
                     {c.name}
                   </span>
                 </Link>

@@ -90,7 +90,7 @@ export default async function CustomCakesPage() {
                 title="Разкажи ни за тортата"
                 intro={`Поръчай поне ${settings.custom_cake_lead_days} ${settings.custom_cake_lead_days === 1 ? "ден" : "дни"} предварително. Колкото повече ни кажеш, толкова по-точно ще я направим.`}
               />
-              <div className="mt-10">
+              <div className="menu-card mt-10">
                 <CakeOrderForm settings={toFormSettings(settings)} />
               </div>
             </div>

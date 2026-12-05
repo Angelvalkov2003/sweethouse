@@ -115,7 +115,7 @@ export default async function EventsPage() {
               title="Запитване за събитие"
               intro="Кажи ни какво празнуваме, кога и колко гости очакваш. Ще ти се обадим, за да уточним детайлите."
             />
-            <div className="mt-10">
+            <div className="menu-card mt-10">
               <EventInquiryForm settings={toFormSettings(settings)} />
             </div>
           </div>

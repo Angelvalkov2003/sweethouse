@@ -20,14 +20,14 @@ export function Section({ id, children, className = "", tone = "petal", cornice 
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`${tone === "blush" ? "bg-blush" : ""} ${className}`}
+      className={`${tone === "blush" ? "bg-blush/35" : ""} ${className}`}
     >
       {cornice && (
         <Container>
           <div className="cornice" aria-hidden="true" />
         </Container>
       )}
-      <div className="py-20 md:py-28">{children}</div>
+      <div className="py-24 md:py-36">{children}</div>
     </section>
   );
 }
@@ -48,7 +48,7 @@ export function SectionHeading({
       <h2 id={id} className="text-h2">
         {title}
       </h2>
-      {intro && <p className="mt-4 max-w-[62ch]">{intro}</p>}
+      {intro && <p className="mt-5 max-w-[60ch] leading-relaxed text-plum/85">{intro}</p>}
     </div>
   );
 }

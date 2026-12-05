@@ -24,9 +24,10 @@ export default async function MenuPage() {
 
   return (
     <>
-      <Container className="pb-10 pt-12 md:pb-14 md:pt-20">
+      <Container className="pb-12 pt-14 text-center md:pb-16 md:pt-24">
         <h1 className="text-display">Меню</h1>
-        <p className="mt-5 max-w-[56ch] text-lg">
+        <Ornament className="mx-auto mt-6" />
+        <p className="mx-auto mt-6 max-w-[52ch] text-lg leading-relaxed text-plum/90">
           Всичко се приготвя на място. Отбележи какво искаш да вземеш, а ние ще ти се обадим, за да потвърдим заявката.
         </p>
       </Container>
@@ -53,16 +54,23 @@ export default async function MenuPage() {
       ) : (
         <>
           <CategoryNav categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} />
-          <Container className="pb-24 pt-4">
-            <div className="mx-auto max-w-[52rem]">
+          <Container className="pb-24 pt-10 md:pt-16">
+            <div className="menu-card mx-auto max-w-[56rem]">
               {categories.map((c) => (
-                <section key={c.id} id={c.slug} aria-labelledby={`${c.slug}-h`} className="scroll-mt-36 pt-14 md:scroll-mt-40">
-                  <h2 id={`${c.slug}-h`} className="text-h2">
-                    {c.name}
-                  </h2>
-                  {c.description && <p className="mt-2 max-w-[56ch]">{c.description}</p>}
-                  <div className="cornice mt-6" aria-hidden="true" />
-                  <ul className="divide-y divide-rose/40">
+                <section
+                  key={c.id}
+                  id={c.slug}
+                  aria-labelledby={`${c.slug}-h`}
+                  className="scroll-mt-36 pt-14 first:pt-2 md:scroll-mt-40 md:pt-20 md:first:pt-4"
+                >
+                  <div className="text-center">
+                    <h2 id={`${c.slug}-h`} className="text-[2.1rem] leading-tight md:text-[2.6rem]">
+                      {c.name}
+                    </h2>
+                    <Ornament className="mx-auto mt-4" />
+                    {c.description && <p className="mx-auto mt-4 max-w-[52ch] text-plum/85">{c.description}</p>}
+                  </div>
+                  <ul className="mt-8 divide-y divide-rose/25">
                     {c.products.map((p) => (
                       <MenuItem key={p.id} product={p} ordersEnabled={settings.orders_enabled} />
                     ))}
@@ -70,11 +78,11 @@ export default async function MenuPage() {
                 </section>
               ))}
 
-              <section aria-labelledby="allergens-h" className="mt-20 border-t border-rose pt-8">
+              <section aria-labelledby="allergens-h" className="mt-20 border-t border-rose/40 pt-8 text-center">
                 <h2 id="allergens-h" className="font-display text-h3 text-wine">
                   Алергени
                 </h2>
-                <p className="mt-2 max-w-[62ch] text-small">
+                <p className="mx-auto mt-2 max-w-[62ch] text-small text-plum/80">
                   Отбелязваме 14-те основни алергена според законите на ЕС: {ALLERGENS.join(", ")}. Ако имаш алергия или
                   непоносимост, кажи ни при поръчката.
                 </p>
@@ -89,21 +97,25 @@ export default async function MenuPage() {
 
 function MenuItem({ product: p, ordersEnabled }: { product: Product; ordersEnabled: boolean }) {
   const price = priceLabel(p.price_cents, p.price_prefix);
+  // Placeholder copy of sample products is for the owner, not for visitors.
+  const description = p.is_sample ? null : p.description;
   return (
-    <li className="flex gap-5 py-6">
+    <li className="flex gap-6 py-7">
       <div className="min-w-0 flex-1">
-        <div className="flex items-baseline gap-3">
-          <h3 className="font-display text-[1.375rem] leading-snug text-wine">{p.name}</h3>
+        <div className="flex items-baseline gap-4">
+          <h3 className="font-display text-[1.35rem] leading-snug text-wine md:text-[1.5rem]">{p.name}</h3>
           <span className="leader hidden sm:block" aria-hidden="true" />
-          <p className={`ml-auto shrink-0 text-right tabular-nums sm:ml-0 ${p.price_cents === null ? "text-small" : "font-semibold"}`}>
+          <p
+            className={`ml-auto shrink-0 text-right tabular-nums sm:ml-0 ${p.price_cents === null ? "text-small italic text-plum/75" : "font-display text-[1.3rem] text-wine"}`}
+          >
             {price}
-            {p.price_cents !== null && p.unit && <span className="font-normal text-plum/80"> / {p.unit}</span>}
+            {p.price_cents !== null && p.unit && <span className="font-sans text-small text-plum/70"> / {p.unit}</span>}
           </p>
         </div>
-        {p.description && <p className="mt-1 max-w-[56ch]">{p.description}</p>}
+        {description && <p className="mt-1.5 max-w-[56ch] text-[0.98rem] leading-relaxed text-plum/80">{description}</p>}
         {(p.tags.length > 0 || p.allergens.length > 0) && (
-          <p className="mt-2 text-small">
-            {p.tags.length > 0 && <span className="font-semibold text-wine">{p.tags.join(" · ")}</span>}
+          <p className="mt-2 text-small text-plum/75">
+            {p.tags.length > 0 && <span className="font-medium text-rose">{p.tags.join(" · ")}</span>}
             {p.tags.length > 0 && p.allergens.length > 0 && <span aria-hidden="true"> · </span>}
             {p.allergens.length > 0 && <span>Алергени: {p.allergens.join(", ")}</span>}
           </p>
@@ -118,5 +130,16 @@ function MenuItem({ product: p, ordersEnabled }: { product: Product; ordersEnabl
         </div>
       )}
     </li>
+  );
+}
+
+/** Small arch between two hairlines – the menu-card flourish. */
+function Ornament({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 16" className={`block h-4 w-[7.5rem] text-rose ${className}`} aria-hidden="true">
+      <path d="M0 12h46M74 12h46" stroke="currentColor" strokeWidth="1" />
+      <path d="M52 14V9a8 8 0 0 1 16 0v5" fill="none" stroke="currentColor" strokeWidth="1" />
+      <path d="M56 14V9.5a4 4 0 0 1 8 0V14" fill="none" stroke="currentColor" strokeWidth="1" />
+    </svg>
   );
 }

@@ -75,8 +75,8 @@ export function ReferenceUploader({
 
   return (
     <fieldset>
-      <legend className="mb-1.5 font-medium">
-        Снимки-вдъхновение <span className="font-normal text-plum/75">(по желание, до {max})</span>
+      <legend className="mb-1 text-[0.95rem] font-medium tracking-[0.01em] text-wine">
+        Снимки-вдъхновение <span className="font-normal text-plum/65">(по желание, до {max})</span>
       </legend>
       <p id={`${id}-hint`} className="mb-3 text-small text-plum/80">
         JPG, PNG или WebP, до 5 MB всяка.
@@ -101,7 +101,7 @@ export function ReferenceUploader({
           <li>
             <label
               htmlFor={id}
-              className="flex h-28 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-t-full border border-dashed border-wine text-center text-small text-wine focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-wine"
+              className="flex h-28 w-20 cursor-pointer flex-col items-center justify-center gap-1 rounded-t-full border border-dashed border-rose text-center transition-colors hover:border-wine hover:bg-blush/20 text-small text-wine focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-wine"
             >
               <span aria-hidden="true" className="text-2xl leading-none">
                 +

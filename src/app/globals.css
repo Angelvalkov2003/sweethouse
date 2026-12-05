@@ -18,7 +18,7 @@
   --font-display: var(--font-yeseva), "Times New Roman", serif;
   --font-sans: var(--font-onest), system-ui, sans-serif;
 
-  --text-display: clamp(2.75rem, 5.6vw + 1rem, 5rem);
+  --text-display: clamp(2.6rem, 4.6vw + 1rem, 4.5rem);
   --text-display--line-height: 1.05;
   --text-h2: clamp(2rem, 2.6vw + 1.2rem, 3.25rem);
   --text-h2--line-height: 1.1;
@@ -37,6 +37,41 @@
 
   --animate-arch-open: arch-open 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-rise: rise 450ms ease-out 850ms both;
+  /* Hero entrance, one after another: heading from above, text from the left, buttons from below. */
+  --animate-hero-drop: hero-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+  --animate-hero-left: hero-left 800ms cubic-bezier(0.22, 1, 0.36, 1) 550ms both;
+  --animate-hero-up: hero-up 800ms cubic-bezier(0.22, 1, 0.36, 1) 950ms both;
+
+  @keyframes hero-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-36px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes hero-left {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes hero-up {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 
   @keyframes arch-open {
     from {
@@ -171,8 +206,81 @@
   .leader {
     flex: 1 1 auto;
     min-width: 1.5rem;
-    border-bottom: 2px dotted var(--color-rose);
+    border-bottom: 1px dotted color-mix(in srgb, var(--color-rose) 80%, transparent);
     transform: translateY(-0.35em);
+  }
+
+  /* The menu as a printed card: a soft paper sheet framed by the double moulding line. */
+  .menu-card {
+    position: relative;
+    background: color-mix(in srgb, var(--color-white) 42%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-rose) 55%, transparent);
+    padding: 2.25rem 1.25rem 2.5rem;
+  }
+  .menu-card::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid color-mix(in srgb, var(--color-rose) 35%, transparent);
+    pointer-events: none;
+  }
+  @media (min-width: 640px) {
+    .menu-card {
+      padding: 3.5rem 3rem 3.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .menu-card {
+      padding: 4.5rem 5rem 4rem;
+    }
+  }
+
+  /* Form fields: keep the page colour even when the browser autofills. */
+  .field-line {
+    color-scheme: light;
+    border-radius: 0;
+  }
+  .field-line:-webkit-autofill,
+  .field-line:-webkit-autofill:hover,
+  .field-line:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-plum);
+    box-shadow: 0 0 0 100px var(--color-petal) inset;
+    transition: background-color 9999s;
+  }
+  .field-line::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.55;
+  }
+  .field-line::-webkit-calendar-picker-indicator:hover {
+    opacity: 0.9;
+  }
+  .qty-select:focus-visible {
+    outline: none;
+    box-shadow: 0 1px 0 0 var(--color-wine);
+  }
+
+  /* Checkbox: hairline square in rose, filled wine with a white tick. */
+  .check {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid var(--color-rose);
+    border-radius: 3px;
+    background: transparent center / 0.8rem no-repeat;
+    cursor: pointer;
+    transition: background-color 150ms, border-color 150ms;
+  }
+  .check:hover {
+    border-color: var(--color-wine);
+  }
+  .check:checked {
+    background-color: var(--color-wine);
+    border-color: var(--color-wine);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .check[aria-invalid="true"] {
+    border-color: var(--color-wine);
+    border-width: 2px;
   }
 
   .prose-sweet p + p {

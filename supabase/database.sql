@@ -285,9 +285,9 @@ insert into public.site_settings (
   'https://www.instagram.com/sweethouse.pinkhouse/',
   'https://www.facebook.com/sweethousepinkhouse/',
   'Безплатни места на улицата пред сладкарницата и платен паркинг наблизо.',
-  'Торта на деня + кафе за 5 €',
-  '5 €',
-  true,
+  null,
+  null,
+  false,
   1,
   3,
   true
@@ -323,11 +323,6 @@ from (values
   ('napitki',           'Студена напитка',           'studena-napitka',          'Примерен продукт – смени описанието и цената.', 'чаша',   false, 20)
 ) as p(category_slug, name, slug, description, unit, orderable, sort_order)
 join public.categories c on c.slug = p.category_slug;
-
--- Промоцията от социалните мрежи
-insert into public.products (category_id, name, slug, description, price_cents, unit, tags, is_featured, is_orderable, is_sample, sort_order)
-select id, 'Торта на деня + кафе', 'torta-na-deniya-kafe', 'Парче от тортата на деня и кафе по избор.', 500, 'порция', array['промоция'], true, false, false, 10
-from public.categories where slug = 'deserti';
 
 -- Галерия: реалните снимки на сладкарницата (в public/images)
 insert into public.gallery_images (url, alt, sort_order) values

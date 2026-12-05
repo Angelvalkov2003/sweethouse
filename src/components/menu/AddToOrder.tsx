@@ -1,67 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { addToCart, MAX_QTY, useCart } from "@/lib/cart";
+import { addToCart, useCart } from "@/lib/cart";
 
 type Props = { id: string; name: string; price_cents: number | null; unit: string };
 
-/** Quantity stepper + "Добави към поръчката". */
+/** One quiet button: adds one piece per click. Quantities are adjusted on the order page. */
 export function AddToOrder({ id, name, price_cents, unit }: Props) {
-  const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
   const inCart = useCart().find((i) => i.id === id)?.quantity ?? 0;
 
-  useEffect(() => {
-    if (!added) return;
-    const t = window.setTimeout(() => setAdded(false), 2200);
-    return () => window.clearTimeout(t);
-  }, [added]);
-
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-3">
-      <div className="inline-flex items-center rounded-ui border border-plum/40 bg-white" role="group" aria-label={`Количество за ${name}`}>
-        <button
-          type="button"
-          className="inline-flex size-11 items-center justify-center text-wine disabled:opacity-40"
-          onClick={() => setQty((q) => Math.max(1, q - 1))}
-          disabled={qty <= 1}
-          aria-label="Намали количеството"
-        >
-          <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">
-            <path d="M3 8h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-        </button>
-        <output className="w-8 text-center font-semibold tabular-nums" aria-live="polite">
-          {qty}
-        </output>
-        <button
-          type="button"
-          className="inline-flex size-11 items-center justify-center text-wine disabled:opacity-40"
-          onClick={() => setQty((q) => Math.min(MAX_QTY, q + 1))}
-          disabled={qty >= MAX_QTY}
-          aria-label="Увеличи количеството"
-        >
-          <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">
-            <path d="M3 8h10M8 3v10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-        </button>
-      </div>
+    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 sm:flex-row-reverse">
       <button
         type="button"
-        onClick={() => {
-          addToCart({ id, name, price_cents, unit }, qty);
-          setAdded(true);
-          setQty(1);
-        }}
-        className="inline-flex min-h-11 items-center rounded-ui border border-wine px-4 font-semibold text-wine transition-colors hover:bg-wine hover:text-white"
+        onClick={() => addToCart({ id, name, price_cents, unit }, 1)}
+        aria-label={inCart > 0 ? `Добави още едно: ${name}` : `Добави към поръчката: ${name}`}
+        className="group inline-flex min-h-11 items-center gap-2.5 rounded-full border border-rose/70 px-5 text-[0.95rem] font-medium tracking-[0.01em] text-wine transition-colors duration-200 hover:border-wine hover:bg-wine hover:text-white"
       >
-        {added ? "Добавено" : "Добави към поръчката"}
+        <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
+          <path d="M8 2.5v11M2.5 8h11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+        {inCart > 0 ? "Добави още" : "Добави"}
       </button>
-      <span role="status" className="text-small">
+      <span role="status" className="text-small text-plum/80">
         {inCart > 0 && (
           <>
-            В поръчката: {inCart}.{" "}
+            <svg viewBox="0 0 16 16" className="mr-1.5 inline size-3.5 align-[-2px] text-rose" aria-hidden="true">
+              <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            В поръчката: <span className="tabular-nums">{inCart}</span>
+            <span aria-hidden="true"> · </span>
             <Link href="/poruchka" className="link">
               Виж поръчката
             </Link>

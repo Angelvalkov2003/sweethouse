@@ -1,7 +1,12 @@
 import { forwardRef, useId, type ComponentProps, type ReactNode } from "react";
 
+/** Single-line fields: no box, just a fine rose rule that turns wine on focus. */
 const control =
-  "block w-full rounded-ui border border-plum/40 bg-white px-4 py-3 text-base text-plum placeholder:text-plum/60 transition-colors hover:border-plum/70 focus:border-wine focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-wine aria-[invalid=true]:border-wine aria-[invalid=true]:border-2 disabled:bg-petal min-h-12";
+  "field-line block w-full min-h-12 border-0 border-b border-rose/70 bg-transparent px-1 py-2.5 text-base text-plum placeholder:text-plum/45 transition-[border-color,box-shadow] duration-200 hover:border-wine/60 focus:border-wine focus:shadow-[0_1px_0_0_var(--color-wine)] focus-visible:outline-none aria-[invalid=true]:border-wine aria-[invalid=true]:shadow-[0_1px_0_0_var(--color-wine)] disabled:cursor-not-allowed disabled:opacity-50";
+
+/** Multi-line fields: a hairline frame on the page colour (no white box). */
+const area =
+  "block w-full min-h-28 border border-rose/60 bg-transparent px-4 py-3 text-base text-plum placeholder:text-plum/45 transition-[border-color,box-shadow] duration-200 hover:border-wine/60 focus:border-wine focus:shadow-[0_0_0_1px_var(--color-wine)] focus-visible:outline-none aria-[invalid=true]:border-wine aria-[invalid=true]:shadow-[0_0_0_1px_var(--color-wine)]";
 
 type FieldShellProps = {
   label: ReactNode;
@@ -17,10 +22,10 @@ type FieldShellProps = {
 export function FieldShell({ label, hint, error, optional, className = "", id, children, counter }: FieldShellProps) {
   return (
     <div className={className}>
-      <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="font-medium text-plum">
+      <div className="mb-1 flex items-baseline justify-between gap-3">
+        <label htmlFor={id} className="text-[0.95rem] font-medium tracking-[0.01em] text-wine">
           {label}
-          {optional && <span className="font-normal text-plum/75"> (по желание)</span>}
+          {optional && <span className="font-normal text-plum/65"> (по желание)</span>}
         </label>
         {counter}
       </div>
@@ -97,7 +102,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         rows={rows}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy(id, hint, error)}
-        className={`${control} resize-y ${className}`}
+        className={`${area} resize-y ${className}`}
         {...props}
       />
     </FieldShell>
@@ -127,7 +132,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, hint, error)}
-          className={`${control} appearance-none pr-10 ${className}`}
+          className={`${control} cursor-pointer appearance-none pr-9 ${className}`}
           {...props}
         >
           {children}
@@ -135,9 +140,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         <svg
           aria-hidden="true"
           viewBox="0 0 16 16"
-          className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-wine"
+          className="pointer-events-none absolute right-1.5 top-1/2 size-3.5 -translate-y-1/2 text-wine"
         >
-          <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+          <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </div>
     </FieldShell>
@@ -166,7 +171,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           type="checkbox"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-1 size-5 shrink-0 cursor-pointer accent-wine"
+          className="check mt-0.5 shrink-0"
           {...props}
         />
         <label htmlFor={id} className="cursor-pointer text-small">
@@ -196,9 +201,9 @@ export function Honeypot(props: ComponentProps<"input">) {
 
 export function FormAlert({ tone = "error", children }: { tone?: "error" | "success" | "info"; children: ReactNode }) {
   const styles = {
-    error: "border-wine text-wine bg-white",
-    success: "border-wine text-plum bg-white",
-    info: "border-rose text-plum bg-white",
+    error: "border-wine text-wine bg-blush/25",
+    success: "border-wine text-plum bg-blush/25",
+    info: "border-rose text-plum bg-blush/25",
   }[tone];
   return (
     <div role={tone === "error" ? "alert" : "status"} className={`border-l-4 px-4 py-3 ${styles}`}>
