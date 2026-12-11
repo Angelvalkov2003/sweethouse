@@ -14,6 +14,9 @@ begin;
 -- 1. Изтриване на старата база на сайта
 -- ---------------------------------------------------------------------
 drop table if exists public.admin_login_attempts cascade;
+drop table if exists public.highlights cascade;
+drop table if exists public.cake_flavors cascade;
+drop table if exists public.cake_occasions cascade;
 drop table if exists public.faqs cascade;
 drop table if exists public.gallery_images cascade;
 drop table if exists public.events cascade;
@@ -80,6 +83,24 @@ create table public.site_settings (
   min_lead_days          smallint not null default 1 check (min_lead_days between 0 and 60),
   custom_cake_lead_days  smallint not null default 3 check (custom_cake_lead_days between 0 and 90),
   orders_enabled         boolean not null default true,
+  tiktok_url             text,
+  -- Страница „Меню“ (скрита, докато менюто се подготвя)
+  menu_enabled           boolean not null default false,
+  -- „Поръчай за вкъщи“ на началната страница (продуктите с „На началната страница“)
+  quick_title            text not null default 'Поръчай за вкъщи' check (length(trim(quick_title)) > 0),
+  quick_intro            text,
+  -- Страница „Торти по поръчка“
+  cakes_title            text not null default 'Торти по поръчка за всеки повод' check (length(trim(cakes_title)) > 0),
+  cakes_intro            text not null default '',
+  cakes_image_url        text,
+  cakes_image_public_id  text,
+  cakes_tips             text[] not null default '{}',
+  -- Банерът на началната страница: видео и/или широка снимка (Cloudinary)
+  hero_video_url         text,
+  hero_video_public_id   text,
+  hero_image_url         text,
+  hero_image_public_id   text,
+  highlights_title       text not null default 'Акценти на седмицата' check (length(trim(highlights_title)) > 0),
   updated_at             timestamptz not null default now(),
   constraint opening_hours_is_array check (jsonb_typeof(opening_hours) = 'array')
 );
@@ -169,6 +190,48 @@ create table public.gallery_images (
   updated_at  timestamptz not null default now()
 );
 
+-- Акценти на седмицата/месеца (слайдърът на началната страница)
+create table public.highlights (
+  id               uuid primary key default gen_random_uuid(),
+  title            text not null check (length(trim(title)) > 0),
+  description      text,
+  image_url        text not null,
+  image_public_id  text,
+  link_url         text check (link_url is null or link_url ~ '^(/|https://)'),
+  link_label       text,
+  starts_on        date,
+  ends_on          date,
+  sort_order       integer not null default 0,
+  is_visible       boolean not null default true,
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now(),
+  constraint highlights_end_after_start check (ends_on is null or starts_on is null or ends_on >= starts_on)
+);
+
+-- „За какъв повод?“ на страница „Торти по поръчка“
+create table public.cake_occasions (
+  id               uuid primary key default gen_random_uuid(),
+  title            text not null check (length(trim(title)) > 0),
+  description      text,
+  image_url        text,
+  image_public_id  text,
+  sort_order       integer not null default 0,
+  is_visible       boolean not null default true,
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now()
+);
+
+-- Вкусовете за торти: списък на страницата и падащо меню във формата
+create table public.cake_flavors (
+  id           uuid primary key default gen_random_uuid(),
+  name         text not null check (length(trim(name)) > 0),
+  description  text,
+  sort_order   integer not null default 0,
+  is_visible   boolean not null default true,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+
 create table public.faqs (
   id          uuid primary key default gen_random_uuid(),
   question    text not null check (length(trim(question)) > 0),
@@ -197,6 +260,9 @@ create index orders_pickup_idx         on public.orders (pickup_date);
 create index orders_ip_created_idx     on public.orders (ip_hash, created_at desc);
 create index events_starts_idx         on public.events (starts_at) where is_visible;
 create index gallery_sort_idx          on public.gallery_images (sort_order) where is_visible;
+create index highlights_sort_idx       on public.highlights (sort_order) where is_visible;
+create index cake_occasions_sort_idx   on public.cake_occasions (sort_order) where is_visible;
+create index cake_flavors_sort_idx     on public.cake_flavors (sort_order) where is_visible;
 create index faqs_sort_idx             on public.faqs (sort_order) where is_visible;
 create index login_attempts_ip_idx     on public.admin_login_attempts (ip_hash, attempted_at desc);
 
@@ -206,6 +272,9 @@ create trigger products_updated_at       before update on public.products       
 create trigger orders_updated_at         before update on public.orders         for each row execute function public.set_updated_at();
 create trigger events_updated_at         before update on public.events         for each row execute function public.set_updated_at();
 create trigger gallery_images_updated_at before update on public.gallery_images for each row execute function public.set_updated_at();
+create trigger highlights_updated_at     before update on public.highlights     for each row execute function public.set_updated_at();
+create trigger cake_occasions_updated_at before update on public.cake_occasions for each row execute function public.set_updated_at();
+create trigger cake_flavors_updated_at   before update on public.cake_flavors   for each row execute function public.set_updated_at();
 create trigger faqs_updated_at           before update on public.faqs           for each row execute function public.set_updated_at();
 
 -- ---------------------------------------------------------------------
@@ -220,6 +289,9 @@ alter table public.products             enable row level security;
 alter table public.orders               enable row level security;
 alter table public.events               enable row level security;
 alter table public.gallery_images       enable row level security;
+alter table public.highlights           enable row level security;
+alter table public.cake_occasions       enable row level security;
+alter table public.cake_flavors         enable row level security;
 alter table public.faqs                 enable row level security;
 alter table public.admin_login_attempts enable row level security;
 
@@ -242,6 +314,15 @@ create policy "Публично четене на видимите събити�
 create policy "Публично четене на видимите снимки" on public.gallery_images
   for select to anon, authenticated using (is_visible);
 
+create policy "Публично четене на видимите акценти" on public.highlights
+  for select to anon, authenticated using (is_visible);
+
+create policy "Публично четене на видимите поводи" on public.cake_occasions
+  for select to anon, authenticated using (is_visible);
+
+create policy "Публично четене на видимите вкусове" on public.cake_flavors
+  for select to anon, authenticated using (is_visible);
+
 create policy "Публично четене на видимите въпроси" on public.faqs
   for select to anon, authenticated using (is_visible);
 
@@ -256,7 +337,8 @@ grant execute on all functions in schema public to service_role;
 
 revoke all on all tables in schema public from anon, authenticated;
 grant select on public.site_settings, public.categories, public.products,
-  public.events, public.gallery_images, public.faqs to anon, authenticated;
+  public.events, public.gallery_images, public.highlights, public.cake_occasions, public.cake_flavors,
+  public.faqs to anon, authenticated;
 -- orders и admin_login_attempts: без никакви права за anon / authenticated.
 
 -- ---------------------------------------------------------------------
@@ -266,7 +348,7 @@ grant select on public.site_settings, public.categories, public.products,
 insert into public.site_settings (
   id, phone, email, address, maps_url, opening_hours, instagram_url, facebook_url,
   parking_note, promo_text, promo_sticker, promo_enabled,
-  min_lead_days, custom_cake_lead_days, orders_enabled
+  min_lead_days, custom_cake_lead_days, orders_enabled, cakes_intro, cakes_tips
 ) values (
   1,
   '0885 299 977',
@@ -290,7 +372,13 @@ insert into public.site_settings (
   false,
   1,
   3,
-  true
+  true,
+  'Кажи ни повода, а тортата е наша грижа. Правим я на място, с подбрани продукти – от идеята до последната перла.',
+  array[
+    'Цената уточняваме по телефона, когато знаем размера и декорацията.',
+    'Снимка за вдъхновение помага много – дори да е от телефона.',
+    'Заявката е потвърдена, след като ти се обадим.'
+  ]
 );
 
 insert into public.categories (name, slug, description, image_url, sort_order) values
@@ -326,6 +414,18 @@ from (values
 ) as p(category_slug, name, slug, description, unit, orderable, sort_order, price_cents, image_url)
 join public.categories c on c.slug = p.category_slug;
 
+-- „Поръчай за вкъщи“ на началната страница
+update public.products set is_featured = true where slug in ('bento-torta', 'avtorski-desert', 'tarteleti');
+
+-- „За какъв повод?“ на страница „Торти по поръчка“
+insert into public.cake_occasions (title, description, image_url, sort_order) values
+  ('Рожден ден',      'С името, годините и вкуса, който рожденикът обича.',   '/images/torta-ot-skapoto.webp', 10),
+  ('Детски празник',  'Любим герой, влакче или зайче – кажи ни темата.',      '/images/torta-mini-maus.webp',  20),
+  ('Специален повод', 'Посрещане на бебе, годишнина или празник у дома.',     '/images/torta-zaiche.webp',     30),
+  ('Бенто торта',     'Малка бутикова торта – за подарък или просто така.',   '/images/torta-byala.webp',      40);
+
+-- Вкусовете (cake_flavors) се въвеждат от админа: „Торти“ → „Вкусове“.
+
 -- Галерия: реалните снимки на сладкарницата (в public/images)
 insert into public.gallery_images (url, alt, sort_order) values
   ('/images/torta-zaiche.webp',               'Торта със зайче от фондан, розова панделка и балончета', 10),
@@ -338,6 +438,13 @@ insert into public.gallery_images (url, alt, sort_order) values
   ('/images/torta-ot-skapoto.webp',           'Бяла торта с кремова декорация', 80),
   ('/images/koledni-sladoledki.webp',         'Коледни десерти на клечка в бяла кутия', 90),
   ('/images/koledni-medenki.webp',            'Коледни меденки с картинки', 100);
+
+-- Акценти: коледните изделия от снимките на сладкарницата. Сменят се от админа („Акценти“).
+insert into public.highlights (title, image_url, link_url, link_label, sort_order) values
+  ('Коледни торти',             '/images/koledna-torta-dyado-koleda.webp', '/torti-po-poruchka#zayavka', 'Поръчай торта', 10),
+  ('Коледни меденки',           '/images/koledni-medenki.webp',            null,                         null,            20),
+  ('Коледна елха',              '/images/koledna-elha.webp',               null,                         null,            30),
+  ('Коледни десерти на клечка', '/images/koledni-sladoledki.webp',         null,                         null,            40);
 
 insert into public.faqs (question, answer, sort_order) values
   ('Къде се намирате?',

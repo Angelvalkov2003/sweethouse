@@ -60,7 +60,10 @@ export function GalleryManager({ images }: { images: GalleryImage[] }) {
         <h2 id="upload-h" className="text-h3">
           Качи снимки
         </h2>
-        <p className="mt-1 text-small">Можеш да избереш няколко наведнъж. Всяка снимка трябва да има кратко описание.</p>
+        <p className="mt-1 text-small">
+          Можеш да избереш няколко наведнъж. Всяка снимка трябва да има кратко описание. На сайта снимките са във формат 4:5
+          (като в Instagram) – друг формат се изрязва от центъра.
+        </p>
         <label
           htmlFor={inputId}
           className="mt-4 inline-flex min-h-12 cursor-pointer items-center rounded-ui border border-wine px-5 font-semibold text-wine focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-wine"
@@ -94,7 +97,7 @@ export function GalleryManager({ images }: { images: GalleryImage[] }) {
             {pending.map((p, i) => (
               <div key={p.public_id} className="flex items-end gap-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={thumb(p.url, 160, 160)} alt="" className="size-20 shrink-0 object-cover" />
+                <img src={thumb(p.url, 160)} alt="" className="aspect-[4/5] w-20 shrink-0 object-cover" />
                 <Input
                   wrapperClassName="flex-1"
                   label={`Описание на снимка ${i + 1}`}
@@ -139,7 +142,7 @@ function GalleryRow({ image, handle }: { image: GalleryImage; handle: React.Reac
     <div className="flex items-start gap-2 border-b border-rose/40 px-2 py-3 last:border-b-0">
       {handle}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={thumb(image.url, 160, 160)} alt="" className="size-20 shrink-0 object-cover" />
+      <img src={thumb(image.url, 160)} alt="" className="aspect-[4/5] w-20 shrink-0 object-cover" />
       <div className="min-w-0 flex-1">
         <form action={action} className="space-y-2">
           <input type="hidden" name="id" value={image.id} />

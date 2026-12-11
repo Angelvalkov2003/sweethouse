@@ -1,99 +1,173 @@
 import Link from "next/link";
+import { Bow } from "@/components/brand/Bow";
+import { OpenStatus } from "@/components/layout/OpenStatus";
+import { HeroVideo } from "@/components/site/HeroVideo";
+import { HighlightsSlider } from "@/components/site/HighlightsSlider";
+import { ProductCard } from "@/components/menu/ProductCard";
 import { PhotoGallery } from "@/components/site/PhotoGallery";
 import { OrderSteps } from "@/components/site/OrderSteps";
 import { VisitUs } from "@/components/site/VisitUs";
 import { Photo } from "@/components/ui/Photo";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS, SITE } from "@/config/site";
-import { getGallery, getHomeCategories, getSettings } from "@/lib/data/public";
+import { getGallery, getHighlights, getQuickProducts, getSettings } from "@/lib/data/public";
+import { phoneToTel } from "@/lib/format";
+import { heroVideoPoster, imageAtWidth } from "@/lib/media";
 import { reveal } from "@/lib/reveal";
 
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const [settings, categories, gallery] = await Promise.all([getSettings(), getHomeCategories(), getGallery()]);
-  const withPhoto = categories.filter((c) => c.image_url).slice(0, 3);
-  const withoutPhoto = categories.filter((c) => !withPhoto.includes(c));
+  const [settings, quick, gallery, highlights] = await Promise.all([
+    getSettings(),
+    getQuickProducts(),
+    getGallery(),
+    getHighlights(),
+  ]);
+  const secondary = settings.menu_enabled
+    ? { href: "/menu", label: "Виж менюто" }
+    : quick.length > 0
+      ? { href: "#za-vkashti", label: settings.quick_title }
+      : null;
+  const quickIntro =
+    settings.quick_intro ??
+    "Добави каквото искаш, избери кога да го вземеш от сладкарницата – ще ти се обадим, за да потвърдим.";
 
   return (
     <>
-      {/* 1. Hero */}
-      <section aria-labelledby="hero-heading" className="overflow-hidden">
-        <Container className="grid items-center gap-10 pb-20 pt-8 md:grid-cols-[1.05fr_0.95fr] md:gap-20 md:pb-32 md:pt-20">
-          <div className="relative order-2 mx-auto w-full max-w-[22rem] sm:max-w-[26rem] md:max-w-[32rem]">
-            <Photo
-              src={PHOTOS.interiorVitrina.src}
-              alt={PHOTOS.interiorVitrina.alt}
-              sizes="(min-width: 768px) 32rem, 90vw"
-              priority
-              framed
-              animate
-            />
+      {/* 1. Banner: video (or a wide photo until there is one), with the welcome panel over its lower edge */}
+      <section aria-labelledby="hero-heading">
+        <div className="relative">
+          {/* On lg+ the banner fills the first screen below the header, leaving room for the panel's overhang. */}
+          <div className="relative h-[min(52svh,26rem)] w-full overflow-hidden bg-petal sm:h-[min(56svh,36rem)] lg:h-[calc(100svh-9.5rem)] lg:max-h-[54rem] lg:min-h-[32rem]">
+            {settings.hero_video_url ? (
+              <HeroVideo
+                src={settings.hero_video_url}
+                poster={settings.hero_image_url ? imageAtWidth(settings.hero_image_url, 1920) : heroVideoPoster(settings.hero_video_url, 1920)}
+              />
+            ) : (
+              <SmartImage
+                src={settings.hero_image_url ?? PHOTOS.interiorVitrina.src}
+                alt={settings.hero_image_url ? "" : PHOTOS.interiorVitrina.alt}
+                fill
+                priority
+                sizes="100vw"
+                className={`object-cover ${settings.hero_image_url ? "" : "object-[50%_62%] lg:object-[50%_63%]"}`}
+              />
+            )}
           </div>
 
-          <div className="order-1">
-            <h1 id="hero-heading" className="text-display motion-safe:animate-hero-drop">
-              Заслужаваш торта и&nbsp;кафе.
-            </h1>
-            <p className="mt-7 max-w-[32rem] text-lg leading-relaxed text-plum/90 motion-safe:animate-hero-left md:text-xl md:leading-relaxed">
-              Розовата къща на ул.&nbsp;„Търговска“&nbsp;78 в Стамболийски. Торти по поръчка, бенто торти, авторски
-              десерти и bubble tea – всичко правим тук, на място.
-            </p>
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 motion-safe:animate-hero-up">
-              <ButtonLink href="/torti-po-poruchka#zayavka">Поръчай торта</ButtonLink>
-              <ButtonLink href="/menu" variant="quiet" className="text-lg">
-                Виж менюто
-              </ButtonLink>
+          <Container className="relative -mt-12 sm:-mt-20 lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0">
+            <div className="panel bg-white sm:max-w-[36rem] lg:w-[37rem] lg:max-w-none lg:translate-y-12">
+              <h1
+                id="hero-heading"
+                className="text-display text-balance motion-safe:animate-hero-drop lg:[@media(max-height:52rem)]:text-[3.4rem]"
+              >
+                Заслужаваш торта и&nbsp;кафе.
+              </h1>
+              <Bow align="left" className="mt-5 motion-safe:animate-hero-left md:mt-6" />
+              <p className="mt-5 max-w-[32rem] leading-relaxed text-plum/90 motion-safe:animate-hero-left sm:text-lg md:mt-6 lg:text-xl lg:leading-relaxed lg:[@media(max-height:52rem)]:text-lg">
+                Розовата къща на ул.&nbsp;„Търговска“ 78 в&nbsp;Стамболийски. Торти по поръчка, бенто торти, авторски
+                десерти и bubble tea – всичко правим тук, на място.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 motion-safe:animate-hero-up md:mt-9">
+                <ButtonLink href="/torti-po-poruchka#zayavka">Поръчай торта</ButtonLink>
+                {secondary && (
+                  <ButtonLink href={secondary.href} variant="quiet" className="text-lg">
+                    {secondary.label}
+                  </ButtonLink>
+                )}
+              </div>
             </div>
+          </Container>
+        </div>
+
+        <Container className="pb-16 pt-8 md:pb-20 lg:pt-5">
+          <div className="text-small lg:ml-auto lg:w-max lg:text-right">
+            <OpenStatus hours={settings.opening_hours} className="font-medium" />
+            <p className="mt-1">
+              <a href={`tel:${phoneToTel(settings.phone)}`} className="link tabular-nums">
+                {settings.phone}
+              </a>
+            </p>
           </div>
         </Container>
       </section>
 
-      {/* 3. What we make */}
-      <Section labelledBy="make-heading">
-        <Container>
-          <SectionHeading
-            id="make-heading"
-            title="Какво правим"
-            intro="Торти, десерти и сладкиши – приготвени на място, с подбрани продукти. А към тях – кафе."
-          />
-          <ul className="mt-14 grid gap-x-10 gap-y-14 sm:grid-cols-3">
-            {withPhoto.map((c, i) => (
-              <li key={c.slug} {...reveal("up", i * 150)}>
-                <Link href={`/menu#${c.slug}`} className="group block">
-                  <Photo
-                    src={c.image_url}
-                    alt=""
-                    sizes="(min-width: 640px) 30vw, 90vw"
-                    priority={i === 0}
-                  />
-                  <span className="mt-5 block text-center font-display text-[1.375rem] leading-tight text-wine group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 md:text-h3">
-                    {c.name}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {withoutPhoto.length > 0 && (
-            <p className="mt-10 text-lg" {...reveal("up")}>
-              Още в менюто:{" "}
-              {withoutPhoto.map((c, i) => (
-                <span key={c.slug}>
-                  <Link href={`/menu#${c.slug}`} className="link">
-                    {c.name}
+      {/* 2. Highlights of the week/month */}
+      {highlights.length > 0 && (
+        <Section tone="petal" labelledBy="highlights-heading">
+          <Container>
+            <HighlightsSlider
+              items={highlights}
+              label={settings.highlights_title}
+              heading={<SectionHeading id="highlights-heading" title={settings.highlights_title} />}
+            />
+          </Container>
+        </Section>
+      )}
+
+      {/* 3. Quick order: what can be ordered for home right now */}
+      {quick.length > 0 && (
+        <Section id="za-vkashti" labelledBy="quick-heading" className="scroll-mt-16">
+          {quick.length < 3 ? (
+            // One or two dishes would leave a gap in a three-column grid, so they sit beside the heading.
+            <Container className="grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+              <div>
+                <SectionHeading id="quick-heading" title={settings.quick_title} intro={quickIntro} />
+                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" {...reveal("up", 250)}>
+                  {settings.orders_enabled && (
+                    <ButtonLink href="/poruchka" variant="secondary">
+                      Към поръчката
+                    </ButtonLink>
+                  )}
+                  {settings.menu_enabled && (
+                    <ButtonLink href="/menu" variant="quiet">
+                      Цялото меню
+                    </ButtonLink>
+                  )}
+                </div>
+              </div>
+              <ul
+                className={`grid gap-x-6 gap-y-14 md:gap-x-10 ${quick.length === 2 ? "grid-cols-2" : "mx-auto w-full max-w-[22rem]"}`}
+              >
+                {quick.map((p, i) => (
+                  <ProductCard key={p.id} product={p} index={i} ordersEnabled={settings.orders_enabled} />
+                ))}
+              </ul>
+            </Container>
+          ) : (
+            <Container>
+              <div className="flex flex-wrap items-end justify-between gap-6">
+                <SectionHeading id="quick-heading" title={settings.quick_title} intro={quickIntro} />
+                {settings.menu_enabled && (
+                  <Link href="/menu" className="link text-lg" {...reveal("left", 200)}>
+                    Цялото меню
                   </Link>
-                  {i < withoutPhoto.length - 1 && <span aria-hidden="true"> · </span>}
-                </span>
-              ))}
-            </p>
+                )}
+              </div>
+              <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-3 md:gap-x-12 md:gap-y-16">
+                {quick.map((p, i) => (
+                  <ProductCard key={p.id} product={p} index={i} ordersEnabled={settings.orders_enabled} />
+                ))}
+              </ul>
+              {settings.orders_enabled && (
+                <p className="mt-14 text-center" {...reveal("up")}>
+                  <ButtonLink href="/poruchka" variant="secondary">
+                    Към поръчката
+                  </ButtonLink>
+                </p>
+              )}
+            </Container>
           )}
-        </Container>
-      </Section>
+        </Section>
+      )}
 
       {/* 4. Custom cakes */}
-      <Section cornice labelledBy="cakes-heading">
-        <Container className="grid items-center gap-12 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
+      <Section cornice={quick.length > 0} labelledBy="cakes-heading">
+        <Container className="grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
           <div>
             <SectionHeading
               id="cakes-heading"

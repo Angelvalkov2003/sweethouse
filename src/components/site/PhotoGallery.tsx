@@ -2,7 +2,7 @@ import { Photo } from "@/components/ui/Photo";
 import type { GalleryPhoto } from "@/lib/data/public";
 import { reveal } from "@/lib/reveal";
 
-/** Square photos, at most three to a row, with plenty of white between them. */
+/** 4:5 photos, at most three to a row, with plenty of white between them. */
 export function PhotoGallery({ photos, limit = 6 }: { photos: GalleryPhoto[]; limit?: number }) {
   const items = photos.slice(0, limit);
   return (

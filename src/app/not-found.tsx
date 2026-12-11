@@ -15,8 +15,8 @@ export default function NotFound() {
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
             <ButtonLink href="/">Към началото</ButtonLink>
-            <ButtonLink href="/menu" variant="quiet">
-              Виж менюто
+            <ButtonLink href="/torti-po-poruchka" variant="quiet">
+              Торти по поръчка
             </ButtonLink>
           </div>
         </div>

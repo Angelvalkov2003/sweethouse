@@ -36,8 +36,8 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
         </div>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
           <ButtonLink href="/">Към началото</ButtonLink>
-          <ButtonLink href="/menu" variant="quiet">
-            Виж менюто
+          <ButtonLink href="/torti-po-poruchka" variant="quiet">
+            Торти по поръчка
           </ButtonLink>
         </div>
       </div>

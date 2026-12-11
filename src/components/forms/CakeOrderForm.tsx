@@ -13,7 +13,9 @@ import { ConfirmNote, ContactFields, OrdersDisabled, PickupFields, useOrderSubmi
 const schema = cakeOrderSchema.omit({ type: true, startedAt: true });
 type Values = z.input<typeof schema>;
 
-export function CakeOrderForm({ settings }: { settings: FormSettings }) {
+const FLAVOR_LATER = "Ще уточним по телефона";
+
+export function CakeOrderForm({ settings, flavors }: { settings: FormSettings; flavors: string[] }) {
   const form = useForm<Values>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -74,13 +76,35 @@ export function CakeOrderForm({ settings }: { settings: FormSettings }) {
             error={errors.servings?.message}
             {...form.register("servings")}
           />
-          <Input
-            label="Вкус / пълнеж"
-            optional
-            placeholder="ако вече знаеш"
-            error={errors.flavor?.message}
-            {...form.register("flavor")}
-          />
+          {flavors.length > 0 ? (
+            <Select
+              label="Вкус / пълнеж"
+              optional
+              hint={
+                <a href="#vkusove" className="link">
+                  Виж вкусовете
+                </a>
+              }
+              error={errors.flavor?.message}
+              {...form.register("flavor")}
+            >
+              <option value="">Избери вкус</option>
+              {flavors.map((f) => (
+                <option key={f} value={f}>
+                  {f}
+                </option>
+              ))}
+              <option value={FLAVOR_LATER}>{FLAVOR_LATER}</option>
+            </Select>
+          ) : (
+            <Input
+              label="Вкус / пълнеж"
+              optional
+              placeholder="ако вече знаеш"
+              error={errors.flavor?.message}
+              {...form.register("flavor")}
+            />
+          )}
         </div>
         <Input
           label="Надпис"

@@ -74,11 +74,13 @@ export async function deleteCategory(fd: FormData) {
   redirect("/admin/menu");
 }
 
-export async function reorder(table: "categories" | "products" | "gallery_images" | "faqs", ids: string[]): Promise<ActionState> {
+const SORTABLE = ["categories", "products", "gallery_images", "faqs", "highlights", "cake_occasions", "cake_flavors"] as const;
+
+export async function reorder(table: (typeof SORTABLE)[number], ids: string[]): Promise<ActionState> {
   await requireAdmin();
   const client = db();
   if (!client) return NO_DB;
-  if (!["categories", "products", "gallery_images", "faqs"].includes(table)) return failed("Невалидна таблица.");
+  if (!SORTABLE.includes(table)) return failed("Невалидна таблица.");
   const results = await Promise.all(
     ids.slice(0, 500).map((id, i) => client.from(table).update({ sort_order: (i + 1) * 10 }).eq("id", id)),
   );

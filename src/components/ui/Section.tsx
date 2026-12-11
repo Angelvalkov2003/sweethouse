@@ -47,7 +47,7 @@ export function SectionHeading({
 }) {
   return (
     <div className={`max-w-[40rem] ${className}`}>
-      <h2 id={id} className="text-h2" {...reveal("up")}>
+      <h2 id={id} className="text-h2 text-balance" {...reveal("up")}>
         {title}
       </h2>
       <Bow align="left" className="mt-5" {...reveal("left", 100)} />

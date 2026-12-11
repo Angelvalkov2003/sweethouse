@@ -5,7 +5,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const root = path.resolve(import.meta.dirname, "..");
-const PETAL = "#F1DFDD";
+const PETAL = "#F4E2E9";
 
 // Original file name (in snimki/) → optimised name (in public/images/)
 const PHOTOS = {

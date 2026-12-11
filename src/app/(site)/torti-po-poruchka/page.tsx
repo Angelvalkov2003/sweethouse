@@ -8,7 +8,7 @@ import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS } from "@/config/site";
-import { getFaqs, getGallery, getSettings } from "@/lib/data/public";
+import { getCakeFlavors, getCakeOccasions, getFaqs, getGallery, getSettings } from "@/lib/data/public";
 import { toFormSettings } from "@/lib/form-settings";
 
 export const revalidate = 3600;
@@ -20,24 +20,27 @@ export const metadata: Metadata = {
   alternates: { canonical: "/torti-po-poruchka" },
 };
 
-const OCCASIONS = [
-  { title: "Рожден ден", text: "С името, годините и вкуса, който рожденикът обича.", photo: PHOTOS.tortaOtSkapoto },
-  { title: "Детски празник", text: "Любим герой, влакче или зайче – кажи ни темата.", photo: PHOTOS.tortaMiniMaus },
-  { title: "Специален повод", text: "Посрещане на бебе, годишнина или празник у дома.", photo: PHOTOS.tortaZaiche },
-  { title: "Бенто торта", text: "Малка бутикова торта – за подарък или просто така.", photo: PHOTOS.tortaByala },
-];
-
 export default async function CustomCakesPage() {
-  const [settings, faqs, gallery] = await Promise.all([getSettings(), getFaqs(), getGallery()]);
+  const [settings, faqs, gallery, occasions, flavors] = await Promise.all([
+    getSettings(),
+    getFaqs(),
+    getGallery(),
+    getCakeOccasions(),
+    getCakeFlavors(),
+  ]);
+  const formSettings = toFormSettings(settings);
+  const intro = settings.cakes_image_url
+    ? { src: settings.cakes_image_url, alt: settings.cakes_title }
+    : PHOTOS.tortaMiniMaus;
 
   return (
     <>
       <PageIntro
-        title="Торти по поръчка за всеки повод"
+        title={settings.cakes_title}
         aside={
           <Photo
-            src={PHOTOS.tortaMiniMaus.src}
-            alt={PHOTOS.tortaMiniMaus.alt}
+            src={intro.src}
+            alt={intro.alt}
             sizes="(min-width: 768px) 24rem, 80vw"
             priority
             framed
@@ -45,29 +48,33 @@ export default async function CustomCakesPage() {
           />
         }
       >
-        <p>
-          Кажи ни повода, а тортата е наша грижа. Правим я на място, с подбрани продукти – от идеята до последната
-          перла.
-        </p>
-        <div className="mt-8">
+        {settings.cakes_intro && <p className="whitespace-pre-line">{settings.cakes_intro}</p>}
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <ButtonLink href="#zayavka">Изпрати заявка</ButtonLink>
+          {flavors.length > 0 && (
+            <ButtonLink href="#vkusove" variant="quiet">
+              Виж вкусовете
+            </ButtonLink>
+          )}
         </div>
       </PageIntro>
 
-      <Section cornice labelledBy="occasions-h">
-        <Container>
-          <SectionHeading id="occasions-h" title="За какъв повод?" />
-          <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 md:gap-x-12 md:gap-y-16 lg:mx-auto lg:max-w-[56rem]">
-            {OCCASIONS.map((o) => (
-              <li key={o.title}>
-                <Photo src={o.photo.src} alt={o.photo.alt} sizes="(min-width: 1024px) 26rem, 45vw" />
-                <h3 className="mt-4 text-[1.375rem] leading-tight md:text-h3">{o.title}</h3>
-                <p className="mt-1 text-small md:text-base">{o.text}</p>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </Section>
+      {occasions.length > 0 && (
+        <Section cornice labelledBy="occasions-h">
+          <Container>
+            <SectionHeading id="occasions-h" title="За какъв повод?" />
+            <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 md:gap-x-12 md:gap-y-16 lg:mx-auto lg:max-w-[56rem]">
+              {occasions.map((o) => (
+                <li key={o.title}>
+                  <Photo src={o.src} alt={o.title} sizes="(min-width: 1024px) 26rem, 45vw" />
+                  <h3 className="mt-4 text-[1.375rem] leading-tight md:text-h3">{o.title}</h3>
+                  {o.description && <p className="mt-1 text-small md:text-base">{o.description}</p>}
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </Section>
+      )}
 
       <Section tone="petal" labelledBy="how-h">
         <Container className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
@@ -80,7 +87,9 @@ export default async function CustomCakesPage() {
         </Container>
       </Section>
 
-      <Section labelledBy="form-h">
+      {flavors.length > 0 && <Flavors flavors={flavors} />}
+
+      <Section cornice={flavors.length > 0} labelledBy="form-h">
         <Container>
           <div id="zayavka" className="grid scroll-mt-28 items-start gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-16">
             <div>
@@ -90,19 +99,21 @@ export default async function CustomCakesPage() {
                 intro={`Поръчай поне ${settings.custom_cake_lead_days} ${settings.custom_cake_lead_days === 1 ? "ден" : "дни"} предварително. Колкото повече ни кажеш, толкова по-точно ще я направим.`}
               />
               <div className="menu-card mt-10">
-                <CakeOrderForm settings={toFormSettings(settings)} />
+                <CakeOrderForm settings={formSettings} flavors={flavors.map((f) => f.name)} />
               </div>
             </div>
             <aside className="panel lg:sticky lg:top-28" aria-label="Добре е да знаеш">
               <p className="font-display text-h3 text-wine">Добре е да знаеш</p>
-              <ul className="mt-4 space-y-3 text-small">
-                <li>Цената уточняваме по телефона, когато знаем размера и декорацията.</li>
-                <li>Снимка за вдъхновение помага много – дори да е от телефона.</li>
-                <li>Заявката е потвърдена, след като ти се обадим.</li>
-              </ul>
+              {settings.cakes_tips.length > 0 && (
+                <ul className="mt-4 space-y-3 text-small">
+                  {settings.cakes_tips.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              )}
               <p className="mt-6 text-small">
                 Бързаш? Обади се на{" "}
-                <a href={`tel:${toFormSettings(settings).tel}`} className="link tabular-nums">
+                <a href={`tel:${formSettings.tel}`} className="link tabular-nums">
                   {settings.phone}
                 </a>
                 .
@@ -130,5 +141,26 @@ export default async function CustomCakesPage() {
         </Section>
       )}
     </>
+  );
+}
+
+/** The fillings as a printed card from the pâtisserie counter. */
+function Flavors({ flavors }: { flavors: { name: string; description: string | null }[] }) {
+  return (
+    <Section id="vkusove" labelledBy="vkusove-h">
+      <Container>
+        <SectionHeading id="vkusove-h" title="Вкусове" intro="Избери пълнеж за тортата – ще го отбележиш и в заявката." />
+        <div className="menu-card mt-12 max-w-[60rem]">
+          <ul className="grid gap-x-14 sm:grid-cols-2">
+            {flavors.map((f) => (
+              <li key={f.name} className="border-b border-rose/30 py-5 last:border-b-0 sm:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
+                <h3 className="font-display text-[1.3rem] leading-snug text-wine">{f.name}</h3>
+                {f.description && <p className="mt-1 text-small leading-relaxed text-plum/80">{f.description}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </Section>
   );
 }

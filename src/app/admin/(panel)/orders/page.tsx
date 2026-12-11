@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AutoRefresh } from "@/components/admin/AdminNav";
 import { AdminPage, EmptyState } from "@/components/admin/layout";
 import { OrderRow } from "@/components/admin/OrderRow";
+import { Input, Select } from "@/components/ui/fields";
 import { requireAdmin } from "@/lib/auth/session";
 import { getOrders, type OrderFilters } from "@/lib/data/admin";
 import { ORDER_STATUS_LABELS, ORDER_STATUSES, ORDER_TYPE_LABELS, type OrderStatus, type OrderType } from "@/types/database";
@@ -42,33 +43,24 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
       </div>
 
       <form method="get" className="mb-6 grid gap-3 border border-rose/70 bg-white p-4 sm:grid-cols-4 sm:items-end">
-        <label className="text-small font-medium">
-          Статус
-          <select name="status" defaultValue={status} className="mt-1 block min-h-11 w-full rounded-ui border border-plum/40 bg-white px-3">
-            <option value="active">Активни</option>
-            <option value="all">Всички</option>
-            {ORDER_STATUSES.map((s) => (
-              <option key={s} value={s}>
-                {ORDER_STATUS_LABELS[s as OrderStatus]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-small font-medium">
-          Вид
-          <select name="type" defaultValue={type} className="mt-1 block min-h-11 w-full rounded-ui border border-plum/40 bg-white px-3">
-            <option value="all">Всички</option>
-            {(Object.keys(ORDER_TYPE_LABELS) as OrderType[]).map((t) => (
-              <option key={t} value={t}>
-                {ORDER_TYPE_LABELS[t]}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="text-small font-medium">
-          Дата за вземане
-          <input type="date" name="date" defaultValue={date} className="mt-1 block min-h-11 w-full rounded-ui border border-plum/40 bg-white px-3" />
-        </label>
+        <Select label="Статус" name="status" defaultValue={status}>
+          <option value="active">Активни</option>
+          <option value="all">Всички</option>
+          {ORDER_STATUSES.map((s) => (
+            <option key={s} value={s}>
+              {ORDER_STATUS_LABELS[s as OrderStatus]}
+            </option>
+          ))}
+        </Select>
+        <Select label="Вид" name="type" defaultValue={type}>
+          <option value="all">Всички</option>
+          {(Object.keys(ORDER_TYPE_LABELS) as OrderType[]).map((t) => (
+            <option key={t} value={t}>
+              {ORDER_TYPE_LABELS[t]}
+            </option>
+          ))}
+        </Select>
+        <Input label="Дата за вземане" type="date" name="date" defaultValue={date} />
         <div className="flex gap-3">
           <button type="submit" className="inline-flex min-h-11 flex-1 items-center justify-center rounded-ui bg-wine px-4 font-semibold text-white">
             Филтрирай

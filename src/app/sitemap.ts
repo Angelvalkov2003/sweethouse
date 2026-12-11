@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
+import { getSettings } from "@/lib/data/public";
 import { siteUrl } from "@/lib/env";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const settings = await getSettings();
   const pages: { path: string; priority: number; freq: "weekly" | "monthly" | "yearly" }[] = [
     { path: "", priority: 1, freq: "weekly" },
-    { path: "/menu", priority: 0.9, freq: "weekly" },
+    ...(settings.menu_enabled ? [{ path: "/menu", priority: 0.9, freq: "weekly" as const }] : []),
     { path: "/torti-po-poruchka", priority: 0.9, freq: "monthly" },
     { path: "/sabitiya", priority: 0.7, freq: "weekly" },
     { path: "/za-nas", priority: 0.6, freq: "yearly" },

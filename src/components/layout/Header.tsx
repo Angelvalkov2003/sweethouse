@@ -6,12 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { Bow } from "@/components/brand/Bow";
 import { Logo, LogoLink } from "@/components/brand/Logo";
 import { buttonClass } from "@/components/ui/Button";
-import { NAV_LINKS } from "@/config/site";
+import { navLinks } from "@/config/site";
 import { useCartCount } from "@/lib/cart";
 import { phoneToTel } from "@/lib/format";
 
-export function Header({ phone, address }: { phone: string; address: string }) {
+export function Header({ phone, address, menuEnabled }: { phone: string; address: string; menuEnabled: boolean }) {
   const pathname = usePathname();
+  const links = navLinks(menuEnabled);
   const count = useCartCount();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -52,7 +53,7 @@ export function Header({ phone, address }: { phone: string; address: string }) {
 
         <nav aria-label="Основна навигация" className="hidden lg:block">
           <ul className="flex items-center gap-9">
-            {NAV_LINKS.map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -129,7 +130,7 @@ export function Header({ phone, address }: { phone: string; address: string }) {
 
         <nav aria-label="Мобилна навигация" className="flex-1 px-6 pt-6">
           <ul>
-            {[{ href: "/", label: "Начало" }, ...NAV_LINKS, { href: "/poruchka", label: "Моята поръчка" }].map((l, i) => (
+            {[{ href: "/", label: "Начало" }, ...links, { href: "/poruchka", label: "Моята поръчка" }].map((l, i) => (
               <li
                 key={l.href}
                 style={{ transitionDelay: open ? `${180 + i * 55}ms` : "0ms" }}

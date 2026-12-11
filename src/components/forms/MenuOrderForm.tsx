@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { FormAlert, Honeypot } from "@/components/ui/fields";
+import { FormAlert, Honeypot, SelectMenu } from "@/components/ui/fields";
 import { cartTotalCents, clearCart, MAX_QTY, removeFromCart, setQuantity, useCart, type CartItem } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { menuOrderSchema } from "@/lib/validation/order";
@@ -29,16 +29,18 @@ export function MenuOrderForm({ settings }: { settings: FormSettings }) {
     defaultValues: { pickupDate: "", pickupTime: "", name: "", phone: "", email: "", note: "", consent: false, website: "" },
   });
   const { submit, pending, formError } = useOrderSubmit(form, clearCart);
+  const browseHref = settings.menuEnabled ? "/menu" : "/#za-vkashti";
 
   if (items.length === 0) {
     return (
       <div className="panel max-w-2xl">
         <h2 className="text-h3">Поръчката ти е празна.</h2>
         <p className="mt-3">
-          Избери нещо от менюто или ни разкажи за торта по поръчка – ще ти се обадим, за да уточним всичко.
+          {settings.menuEnabled ? "Избери нещо от менюто" : "Избери нещо за вкъщи от началната страница"} или ни разкажи за
+          торта по поръчка – ще ти се обадим, за да уточним всичко.
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <ButtonLink href="/menu">Към менюто</ButtonLink>
+          <ButtonLink href={browseHref}>{settings.menuEnabled ? "Към менюто" : "Поръчай за вкъщи"}</ButtonLink>
           <ButtonLink href="/torti-po-poruchka#zayavka" variant="quiet">
             Торта по поръчка
           </ButtonLink>
@@ -63,25 +65,19 @@ export function MenuOrderForm({ settings }: { settings: FormSettings }) {
                 </p>
               </div>
               <div className="mt-2 flex items-center gap-4">
-                <label className="inline-flex items-center gap-2 text-small">
-                  <span className="sr-only">Количество за {i.name}</span>
-                  <span className="relative inline-flex">
-                    <select
-                      value={i.quantity}
-                      onChange={(e) => setQuantity(i.id, Number(e.target.value))}
-                      className="qty-select min-h-11 appearance-none border-0 border-b border-rose bg-transparent py-1 pl-1 pr-7 font-display text-lg text-wine tabular-nums focus:border-wine"
-                    >
-                      {Array.from({ length: Math.max(MAX_QTY, i.quantity) }, (_, n) => n + 1).map((n) => (
-                        <option key={n} value={n}>
-                          {n}
-                        </option>
-                      ))}
-                    </select>
-                    <svg aria-hidden="true" viewBox="0 0 16 16" className="pointer-events-none absolute right-1 top-1/2 size-3.5 -translate-y-1/2 text-wine">
-                      <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                    </svg>
-                  </span>
-                </label>
+                <SelectMenu
+                  variant="inline"
+                  aria-label={`Количество за ${i.name}`}
+                  value={i.quantity}
+                  onChange={(e) => setQuantity(i.id, Number(e.target.value))}
+                  className="qty-select min-h-11 border-0 border-b border-rose bg-transparent py-1 pl-1 pr-7 font-display text-lg text-wine tabular-nums focus:border-wine aria-expanded:border-wine"
+                >
+                  {Array.from({ length: Math.max(MAX_QTY, i.quantity) }, (_, n) => n + 1).map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </SelectMenu>
                 <span className="text-small">{i.unit}</span>
                 <button type="button" onClick={() => removeFromCart(i.id)} className="ml-auto min-h-11 text-small text-wine underline underline-offset-4">
                   Махни
@@ -114,7 +110,7 @@ export function MenuOrderForm({ settings }: { settings: FormSettings }) {
             изпрати по имейл
           </a>
           .{" "}
-          <Link href="/menu" className="link">
+          <Link href={browseHref} className="link">
             Добави още
           </Link>
         </p>

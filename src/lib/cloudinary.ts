@@ -2,7 +2,18 @@ import "server-only";
 import { v2 as cloudinary } from "cloudinary";
 import { isCloudinaryConfigured } from "./server-env";
 
-export type CloudinaryFolder = "sweethouse/products" | "sweethouse/gallery" | "sweethouse/events" | "sweethouse/orders" | "sweethouse/categories";
+export type CloudinaryFolder =
+  | "sweethouse/products"
+  | "sweethouse/gallery"
+  | "sweethouse/events"
+  | "sweethouse/orders"
+  | "sweethouse/categories"
+  | "sweethouse/highlights"
+  | "sweethouse/cakes"
+  | "sweethouse/hero";
+
+export const IMAGE_FORMATS = "jpg,jpeg,png,webp";
+export const VIDEO_FORMATS = "mp4,mov,webm";
 
 let configured = false;
 function client() {
@@ -24,7 +35,7 @@ export function signUpload(folder: CloudinaryFolder, extra: Record<string, strin
   const params: Record<string, string | number> = {
     folder,
     timestamp,
-    allowed_formats: "jpg,jpeg,png,webp",
+    allowed_formats: IMAGE_FORMATS,
     ...extra,
   };
   const signature = c.utils.api_sign_request(params, cfg.api_secret as string);
@@ -39,10 +50,10 @@ export function signUpload(folder: CloudinaryFolder, extra: Record<string, strin
   };
 }
 
-export async function deleteImage(publicId: string | null | undefined) {
+export async function deleteImage(publicId: string | null | undefined, resourceType: "image" | "video" = "image") {
   if (!publicId || !isCloudinaryConfigured) return;
   try {
-    await client().uploader.destroy(publicId, { invalidate: true });
+    await client().uploader.destroy(publicId, { invalidate: true, resource_type: resourceType });
   } catch (e) {
     console.error("[cloudinary] delete failed", publicId, e);
   }

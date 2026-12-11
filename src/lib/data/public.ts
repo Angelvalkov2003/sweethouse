@@ -1,7 +1,25 @@
 import { cache } from "react";
-import { DEFAULT_CATEGORIES, DEFAULT_FAQS, DEFAULT_GALLERY, DEFAULT_SETTINGS } from "@/config/site";
+import {
+  DEFAULT_CAKE_OCCASIONS,
+  DEFAULT_FAQS,
+  DEFAULT_GALLERY,
+  DEFAULT_HIGHLIGHTS,
+  DEFAULT_SETTINGS,
+} from "@/config/site";
+import { sofiaNow } from "@/lib/hours";
 import { getPublicSupabase } from "@/lib/supabase/public";
-import type { Category, CategoryWithProducts, EventItem, Faq, GalleryImage, Product, SiteSettings } from "@/types/database";
+import type {
+  CakeFlavor,
+  CakeOccasion,
+  Category,
+  CategoryWithProducts,
+  EventItem,
+  Faq,
+  GalleryImage,
+  Highlight,
+  Product,
+  SiteSettings,
+} from "@/types/database";
 
 /** Revalidate public pages at least hourly; admin changes revalidate immediately. */
 export const PUBLIC_REVALIDATE = 3600;
@@ -27,6 +45,15 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
   merged.instagram_url = data.instagram_url ?? null;
   merged.facebook_url = data.facebook_url ?? null;
   merged.parking_note = data.parking_note ?? null;
+  merged.hero_video_url = data.hero_video_url ?? null;
+  merged.hero_video_public_id = data.hero_video_public_id ?? null;
+  merged.hero_image_url = data.hero_image_url ?? null;
+  merged.hero_image_public_id = data.hero_image_public_id ?? null;
+  merged.tiktok_url = data.tiktok_url ?? null;
+  merged.quick_intro = data.quick_intro ?? null;
+  merged.cakes_image_url = data.cakes_image_url ?? null;
+  merged.cakes_image_public_id = data.cakes_image_public_id ?? null;
+  if (!Array.isArray(merged.cakes_tips)) merged.cakes_tips = DEFAULT_SETTINGS.cakes_tips;
   if (!Array.isArray(merged.opening_hours) || merged.opening_hours.length === 0) {
     merged.opening_hours = DEFAULT_SETTINGS.opening_hours;
   }
@@ -52,14 +79,6 @@ export const getMenu = cache(async (): Promise<CategoryWithProducts[] | null> =>
   }));
 });
 
-export type HomeCategory = { name: string; slug: string; image_url: string | null };
-
-export const getHomeCategories = cache(async (): Promise<HomeCategory[]> => {
-  const menu = await getMenu();
-  if (!menu || menu.length === 0) return [...DEFAULT_CATEGORIES];
-  return menu.map((c) => ({ name: c.name, slug: c.slug, image_url: c.image_url }));
-});
-
 export type GalleryPhoto = { src: string; alt: string; width?: number; height?: number };
 
 export const getGallery = cache(async (): Promise<GalleryPhoto[]> => {
@@ -73,6 +92,68 @@ export const getGallery = cache(async (): Promise<GalleryPhoto[]> => {
   }
   const rows = (data ?? []) as GalleryImage[];
   return rows.length ? rows.map((r) => ({ src: r.url, alt: r.alt })) : fallback;
+});
+
+/** Products marked "На началната страница" for the home page quick order. Empty without a database. */
+export const getQuickProducts = cache(async (): Promise<Product[]> => {
+  const menu = await getMenu();
+  if (!menu) return [];
+  return menu.flatMap((c) => c.products).filter((p) => p.is_featured);
+});
+
+export type OccasionCard = { title: string; description: string | null; src: string | null };
+
+export const getCakeOccasions = cache(async (): Promise<OccasionCard[]> => {
+  const db = getPublicSupabase();
+  const fallback = DEFAULT_CAKE_OCCASIONS.map((o) => ({ title: o.title, description: o.description, src: o.image.src }));
+  if (!db) return fallback;
+  const { data, error } = await db.from("cake_occasions").select("*").eq("is_visible", true).order("sort_order");
+  if (error) {
+    logError("cake_occasions", error);
+    return fallback;
+  }
+  return ((data ?? []) as CakeOccasion[]).map((o) => ({ title: o.title, description: o.description, src: o.image_url }));
+});
+
+export const getCakeFlavors = cache(async (): Promise<{ name: string; description: string | null }[]> => {
+  const db = getPublicSupabase();
+  if (!db) return [];
+  const { data, error } = await db.from("cake_flavors").select("*").eq("is_visible", true).order("sort_order");
+  if (error) {
+    logError("cake_flavors", error);
+    return [];
+  }
+  return ((data ?? []) as CakeFlavor[]).map((f) => ({ name: f.name, description: f.description }));
+});
+
+export type HighlightCard = {
+  title: string;
+  description: string | null;
+  src: string;
+  link_url: string | null;
+  link_label: string | null;
+};
+
+/** Visible highlights whose date range includes today (Sofia). */
+export const getHighlights = cache(async (): Promise<HighlightCard[]> => {
+  const db = getPublicSupabase();
+  const fallback = DEFAULT_HIGHLIGHTS.map((h) => ({
+    title: h.title,
+    description: null,
+    src: h.image.src,
+    link_url: h.link_url,
+    link_label: h.link_label,
+  }));
+  if (!db) return fallback;
+  const { data, error } = await db.from("highlights").select("*").eq("is_visible", true).order("sort_order");
+  if (error) {
+    logError("highlights", error);
+    return fallback;
+  }
+  const today = sofiaNow().isoDate;
+  return ((data ?? []) as Highlight[])
+    .filter((h) => (!h.starts_on || h.starts_on <= today) && (!h.ends_on || h.ends_on >= today))
+    .map((h) => ({ title: h.title, description: h.description, src: h.image_url, link_url: h.link_url, link_label: h.link_label }));
 });
 
 export const getFaqs = cache(async (): Promise<{ question: string; answer: string }[]> => {

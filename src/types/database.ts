@@ -29,6 +29,24 @@ export interface SiteSettings {
   min_lead_days: number;
   custom_cake_lead_days: number;
   orders_enabled: boolean;
+  tiktok_url: string | null;
+  /** The public /menu page. Hidden while the menu is being prepared. */
+  menu_enabled: boolean;
+  /** Home page "quick order" block (featured products). */
+  quick_title: string;
+  quick_intro: string | null;
+  /** Custom cakes page intro and the "good to know" notes. */
+  cakes_title: string;
+  cakes_intro: string;
+  cakes_image_url: string | null;
+  cakes_image_public_id: string | null;
+  cakes_tips: string[];
+  /** Home page banner: a muted looping video (Cloudinary) and/or a wide image (poster and fallback). */
+  hero_video_url: string | null;
+  hero_video_public_id: string | null;
+  hero_image_url: string | null;
+  hero_image_public_id: string | null;
+  highlights_title: string;
   updated_at: string;
 }
 
@@ -122,6 +140,48 @@ export interface GalleryImage {
   url: string;
   public_id: string | null;
   alt: string;
+  sort_order: number;
+  is_visible: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+/** A highlight of the week/month in the home page slider. */
+export interface Highlight {
+  id: string;
+  title: string;
+  description: string | null;
+  image_url: string;
+  image_public_id: string | null;
+  link_url: string | null;
+  link_label: string | null;
+  /** Shown from / until these dates (inclusive, Europe/Sofia). Null = no limit. */
+  starts_on: string | null;
+  ends_on: string | null;
+  sort_order: number;
+  is_visible: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+/** "За какъв повод?" on the custom cakes page. */
+export interface CakeOccasion {
+  id: string;
+  title: string;
+  description: string | null;
+  image_url: string | null;
+  image_public_id: string | null;
+  sort_order: number;
+  is_visible: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+/** Cake fillings: listed on the custom cakes page and offered in the order form's dropdown. */
+export interface CakeFlavor {
+  id: string;
+  name: string;
+  description: string | null;
   sort_order: number;
   is_visible: boolean;
   created_at: string;

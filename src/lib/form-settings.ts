@@ -11,5 +11,6 @@ export function toFormSettings(s: SiteSettings): FormSettings {
     phone: s.phone,
     tel: phoneToTel(s.phone),
     email: s.email,
+    menuEnabled: s.menu_enabled,
   };
 }

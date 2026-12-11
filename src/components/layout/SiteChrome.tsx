@@ -17,7 +17,7 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
   const promo = settings.promo_enabled && settings.promo_text ? settings.promo_text : null;
   const promoKey = promo ? `${promo}|${settings.updated_at}` : "";
 
-  const sameAs = [settings.instagram_url, settings.facebook_url].filter(Boolean);
+  const sameAs = [settings.instagram_url, settings.facebook_url, settings.tiktok_url].filter(Boolean);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": ["Bakery", "CafeOrCoffeeShop"],
@@ -52,7 +52,7 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
         Към съдържанието
       </a>
       {promo && <PromoBar text={promo} storageKey={promoKey} />}
-      <Header phone={settings.phone} address={settings.address} />
+      <Header phone={settings.phone} address={settings.address} menuEnabled={settings.menu_enabled} />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>

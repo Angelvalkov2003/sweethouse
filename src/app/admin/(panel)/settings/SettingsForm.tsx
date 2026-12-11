@@ -1,7 +1,9 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { ImageField } from "@/components/admin/ImageField";
 import { FormMessage, SaveButton, Toggle, type ActionState } from "@/components/admin/ui";
+import { VideoField } from "@/components/admin/VideoField";
 import { Input, Textarea } from "@/components/ui/fields";
 import type { SiteSettings } from "@/types/database";
 import { saveSettings } from "../../actions/content";
@@ -18,6 +20,62 @@ export function SettingsForm({ settings: s }: { settings: SiteSettings }) {
 
   return (
     <form action={action} className="space-y-8">
+      <Section title="Начална страница">
+        <p className="-mt-2 text-small">
+          Банерът е най-горе на сайта. Ако има видео, то се върти без звук, а снимката се показва, докато видеото зареди.
+          Без видео и без снимка се показва салонът.
+        </p>
+        <VideoField name="hero_video" label="Видео за банера" defaultUrl={s.hero_video_url} defaultPublicId={s.hero_video_public_id} />
+        {e.hero_video && <p className="text-small font-medium text-wine">{e.hero_video}</p>}
+        <ImageField
+          folder="hero"
+          name="hero_image"
+          label="Снимка за банера"
+          wide
+          defaultUrl={s.hero_image_url}
+          defaultPublicId={s.hero_image_public_id}
+          hint="Широка (хоризонтална) снимка. По желание."
+        />
+        {e.hero_image && <p className="text-small font-medium text-wine">{e.hero_image}</p>}
+        <Input
+          label="Заглавие на акцентите"
+          name="highlights_title"
+          defaultValue={s.highlights_title}
+          maxLength={60}
+          placeholder="Акценти на седмицата"
+          hint="Над слайдъра с акценти, напр. „Акценти на седмицата“ или „Този месец“. Самите акценти са в раздел „Акценти“."
+          error={e.highlights_title}
+        />
+        <Input
+          label="Заглавие на „Поръчай за вкъщи“"
+          name="quick_title"
+          defaultValue={s.quick_title}
+          maxLength={60}
+          placeholder="Поръчай за вкъщи"
+          hint="Под акцентите се показват продуктите с отметка „На началната страница“ (раздел „Меню“). Без такива продукти блокът не се показва."
+          error={e.quick_title}
+        />
+        <Textarea
+          label="Текст под заглавието"
+          name="quick_intro"
+          optional
+          rows={2}
+          maxLength={240}
+          defaultValue={s.quick_intro ?? ""}
+          placeholder="Добави каквото искаш, избери кога да го вземеш от сладкарницата – ще ти се обадим, за да потвърдим."
+          error={e.quick_intro}
+        />
+      </Section>
+
+      <Section title="Страници">
+        <Toggle
+          name="menu_enabled"
+          label="Показвай страница „Меню“"
+          hint="Когато е изключено, „Меню“ го няма в навигацията и страницата не се отваря. Продуктите за поръчка пак се показват на началната страница."
+          defaultChecked={s.menu_enabled}
+        />
+      </Section>
+
       <Section title="Промоция">
         <Toggle name="promo_enabled" label="Показвай промоцията" hint="Лента най-горе и блок на началната страница." defaultChecked={s.promo_enabled} />
         <Input label="Текст" name="promo_text" defaultValue={s.promo_text ?? ""} placeholder="Торта на деня + кафе за 5 €" hint="Ако завършва със „за 5 €“, цената се показва голяма." />
@@ -30,6 +88,7 @@ export function SettingsForm({ settings: s }: { settings: SiteSettings }) {
           <Input label="Минимум дни за поръчка от менюто" name="min_lead_days" type="number" min={0} max={60} defaultValue={s.min_lead_days} error={e.min_lead_days} />
           <Input label="Минимум дни за торта по поръчка" name="custom_cake_lead_days" type="number" min={0} max={90} defaultValue={s.custom_cake_lead_days} error={e.custom_cake_lead_days} />
         </div>
+        <p className="text-small">Вкусовете за торти са в раздел „Торти“.</p>
       </Section>
 
       <Section title="Работно време">
@@ -79,6 +138,14 @@ export function SettingsForm({ settings: s }: { settings: SiteSettings }) {
       <Section title="Социални мрежи">
         <Input label="Instagram" name="instagram_url" optional defaultValue={s.instagram_url ?? ""} error={e.instagram_url} />
         <Input label="Facebook" name="facebook_url" optional defaultValue={s.facebook_url ?? ""} error={e.facebook_url} />
+        <Input
+          label="TikTok"
+          name="tiktok_url"
+          optional
+          defaultValue={s.tiktok_url ?? ""}
+          placeholder="https://www.tiktok.com/@…"
+          error={e.tiktok_url}
+        />
       </Section>
 
       <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-4 border-t border-rose/60 bg-petal px-4 py-3 sm:mx-0">

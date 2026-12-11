@@ -1,31 +1,31 @@
 import Link from "next/link";
-import { NAV_LINKS, SITE, SITE_NAME } from "@/config/site";
+import { Logo } from "@/components/brand/Logo";
+import { navLinks, SITE, SITE_NAME } from "@/config/site";
 import { phoneToTel } from "@/lib/format";
 import { hoursSummary } from "@/lib/hours";
 import { mapsLink } from "@/lib/maps";
 import type { SiteSettings } from "@/types/database";
 import { OpenStatus } from "./OpenStatus";
 
+const footLink = "underline decoration-rose underline-offset-4 transition-[text-decoration-color] hover:decoration-wine";
+
 export function Footer({ settings }: { settings: SiteSettings }) {
   const hours = hoursSummary(settings.opening_hours);
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-plum pb-28 text-white sm:pb-0">
+    <footer className="bg-petal pb-28 text-plum sm:pb-0">
       <div className="mx-auto max-w-site px-5 pt-16 sm:px-8 md:pt-20">
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
-            <p className="font-display text-[2rem] leading-tight text-white">
-              Sweet House
-              <span className="block text-[1.25rem] text-blush">Розовата къща</span>
-            </p>
-            <p className="mt-4 max-w-[32ch] text-small text-white/85">
+            <Logo className="w-[11rem]" />
+            <p className="mt-5 max-w-[32ch] text-small">
               Сладкарница и кафе в {SITE.city}, {SITE.region}.
             </p>
-            <OpenStatus hours={settings.opening_hours} tone="dark" className="mt-6 text-small font-medium" />
+            <OpenStatus hours={settings.opening_hours} className="mt-6 text-small font-medium" />
           </div>
 
           <div>
-            <h2 className="font-sans text-small font-semibold text-blush">Работно време</h2>
+            <h2 className="font-sans text-small font-semibold text-wine">Работно време</h2>
             <dl className="mt-3 space-y-1 text-small">
               {hours.map((h) => (
                 <div key={h.label} className="flex flex-wrap gap-x-2">
@@ -34,40 +34,47 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                 </div>
               ))}
             </dl>
-            <h2 className="mt-8 font-sans text-small font-semibold text-blush">Адрес</h2>
+            <h2 className="mt-8 font-sans text-small font-semibold text-wine">Адрес</h2>
             <address className="mt-3 text-small not-italic">
               {settings.address}
               <br />
-              <a href={mapsLink(settings)} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block underline underline-offset-4 hover:decoration-2">
+              <a href={mapsLink(settings)} target="_blank" rel="noopener noreferrer" className={`mt-1 inline-block ${footLink}`}>
                 Отвори в Google Maps
               </a>
             </address>
           </div>
 
           <div>
-            <h2 className="font-sans text-small font-semibold text-blush">Връзка</h2>
+            <h2 className="font-sans text-small font-semibold text-wine">Връзка</h2>
             <ul className="mt-3 space-y-2 text-small">
               <li>
-                <a href={`tel:${phoneToTel(settings.phone)}`} className="underline underline-offset-4 hover:decoration-2">
+                <a href={`tel:${phoneToTel(settings.phone)}`} className={`tabular-nums ${footLink}`}>
                   {settings.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${settings.email}`} className="break-all underline underline-offset-4 hover:decoration-2">
+                <a href={`mailto:${settings.email}`} className={`break-all ${footLink}`}>
                   {settings.email}
                 </a>
               </li>
               {settings.instagram_url && (
                 <li>
-                  <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:decoration-2">
+                  <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className={footLink}>
                     Instagram
                   </a>
                 </li>
               )}
               {settings.facebook_url && (
                 <li>
-                  <a href={settings.facebook_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:decoration-2">
+                  <a href={settings.facebook_url} target="_blank" rel="noopener noreferrer" className={footLink}>
                     Facebook
+                  </a>
+                </li>
+              )}
+              {settings.tiktok_url && (
+                <li>
+                  <a href={settings.tiktok_url} target="_blank" rel="noopener noreferrer" className={footLink}>
+                    TikTok
                   </a>
                 </li>
               )}
@@ -75,17 +82,17 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </div>
 
           <nav aria-label="Долна навигация">
-            <h2 className="font-sans text-small font-semibold text-blush">Сайт</h2>
+            <h2 className="font-sans text-small font-semibold text-wine">Сайт</h2>
             <ul className="mt-3 space-y-2 text-small">
-              {NAV_LINKS.map((l) => (
+              {navLinks(settings.menu_enabled).map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="underline-offset-4 hover:underline">
+                  <Link href={l.href} className="underline-offset-4 hover:text-wine hover:underline">
                     {l.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/poruchka" className="underline-offset-4 hover:underline">
+                <Link href="/poruchka" className="underline-offset-4 hover:text-wine hover:underline">
                   Моята поръчка
                 </Link>
               </li>
@@ -93,11 +100,11 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/20 py-6 text-small text-white/80 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-rose/40 py-6 text-small text-plum/80 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {SITE_NAME}
           </p>
-          <Link href="/poveritelnost" className="underline underline-offset-4 hover:text-white">
+          <Link href="/poveritelnost" className={footLink}>
             Поверителност
           </Link>
         </div>

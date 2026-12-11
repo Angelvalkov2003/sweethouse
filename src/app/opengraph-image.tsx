@@ -19,7 +19,7 @@ export default async function OpengraphImage() {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#F1DFDD", padding: 48 }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#F4E2E9", padding: 48 }}>
         <div
           style={{
             flex: 1,

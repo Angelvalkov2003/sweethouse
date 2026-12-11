@@ -108,9 +108,14 @@ export function ProductForm({
       </fieldset>
 
       <div className="divide-y divide-rose/40 border border-rose/70 bg-white px-5 md:px-6">
-        <Toggle name="is_visible" label="Видим" hint="Показва се в менюто на сайта." defaultChecked={product?.is_visible ?? true} />
-        <Toggle name="is_orderable" label="За поръчка" hint="Има брояч и „Добави към поръчката“." defaultChecked={product?.is_orderable ?? false} />
-        <Toggle name="is_featured" label="Акцент" hint="Отличен продукт (напр. промоция)." defaultChecked={product?.is_featured ?? false} />
+        <Toggle name="is_visible" label="Видим" hint="Показва се на сайта. Скритите не се виждат никъде." defaultChecked={product?.is_visible ?? true} />
+        <Toggle name="is_orderable" label="За поръчка" hint="Има бутон „Добави“ към поръчката." defaultChecked={product?.is_orderable ?? false} />
+        <Toggle
+          name="is_featured"
+          label="На началната страница"
+          hint="Показва се в „Поръчай за вкъщи“ на началната страница. Включи и „За поръчка“, за да има бутон „Добави“."
+          defaultChecked={product?.is_featured ?? false}
+        />
       </div>
 
       <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-4 border-t border-rose/60 bg-petal px-4 py-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">

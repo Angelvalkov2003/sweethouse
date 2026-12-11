@@ -3,10 +3,13 @@ import { DEFAULT_SETTINGS } from "@/config/site";
 import { addDays, sofiaNow } from "@/lib/hours";
 import { getAdminSupabase } from "@/lib/supabase/admin";
 import type {
+  CakeFlavor,
+  CakeOccasion,
   Category,
   EventItem,
   Faq,
   GalleryImage,
+  Highlight,
   Order,
   OrderStatus,
   OrderType,
@@ -123,6 +126,34 @@ export async function getAdminGallery(): Promise<GalleryImage[] | null> {
   return (data ?? []) as GalleryImage[];
 }
 
+export async function getAdminHighlights(): Promise<Highlight[] | null> {
+  const db = getAdminSupabase();
+  if (!db) return null;
+  const { data } = await db.from("highlights").select("*").order("sort_order");
+  return (data ?? []) as Highlight[];
+}
+
+export async function getAdminHighlight(id: string): Promise<Highlight | null> {
+  const db = getAdminSupabase();
+  if (!db) return null;
+  const { data } = await db.from("highlights").select("*").eq("id", id).maybeSingle();
+  return (data as Highlight) ?? null;
+}
+
+export async function getAdminCakeOccasions(): Promise<CakeOccasion[] | null> {
+  const db = getAdminSupabase();
+  if (!db) return null;
+  const { data } = await db.from("cake_occasions").select("*").order("sort_order");
+  return (data ?? []) as CakeOccasion[];
+}
+
+export async function getAdminCakeFlavors(): Promise<CakeFlavor[] | null> {
+  const db = getAdminSupabase();
+  if (!db) return null;
+  const { data } = await db.from("cake_flavors").select("*").order("sort_order");
+  return (data ?? []) as CakeFlavor[];
+}
+
 export async function getAdminFaqs(): Promise<Faq[] | null> {
   const db = getAdminSupabase();
   if (!db) return null;
@@ -134,5 +165,5 @@ export async function getAdminSettings(): Promise<SiteSettings> {
   const db = getAdminSupabase();
   if (!db) return DEFAULT_SETTINGS;
   const { data } = await db.from("site_settings").select("*").eq("id", 1).maybeSingle();
-  return (data as SiteSettings) ?? DEFAULT_SETTINGS;
+  return data ? ({ ...DEFAULT_SETTINGS, ...data } as SiteSettings) : DEFAULT_SETTINGS;
 }

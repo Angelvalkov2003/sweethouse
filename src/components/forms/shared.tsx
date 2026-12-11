@@ -19,6 +19,7 @@ export interface FormSettings {
   phone: string;
   tel: string;
   email: string;
+  menuEnabled: boolean;
 }
 
 /** Records when the form appeared (for the server's minimum fill time). */

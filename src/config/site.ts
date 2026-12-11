@@ -27,6 +27,25 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   min_lead_days: 1,
   custom_cake_lead_days: 3,
   orders_enabled: true,
+  tiktok_url: null,
+  menu_enabled: false,
+  quick_title: "Поръчай за вкъщи",
+  quick_intro: null,
+  cakes_title: "Торти по поръчка за всеки повод",
+  cakes_intro:
+    "Кажи ни повода, а тортата е наша грижа. Правим я на място, с подбрани продукти – от идеята до последната перла.",
+  cakes_image_url: null,
+  cakes_image_public_id: null,
+  cakes_tips: [
+    "Цената уточняваме по телефона, когато знаем размера и декорацията.",
+    "Снимка за вдъхновение помага много – дори да е от телефона.",
+    "Заявката е потвърдена, след като ти се обадим.",
+  ],
+  hero_video_url: null,
+  hero_video_public_id: null,
+  hero_image_url: null,
+  hero_image_public_id: null,
+  highlights_title: "Акценти на седмицата",
   updated_at: new Date(0).toISOString(),
 };
 
@@ -49,6 +68,11 @@ export const NAV_LINKS = [
   { href: "/kontakti", label: "Контакти" },
 ] as const;
 
+/** Main navigation; "Меню" only while the menu page is switched on in the admin. */
+export function navLinks(menuEnabled: boolean) {
+  return NAV_LINKS.filter((l) => menuEnabled || l.href !== "/menu");
+}
+
 /** Photos shipped with the site (public/images). Used when the database has no images yet. */
 export const PHOTOS = {
   interiorVitrina: { src: "/images/interior-vitrina.webp", alt: "Розовият салон на Sweet House с витрината с торти и цъфнала колона", width: 1086, height: 1448 },
@@ -68,17 +92,6 @@ export const PHOTOS = {
   koledniSladoledki: { src: "/images/koledni-sladoledki.webp", alt: "Коледни десерти на клечка в бяла кутия", width: 1086, height: 1448 },
 } as const;
 
-/** Fallback categories for the home page when the database is not configured (facts from the owner). */
-export const DEFAULT_CATEGORIES = [
-  { name: "Торти по поръчка", slug: "torti-po-poruchka", image_url: PHOTOS.tortaMiniMaus.src },
-  { name: "Бенто торти", slug: "bento-torti", image_url: PHOTOS.tortaByala.src },
-  { name: "Десерти", slug: "deserti", image_url: PHOTOS.lyubovni.src },
-  { name: "Сладкиши", slug: "sladkishi", image_url: PHOTOS.tarteleti.src },
-  { name: "Кафе", slug: "kafe", image_url: null },
-  { name: "Bubble tea", slug: "bubble-tea", image_url: null },
-  { name: "Освежаващи напитки", slug: "napitki", image_url: null },
-] as const;
-
 export const DEFAULT_GALLERY = [
   PHOTOS.tortaZaiche,
   PHOTOS.tortaMiniMaus,
@@ -88,6 +101,22 @@ export const DEFAULT_GALLERY = [
   PHOTOS.lyubovni,
   PHOTOS.kolednaDyado,
   PHOTOS.tortaOtSkapoto,
+] as const;
+
+/** Fallback for "За какъв повод?". Must match the seed in supabase/database.sql. */
+export const DEFAULT_CAKE_OCCASIONS = [
+  { title: "Рожден ден", description: "С името, годините и вкуса, който рожденикът обича.", image: PHOTOS.tortaOtSkapoto },
+  { title: "Детски празник", description: "Любим герой, влакче или зайче – кажи ни темата.", image: PHOTOS.tortaMiniMaus },
+  { title: "Специален повод", description: "Посрещане на бебе, годишнина или празник у дома.", image: PHOTOS.tortaZaiche },
+  { title: "Бенто торта", description: "Малка бутикова торта – за подарък или просто така.", image: PHOTOS.tortaByala },
+] as const;
+
+/** Fallback highlights for the home slider. Must match the seed in supabase/database.sql. */
+export const DEFAULT_HIGHLIGHTS = [
+  { title: "Коледни торти", image: PHOTOS.kolednaDyado, link_url: "/torti-po-poruchka#zayavka", link_label: "Поръчай торта" },
+  { title: "Коледни меденки", image: PHOTOS.koledniMedenki, link_url: null, link_label: null },
+  { title: "Коледна елха", image: PHOTOS.kolednaElha, link_url: null, link_label: null },
+  { title: "Коледни десерти на клечка", image: PHOTOS.koledniSladoledki, link_url: null, link_label: null },
 ] as const;
 
 export const DEFAULT_FAQS = [

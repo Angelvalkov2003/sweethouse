@@ -113,7 +113,7 @@ function ProductRow({ product: p, handle }: { product: Product; handle: React.Re
         <div className="mt-2 flex flex-wrap gap-2">
           {chip("is_visible", "Видим", "Скрит")}
           {chip("is_orderable", "За поръчка", "Не за поръчка")}
-          {chip("is_featured", "Акцент", "Без акцент")}
+          {chip("is_featured", "На началната", "Не е на началната")}
         </div>
       </div>
       <div className="flex shrink-0 flex-col items-end">

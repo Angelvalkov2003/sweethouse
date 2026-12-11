@@ -16,7 +16,7 @@ export interface EmailOrder {
 }
 
 const c = {
-  petal: "#F1DFDD",
+  petal: "#F4E2E9",
   blush: "#EEAAC3",
   rose: "#D86587",
   wine: "#76172D",

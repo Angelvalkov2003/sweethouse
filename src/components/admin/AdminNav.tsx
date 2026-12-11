@@ -8,6 +8,8 @@ const LINKS = [
   { href: "/admin", label: "Табло" },
   { href: "/admin/orders", label: "Заявки" },
   { href: "/admin/menu", label: "Меню" },
+  { href: "/admin/highlights", label: "Акценти" },
+  { href: "/admin/cakes", label: "Торти" },
   { href: "/admin/events", label: "Събития" },
   { href: "/admin/gallery", label: "Галерия" },
   { href: "/admin/faqs", label: "Въпроси" },

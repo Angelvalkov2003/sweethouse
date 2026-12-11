@@ -17,6 +17,11 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const settings = await getSettings();
+  const socials = [
+    { label: "Instagram", href: settings.instagram_url },
+    { label: "Facebook", href: settings.facebook_url },
+    { label: "TikTok", href: settings.tiktok_url },
+  ].filter((s): s is { label: string; href: string } => Boolean(s.href));
   return (
     <>
       <div className="pt-12 md:pt-20">
@@ -48,19 +53,18 @@ export default async function ContactPage() {
                 {settings.email}
               </a>
             </p>
-            <p className="mt-2 text-small">
-              {settings.instagram_url && (
-                <a href={settings.instagram_url} target="_blank" rel="noopener noreferrer" className="link">
-                  Instagram
-                </a>
-              )}
-              {settings.instagram_url && settings.facebook_url && " · "}
-              {settings.facebook_url && (
-                <a href={settings.facebook_url} target="_blank" rel="noopener noreferrer" className="link">
-                  Facebook
-                </a>
-              )}
-            </p>
+            {socials.length > 0 && (
+              <p className="mt-2 text-small">
+                {socials.map((s, i) => (
+                  <span key={s.label}>
+                    {i > 0 && " · "}
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="link">
+                      {s.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
         </Container>
       </Section>

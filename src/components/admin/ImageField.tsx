@@ -1,19 +1,26 @@
 "use client";
 
 import { useId, useState } from "react";
-import { thumb, uploadToCloudinary } from "./upload";
+import { thumb, uploadToCloudinary, type UploadFolder } from "./upload";
 
-/** Single image picker for admin forms. Submits image_url + image_public_id as hidden inputs. */
+/** Single image picker for admin forms. Submits `${name}_url` + `${name}_public_id` as hidden inputs. */
 export function ImageField({
   folder,
   defaultUrl,
   defaultPublicId,
   label = "Снимка",
+  name = "image",
+  hint = "Снимките на сайта са във формат 4:5 (като в Instagram).",
+  wide = false,
 }: {
-  folder: "products" | "events" | "categories";
+  folder: Exclude<UploadFolder, "gallery">;
   defaultUrl: string | null;
   defaultPublicId: string | null;
   label?: string;
+  name?: string;
+  hint?: string;
+  /** Preview as a wide banner instead of the 4:5 photo. */
+  wide?: boolean;
 }) {
   const id = useId();
   const [url, setUrl] = useState(defaultUrl ?? "");
@@ -24,13 +31,13 @@ export function ImageField({
   return (
     <fieldset>
       <legend className="mb-2 font-medium">{label}</legend>
-      <input type="hidden" name="image_url" value={url} />
-      <input type="hidden" name="image_public_id" value={publicId} />
-      <div className="flex items-end gap-4">
-        <div className="flex size-28 shrink-0 items-center justify-center overflow-hidden bg-petal">
+      <input type="hidden" name={`${name}_url`} value={url} />
+      <input type="hidden" name={`${name}_public_id`} value={publicId} />
+      <div className="flex flex-wrap items-end gap-4">
+        <div className={`flex shrink-0 items-center justify-center overflow-hidden bg-petal ${wide ? "aspect-video w-56" : "aspect-[4/5] w-28"}`}>
           {url ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={thumb(url)} alt="" className="size-full object-cover" />
+            <img src={wide ? thumb(url, 448, 252) : thumb(url)} alt="" className="size-full object-cover" />
           ) : (
             <span className="px-2 text-center text-sm">Няма снимка</span>
           )}
@@ -77,7 +84,9 @@ export function ImageField({
               Махни снимката
             </button>
           )}
-          <p className="text-small text-plum/80">Промяната се записва с „Запази“.</p>
+          <p className="max-w-[36ch] text-small text-plum/80">
+            {hint} Промяната се записва с „Запази“.
+          </p>
         </div>
       </div>
       {error && (
