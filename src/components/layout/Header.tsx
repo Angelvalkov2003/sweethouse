@@ -9,8 +9,19 @@ import { buttonClass } from "@/components/ui/Button";
 import { navLinks } from "@/config/site";
 import { useCartCount } from "@/lib/cart";
 import { phoneToTel } from "@/lib/format";
+import { SocialLinks, type SocialUrls } from "./SocialLinks";
 
-export function Header({ phone, address, menuEnabled }: { phone: string; address: string; menuEnabled: boolean }) {
+export function Header({
+  phone,
+  address,
+  menuEnabled,
+  socials,
+}: {
+  phone: string;
+  address: string;
+  menuEnabled: boolean;
+  socials: SocialUrls;
+}) {
   const pathname = usePathname();
   const links = navLinks(menuEnabled);
   const count = useCartCount();
@@ -96,11 +107,11 @@ export function Header({ phone, address, menuEnabled }: { phone: string; address
         </div>
       </div>
 
-      {/* Mobile drawer: slides in from the right over a softly dimmed page. */}
+      {/* Mobile drawer: slides in from the right over a blurred, softly tinted page. */}
       <div
         aria-hidden="true"
         onClick={() => setOpen(false)}
-        className={`fixed inset-0 z-50 bg-plum/35 transition-opacity duration-500 lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`fixed inset-0 z-50 bg-plum/20 backdrop-blur-[6px] transition-opacity duration-500 lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
       <div
         id="mobile-menu"
@@ -157,6 +168,7 @@ export function Header({ phone, address, menuEnabled }: { phone: string; address
           <a href={`tel:${phoneToTel(phone)}`} className="link mt-1 inline-block text-lg">
             {phone}
           </a>
+          <SocialLinks urls={socials} className="mt-5" />
           <Link href="/torti-po-poruchka#zayavka" className={buttonClass("primary", "mt-6 w-full")}>
             Поръчай торта
           </Link>

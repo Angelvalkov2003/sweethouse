@@ -52,7 +52,12 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
         Към съдържанието
       </a>
       {promo && <PromoBar text={promo} storageKey={promoKey} />}
-      <Header phone={settings.phone} address={settings.address} menuEnabled={settings.menu_enabled} />
+      <Header
+        phone={settings.phone}
+        address={settings.address}
+        menuEnabled={settings.menu_enabled}
+        socials={{ instagram: settings.instagram_url, facebook: settings.facebook_url, tiktok: settings.tiktok_url }}
+      />
       <main id="main" tabIndex={-1} className="outline-none">
         {children}
       </main>

@@ -346,7 +346,7 @@ grant select on public.site_settings, public.categories, public.products,
 --    Стойностите са предположения – сменят се от админ панела.
 -- ---------------------------------------------------------------------
 insert into public.site_settings (
-  id, phone, email, address, maps_url, opening_hours, instagram_url, facebook_url,
+  id, phone, email, address, maps_url, opening_hours, instagram_url, facebook_url, tiktok_url,
   parking_note, promo_text, promo_sticker, promo_enabled,
   min_lead_days, custom_cake_lead_days, orders_enabled, cakes_intro, cakes_tips
 ) values (
@@ -366,6 +366,7 @@ insert into public.site_settings (
   ]'::jsonb,
   'https://www.instagram.com/sweethouse.pinkhouse/',
   'https://www.facebook.com/sweethousepinkhouse/',
+  'https://www.tiktok.com/@sweethouse.pinkhouse',
   'Безплатни места на улицата пред сладкарницата и платен паркинг наблизо.',
   null,
   null,

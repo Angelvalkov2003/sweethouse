@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   min_lead_days: 1,
   custom_cake_lead_days: 3,
   orders_enabled: true,
-  tiktok_url: null,
+  tiktok_url: "https://www.tiktok.com/@sweethouse.pinkhouse",
   menu_enabled: false,
   quick_title: "Поръчай за вкъщи",
   quick_intro: null,

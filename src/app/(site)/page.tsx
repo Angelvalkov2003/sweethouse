@@ -37,7 +37,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. Banner: video (or a wide photo until there is one), with the welcome panel over its lower edge */}
+      {/* 1. Banner: the video from the admin (or its photo); until then a plain petal field. The welcome panel sits over its lower edge. */}
       <section aria-labelledby="hero-heading">
         <div className="relative">
           {/* On lg+ the banner fills the first screen below the header, leaving room for the panel's overhang. */}
@@ -48,14 +48,9 @@ export default async function HomePage() {
                 poster={settings.hero_image_url ? imageAtWidth(settings.hero_image_url, 1920) : heroVideoPoster(settings.hero_video_url, 1920)}
               />
             ) : (
-              <SmartImage
-                src={settings.hero_image_url ?? PHOTOS.interiorVitrina.src}
-                alt={settings.hero_image_url ? "" : PHOTOS.interiorVitrina.alt}
-                fill
-                priority
-                sizes="100vw"
-                className={`object-cover ${settings.hero_image_url ? "" : "object-[50%_62%] lg:object-[50%_63%]"}`}
-              />
+              settings.hero_image_url && (
+                <SmartImage src={settings.hero_image_url} alt="" fill priority sizes="100vw" className="object-cover" />
+              )
             )}
           </div>
 

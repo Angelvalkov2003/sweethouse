@@ -23,7 +23,7 @@ export function SettingsForm({ settings: s }: { settings: SiteSettings }) {
       <Section title="Начална страница">
         <p className="-mt-2 text-small">
           Банерът е най-горе на сайта. Ако има видео, то се върти без звук, а снимката се показва, докато видеото зареди.
-          Без видео и без снимка се показва салонът.
+          Без видео и без снимка банерът е розов фон.
         </p>
         <VideoField name="hero_video" label="Видео за банера" defaultUrl={s.hero_video_url} defaultPublicId={s.hero_video_public_id} />
         {e.hero_video && <p className="text-small font-medium text-wine">{e.hero_video}</p>}
