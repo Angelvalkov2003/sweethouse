@@ -23,7 +23,7 @@ export function SettingsForm({ settings: s }: { settings: SiteSettings }) {
       <Section title="Начална страница">
         <p className="-mt-2 text-small">
           Банерът е най-горе на сайта. Ако има видео, то се върти без звук, а снимката се показва, докато видеото зареди.
-          Без видео и без снимка банерът е розов фон.
+          Без видео и без снимка банерът показва вградените снимки на салона (телефон и компютър).
         </p>
         <VideoField name="hero_video" label="Видео за банера" defaultUrl={s.hero_video_url} defaultPublicId={s.hero_video_public_id} />
         {e.hero_video && <p className="text-small font-medium text-wine">{e.hero_video}</p>}
@@ -128,11 +128,39 @@ export function SettingsForm({ settings: s }: { settings: SiteSettings }) {
       <Section title="Контакти">
         <div className="grid gap-5 sm:grid-cols-2">
           <Input label="Телефон" name="phone" defaultValue={s.phone} error={e.phone} />
-          <Input label="Имейл за клиенти" name="email" type="email" defaultValue={s.email} error={e.email} />
+          <Input
+            label="Имейл на сайта"
+            name="email"
+            type="email"
+            defaultValue={s.email}
+            hint="Показва се на сайта (office…). Поръчките отиват на CONTACT_EMAIL / ORDERS_EMAIL в Vercel."
+            error={e.email}
+          />
         </div>
         <Input label="Адрес" name="address" defaultValue={s.address} error={e.address} />
         <Input label="Линк към Google Maps" name="maps_url" optional defaultValue={s.maps_url ?? ""} placeholder="https://maps.app.goo.gl/…" hint="Точният линк от „Сподели“ в Google Maps." error={e.maps_url} />
         <Textarea label="Паркиране" name="parking_note" optional rows={2} defaultValue={s.parking_note ?? ""} />
+      </Section>
+
+      <Section title="Доставки">
+        <Input
+          label="Заглавие"
+          name="delivery_title"
+          defaultValue={s.delivery_title}
+          maxLength={80}
+          placeholder="Доставки и срокове"
+          error={e.delivery_title}
+        />
+        <Textarea
+          label="Текст"
+          name="delivery_text"
+          optional
+          rows={6}
+          maxLength={4000}
+          defaultValue={s.delivery_text ?? ""}
+          placeholder={"Къде доставяме, срокове за изработка, как се взема поръчката…\nПразно = страницата и линкът във футъра са скрити."}
+          error={e.delivery_text}
+        />
       </Section>
 
       <Section title="Социални мрежи">

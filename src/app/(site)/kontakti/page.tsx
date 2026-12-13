@@ -37,7 +37,6 @@ export default async function ContactPage() {
             <p className="mt-4 max-w-[56ch]">
               Намираме се на {SITE.streetAddress} в {SITE.city}, {SITE.landmark} – {SITE.region}.
             </p>
-            <p className="mt-4 max-w-[56ch]">{settings.parking_note}</p>
           </div>
           <div className="panel">
             <h2 className="text-h3">Пиши или звънни</h2>

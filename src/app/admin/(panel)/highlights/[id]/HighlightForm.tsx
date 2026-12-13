@@ -46,11 +46,20 @@ export function HighlightForm({ highlight: h }: { highlight?: Highlight }) {
             optional
             defaultValue={h?.link_url ?? ""}
             placeholder="/torti-po-poruchka#zayavka"
-            hint="Страница от сайта (започва с /) или https://…"
+            hint="Страница от сайта (започва с /) или https://… На снимката се появява бутон „Виж“."
             error={e.link_url}
           />
-          <Input label="Текст на линка" name="link_label" optional maxLength={40} defaultValue={h?.link_label ?? ""} placeholder="Научи повече" />
+          <Input label="Текст върху снимката" name="link_label" optional maxLength={40} defaultValue={h?.link_label ?? ""} placeholder="Виж" />
         </div>
+        <Input
+          label="Цена"
+          name="price"
+          optional
+          defaultValue={h?.price_cents != null ? (h.price_cents / 100).toFixed(2).replace(".", ",") : ""}
+          placeholder="12,90"
+          hint="По желание. Показва се под заглавието. Празно = без цена."
+          error={e.price}
+        />
       </fieldset>
 
       <fieldset className="grid gap-5 border border-rose/70 bg-white p-5 md:p-6">

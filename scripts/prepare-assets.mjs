@@ -109,6 +109,29 @@ async function icons() {
   console.log("icons written");
 }
 
+async function hero() {
+  const out = path.join(root, "public", "images");
+  fs.mkdirSync(out, { recursive: true });
+  const jobs = [
+    { file: "mainlaptop.jpg", name: "hero-desktop", width: 1920, height: 1080, fit: "cover" },
+    { file: "mainphone.jpeg", name: "hero-phone", width: 1400, height: 1800, fit: "inside" },
+  ];
+  for (const j of jobs) {
+    const input = path.join(root, j.file);
+    if (!fs.existsSync(input)) {
+      console.warn("missing", j.file);
+      continue;
+    }
+    const info = await sharp(input)
+      .rotate()
+      .resize({ width: j.width, height: j.height, fit: j.fit, withoutEnlargement: j.fit === "inside" })
+      .webp({ quality: 78, effort: 6 })
+      .toFile(path.join(out, `${j.name}.webp`));
+    console.log(`${j.name}.webp ${info.width}x${info.height} ${(info.size / 1024).toFixed(0)} KB`);
+  }
+}
+
 await photos();
+await hero();
 await ogPhoto();
 await icons();

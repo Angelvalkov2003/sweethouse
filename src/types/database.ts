@@ -47,6 +47,9 @@ export interface SiteSettings {
   hero_image_url: string | null;
   hero_image_public_id: string | null;
   highlights_title: string;
+  /** Footer link + /dostavki. Empty text hides both. */
+  delivery_title: string;
+  delivery_text: string | null;
   updated_at: string;
 }
 
@@ -155,6 +158,8 @@ export interface Highlight {
   image_public_id: string | null;
   link_url: string | null;
   link_label: string | null;
+  /** Optional price shown under the highlight (euro cents). */
+  price_cents: number | null;
   /** Shown from / until these dates (inclusive, Europe/Sofia). Null = no limit. */
   starts_on: string | null;
   ends_on: string | null;
@@ -182,6 +187,8 @@ export interface CakeFlavor {
   id: string;
   name: string;
   description: string | null;
+  image_url: string | null;
+  image_public_id: string | null;
   sort_order: number;
   is_visible: boolean;
   created_at: string;

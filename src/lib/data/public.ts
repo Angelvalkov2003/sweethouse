@@ -53,6 +53,8 @@ export const getSettings = cache(async (): Promise<SiteSettings> => {
   merged.quick_intro = data.quick_intro ?? null;
   merged.cakes_image_url = data.cakes_image_url ?? null;
   merged.cakes_image_public_id = data.cakes_image_public_id ?? null;
+  merged.delivery_text = data.delivery_text ?? null;
+  if (!merged.delivery_title) merged.delivery_title = DEFAULT_SETTINGS.delivery_title;
   if (!Array.isArray(merged.cakes_tips)) merged.cakes_tips = DEFAULT_SETTINGS.cakes_tips;
   if (!Array.isArray(merged.opening_hours) || merged.opening_hours.length === 0) {
     merged.opening_hours = DEFAULT_SETTINGS.opening_hours;
@@ -115,7 +117,7 @@ export const getCakeOccasions = cache(async (): Promise<OccasionCard[]> => {
   return ((data ?? []) as CakeOccasion[]).map((o) => ({ title: o.title, description: o.description, src: o.image_url }));
 });
 
-export const getCakeFlavors = cache(async (): Promise<{ name: string; description: string | null }[]> => {
+export const getCakeFlavors = cache(async (): Promise<Pick<CakeFlavor, "name" | "description" | "image_url">[]> => {
   const db = getPublicSupabase();
   if (!db) return [];
   const { data, error } = await db.from("cake_flavors").select("*").eq("is_visible", true).order("sort_order");
@@ -123,7 +125,11 @@ export const getCakeFlavors = cache(async (): Promise<{ name: string; descriptio
     logError("cake_flavors", error);
     return [];
   }
-  return ((data ?? []) as CakeFlavor[]).map((f) => ({ name: f.name, description: f.description }));
+  return ((data ?? []) as CakeFlavor[]).map((f) => ({
+    name: f.name,
+    description: f.description,
+    image_url: f.image_url ?? null,
+  }));
 });
 
 export type HighlightCard = {
@@ -132,6 +138,7 @@ export type HighlightCard = {
   src: string;
   link_url: string | null;
   link_label: string | null;
+  price_cents: number | null;
 };
 
 /** Visible highlights whose date range includes today (Sofia). */
@@ -143,6 +150,7 @@ export const getHighlights = cache(async (): Promise<HighlightCard[]> => {
     src: h.image.src,
     link_url: h.link_url,
     link_label: h.link_label,
+    price_cents: h.price_cents,
   }));
   if (!db) return fallback;
   const { data, error } = await db.from("highlights").select("*").eq("is_visible", true).order("sort_order");
@@ -153,7 +161,14 @@ export const getHighlights = cache(async (): Promise<HighlightCard[]> => {
   const today = sofiaNow().isoDate;
   return ((data ?? []) as Highlight[])
     .filter((h) => (!h.starts_on || h.starts_on <= today) && (!h.ends_on || h.ends_on >= today))
-    .map((h) => ({ title: h.title, description: h.description, src: h.image_url, link_url: h.link_url, link_label: h.link_label }));
+    .map((h) => ({
+      title: h.title,
+      description: h.description,
+      src: h.image_url,
+      link_url: h.link_url,
+      link_label: h.link_label,
+      price_cents: h.price_cents ?? null,
+    }));
 });
 
 export const getFaqs = cache(async (): Promise<{ question: string; answer: string }[]> => {

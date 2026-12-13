@@ -46,6 +46,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   hero_image_url: null,
   hero_image_public_id: null,
   highlights_title: "Акценти на седмицата",
+  delivery_title: "Доставки и срокове",
+  delivery_text: null,
   updated_at: new Date(0).toISOString(),
 };
 
@@ -65,7 +67,7 @@ export const NAV_LINKS = [
   { href: "/torti-po-poruchka", label: "Торти по поръчка" },
   { href: "/sabitiya", label: "Събития" },
   { href: "/za-nas", label: "За нас" },
-  { href: "/kontakti", label: "Контакти" },
+  { href: "/#visit", label: "Контакти" },
 ] as const;
 
 /** Main navigation; "Меню" only while the menu page is switched on in the admin. */
@@ -75,6 +77,8 @@ export function navLinks(menuEnabled: boolean) {
 
 /** Photos shipped with the site (public/images). Used when the database has no images yet. */
 export const PHOTOS = {
+  heroDesktop: { src: "/images/hero-desktop.webp", alt: "Салонът на Розовата къща с цветни ниши, дивани и маси", width: 1920, height: 1080 },
+  heroPhone: { src: "/images/hero-phone.webp", alt: "Витрината на Розовата къща с торти и цъфнала колона", width: 1086, height: 1448 },
   interiorVitrina: { src: "/images/interior-vitrina.webp", alt: "Розовият салон на Sweet House с витрината с торти и цъфнала колона", width: 1086, height: 1448 },
   interiorDivani: { src: "/images/interior-divani.webp", alt: "Розови кадифени дивани и кръгли ниши с цветя в салона", width: 1013, height: 1800 },
   interiorZala: { src: "/images/interior-zala.webp", alt: "Салонът с месингова аплика, дървена маса и витрини", width: 1013, height: 1800 },
@@ -113,10 +117,10 @@ export const DEFAULT_CAKE_OCCASIONS = [
 
 /** Fallback highlights for the home slider. Must match the seed in supabase/database.sql. */
 export const DEFAULT_HIGHLIGHTS = [
-  { title: "Коледни торти", image: PHOTOS.kolednaDyado, link_url: "/torti-po-poruchka#zayavka", link_label: "Поръчай торта" },
-  { title: "Коледни меденки", image: PHOTOS.koledniMedenki, link_url: null, link_label: null },
-  { title: "Коледна елха", image: PHOTOS.kolednaElha, link_url: null, link_label: null },
-  { title: "Коледни десерти на клечка", image: PHOTOS.koledniSladoledki, link_url: null, link_label: null },
+  { title: "Коледни торти", image: PHOTOS.kolednaDyado, link_url: "/torti-po-poruchka#zayavka", link_label: "Виж", price_cents: null as number | null },
+  { title: "Коледни меденки", image: PHOTOS.koledniMedenki, link_url: "/#za-vkashti", link_label: "Виж", price_cents: null as number | null },
+  { title: "Коледна елха", image: PHOTOS.kolednaElha, link_url: "/#za-vkashti", link_label: "Виж", price_cents: null as number | null },
+  { title: "Коледни десерти на клечка", image: PHOTOS.koledniSladoledki, link_url: "/#za-vkashti", link_label: "Виж", price_cents: null as number | null },
 ] as const;
 
 export const DEFAULT_FAQS = [

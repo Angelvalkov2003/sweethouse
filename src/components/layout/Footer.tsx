@@ -96,6 +96,13 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                   Моята поръчка
                 </Link>
               </li>
+              {settings.delivery_text?.trim() && (
+                <li>
+                  <Link href="/dostavki" className="underline-offset-4 hover:text-wine hover:underline">
+                    Доставки
+                  </Link>
+                </li>
+              )}
             </ul>
           </nav>
         </div>

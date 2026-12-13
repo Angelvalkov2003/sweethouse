@@ -37,7 +37,7 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. Banner: the video from the admin (or its photo); until then a plain petal field. The welcome panel sits over its lower edge. */}
+      {/* 1. Banner: admin video/photo, otherwise the built-in salon shots (phone + desktop). The welcome panel sits over its lower edge. */}
       <section aria-labelledby="hero-heading">
         <div className="relative">
           {/* On lg+ the banner fills the first screen below the header, leaving room for the panel's overhang. */}
@@ -45,12 +45,34 @@ export default async function HomePage() {
             {settings.hero_video_url ? (
               <HeroVideo
                 src={settings.hero_video_url}
-                poster={settings.hero_image_url ? imageAtWidth(settings.hero_image_url, 1920) : heroVideoPoster(settings.hero_video_url, 1920)}
+                poster={
+                  settings.hero_image_url
+                    ? imageAtWidth(settings.hero_image_url, 1920)
+                    : heroVideoPoster(settings.hero_video_url, 1920) ?? PHOTOS.heroDesktop.src
+                }
               />
+            ) : settings.hero_image_url ? (
+              <SmartImage src={settings.hero_image_url} alt="" fill priority sizes="100vw" className="object-cover" />
             ) : (
-              settings.hero_image_url && (
-                <SmartImage src={settings.hero_image_url} alt="" fill priority sizes="100vw" className="object-cover" />
-              )
+              <>
+                {/* Phone / tablet: the portrait shot of the counter. Desktop: the wide salon. */}
+                <SmartImage
+                  src={PHOTOS.heroPhone.src}
+                  alt={PHOTOS.heroPhone.alt}
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover object-[50%_42%] lg:hidden"
+                />
+                <SmartImage
+                  src={PHOTOS.heroDesktop.src}
+                  alt={PHOTOS.heroDesktop.alt}
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="hidden object-cover object-[50%_45%] lg:block"
+                />
+              </>
             )}
           </div>
 
@@ -238,7 +260,7 @@ export default async function HomePage() {
       </Section>
 
       {/* 7. Visit us */}
-      <Section cornice labelledBy="visit-heading">
+      <Section id="visit" cornice labelledBy="visit-heading" className="scroll-mt-20">
         <VisitUs settings={settings} />
       </Section>
     </>

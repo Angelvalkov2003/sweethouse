@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/sabitiya", priority: 0.7, freq: "weekly" },
     { path: "/za-nas", priority: 0.6, freq: "yearly" },
     { path: "/kontakti", priority: 0.7, freq: "yearly" },
+    ...(settings.delivery_text?.trim() ? [{ path: "/dostavki", priority: 0.5, freq: "monthly" as const }] : []),
     { path: "/poveritelnost", priority: 0.2, freq: "yearly" },
   ];
   return pages.map((p) => ({

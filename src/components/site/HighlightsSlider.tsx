@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Photo } from "@/components/ui/Photo";
+import { formatPrice } from "@/lib/format";
 import type { HighlightCard } from "@/lib/data/public";
 
 /**
  * Highlights of the week/month: a row of 4:5 photos that scrolls sideways (swipe, trackpad
  * or the two buttons). Three to a view on desktop, with the next one peeking on phones.
- * No autoplay – the visitor decides when to move on.
+ * A photo with a link opens on tap; "Виж" sits on the image like a shop-window label.
  */
 export function HighlightsSlider({ items, label, heading }: { items: HighlightCard[]; label: string; heading: ReactNode }) {
   const trackId = useId();
@@ -67,10 +68,12 @@ export function HighlightsSlider({ items, label, heading }: { items: HighlightCa
             aria-label={`${i + 1} от ${items.length}`}
             aria-roledescription="слайд"
           >
-            <Photo src={h.src} alt="" sizes="(min-width: 768px) 30vw, (min-width: 640px) 45vw, 78vw" />
+            <HighlightMedia href={h.link_url} label={h.link_label || "Виж"} src={h.src} />
             <h3 className="mt-5 text-[1.375rem] leading-tight md:text-h3">{h.title}</h3>
+            {h.price_cents != null && (
+              <p className="mt-2 font-display text-[1.15rem] tabular-nums text-wine">{formatPrice(h.price_cents)}</p>
+            )}
             {h.description && <p className="mt-2 max-w-[36ch] text-small text-plum/85 md:text-base">{h.description}</p>}
-            {h.link_url && <HighlightLink href={h.link_url} label={h.link_label || "Научи повече"} />}
           </li>
         ))}
       </ul>
@@ -78,18 +81,29 @@ export function HighlightsSlider({ items, label, heading }: { items: HighlightCa
   );
 }
 
-function HighlightLink({ href, label }: { href: string; label: string }) {
-  const cls = "link mt-3 inline-flex min-h-11 items-center";
+function HighlightMedia({ href, label, src }: { href: string | null; label: string; src: string }) {
+  const photo = <Photo src={src} alt="" sizes="(min-width: 768px) 30vw, (min-width: 640px) 45vw, 78vw" />;
+  if (!href) return photo;
+
+  const chip = (
+    <span className="pointer-events-none absolute bottom-3 left-3 inline-flex min-h-11 items-center border border-rose/70 bg-white px-4 text-sm font-medium text-wine shadow-[0_10px_24px_-16px_rgb(74_32_42/0.55)] transition-colors group-hover:border-wine group-focus-visible:border-wine">
+      {label}
+    </span>
+  );
+  const shell = "group relative block focus-visible:outline-none";
+
   if (href.startsWith("/")) {
     return (
-      <Link href={href} className={cls}>
-        {label}
+      <Link href={href} className={shell}>
+        {photo}
+        {chip}
       </Link>
     );
   }
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
-      {label}
+    <a href={href} target="_blank" rel="noopener noreferrer" className={shell}>
+      {photo}
+      {chip}
     </a>
   );
 }

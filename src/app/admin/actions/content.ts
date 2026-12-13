@@ -161,6 +161,8 @@ export async function saveHighlight(_prev: ActionState, fd: FormData): Promise<A
   if (startsOn && !ISO_DATE.test(startsOn)) errors.starts_on = "Избери дата.";
   if (endsOn && !ISO_DATE.test(endsOn)) errors.ends_on = "Избери дата.";
   if (startsOn && endsOn && endsOn < startsOn) errors.ends_on = "Краят е преди началото.";
+  const price = euroToCents(str(fd, "price"));
+  if (Number.isNaN(price)) errors.price = "Цена като 12,90 или празно.";
   if (Object.keys(errors).length) return failed("Провери отбелязаните полета.", errors);
 
   const row = {
@@ -169,21 +171,40 @@ export async function saveHighlight(_prev: ActionState, fd: FormData): Promise<A
     image_url: imageUrl!,
     image_public_id: imagePublicId,
     link_url: linkUrl,
-    link_label: linkUrl ? strOrNull(fd, "link_label")?.slice(0, 40) ?? null : null,
+    link_label: linkUrl ? strOrNull(fd, "link_label")?.slice(0, 40) ?? "Виж" : null,
+    price_cents: price,
     starts_on: startsOn,
     ends_on: endsOn,
     is_visible: bool(fd, "is_visible"),
   };
+  const writeHighlight = async (payload: Record<string, unknown>) => {
+    if (id) return client.from("highlights").update(payload).eq("id", id);
+    return client.from("highlights").insert(payload);
+  };
   if (id) {
     const { data: old } = await client.from("highlights").select("image_public_id").eq("id", id).maybeSingle();
-    const { error } = await client.from("highlights").update(row).eq("id", id);
+    let { error } = await writeHighlight(row);
+    if (error && /price_cents/i.test(error.message ?? "")) {
+      const { price_cents: _p, ...rest } = row;
+      ({ error } = await writeHighlight(rest));
+      if (!error) {
+        if (old?.image_public_id && old.image_public_id !== imagePublicId) await deleteImage(old.image_public_id);
+        revalidatePublic();
+        return done("Запазено. За цена на акцентите пусни supabase/update-2026-12-13.sql.");
+      }
+    }
     if (error) return failed("Не успяхме да запазим.");
     if (old?.image_public_id && old.image_public_id !== imagePublicId) await deleteImage(old.image_public_id);
     revalidatePublic();
     return done();
   }
   const { data: first } = await client.from("highlights").select("sort_order").order("sort_order").limit(1);
-  const { error } = await client.from("highlights").insert({ ...row, sort_order: (first?.[0]?.sort_order ?? 10) - 10 });
+  const sort_order = (first?.[0]?.sort_order ?? 10) - 10;
+  let { error } = await writeHighlight({ ...row, sort_order });
+  if (error && /price_cents/i.test(error.message ?? "")) {
+    const { price_cents: _p, ...rest } = row;
+    ({ error } = await writeHighlight({ ...rest, sort_order }));
+  }
   if (error) return failed("Не успяхме да добавим акцента.");
   revalidatePublic();
   redirect("/admin/highlights");
@@ -293,11 +314,22 @@ export async function saveCakeFlavor(_prev: ActionState, fd: FormData): Promise<
   if (name.length > 80) errors.name = "До 80 знака.";
   const description = strOrNull(fd, "description");
   if (description && description.length > 240) errors.description = "До 240 знака.";
+  const imageUrl = strOrNull(fd, "image_url");
+  const imagePublicId = strOrNull(fd, "image_public_id");
+  if (imageUrl && imagePublicId && !imagePublicId.startsWith("sweethouse/cakes/")) errors.image = "Качи снимката отново.";
   if (Object.keys(errors).length) return failed("Провери полетата.", errors);
-  const row = { name, description, is_visible: bool(fd, "is_visible") };
+  const row = {
+    name,
+    description,
+    image_url: imageUrl,
+    image_public_id: imageUrl ? imagePublicId : null,
+    is_visible: bool(fd, "is_visible"),
+  };
   if (id) {
+    const { data: old } = await client.from("cake_flavors").select("image_public_id").eq("id", id).maybeSingle();
     const { error } = await client.from("cake_flavors").update(row).eq("id", id);
-    if (error) return failed("Не успяхме да запазим.");
+    if (error) return failed("Не успяхме да запазим. Ако качваш снимка, пусни SQL обновяването за вкусовете.");
+    if (old?.image_public_id && old.image_public_id !== row.image_public_id) await deleteImage(old.image_public_id);
   } else {
     const { data: last } = await client.from("cake_flavors").select("sort_order").order("sort_order", { ascending: false }).limit(1);
     const { error } = await client.from("cake_flavors").insert({ ...row, sort_order: (last?.[0]?.sort_order ?? 0) + 10 });
@@ -311,7 +343,10 @@ export async function deleteCakeFlavor(fd: FormData) {
   await requireAdmin();
   const client = db();
   if (!client) return;
-  await client.from("cake_flavors").delete().eq("id", str(fd, "id"));
+  const id = str(fd, "id");
+  const { data } = await client.from("cake_flavors").select("image_public_id").eq("id", id).maybeSingle();
+  await client.from("cake_flavors").delete().eq("id", id);
+  await deleteImage(data?.image_public_id);
   revalidatePublic();
   redirect("/admin/cakes");
 }
@@ -390,6 +425,10 @@ export async function saveSettings(_prev: ActionState, fd: FormData): Promise<Ac
   if (quickTitle.length > 60) errors.quick_title = "До 60 знака.";
   const quickIntro = strOrNull(fd, "quick_intro");
   if (quickIntro && quickIntro.length > 240) errors.quick_intro = "До 240 знака.";
+  const deliveryTitle = str(fd, "delivery_title") || "Доставки и срокове";
+  if (deliveryTitle.length > 80) errors.delivery_title = "До 80 знака.";
+  const deliveryText = strOrNull(fd, "delivery_text");
+  if (deliveryText && deliveryText.length > 4000) errors.delivery_text = "До 4000 знака.";
   const heroAsset = (name: "hero_video" | "hero_image") => {
     const url = strOrNull(fd, `${name}_url`);
     const publicId = strOrNull(fd, `${name}_public_id`);
@@ -418,6 +457,8 @@ export async function saveSettings(_prev: ActionState, fd: FormData): Promise<Ac
     facebook_url: urlOrNull("facebook_url"),
     tiktok_url: urlOrNull("tiktok_url"),
     parking_note: strOrNull(fd, "parking_note"),
+    delivery_title: deliveryTitle,
+    delivery_text: deliveryText,
     promo_text: strOrNull(fd, "promo_text"),
     promo_sticker: strOrNull(fd, "promo_sticker")?.slice(0, 8) ?? null,
     promo_enabled: bool(fd, "promo_enabled"),
@@ -432,7 +473,14 @@ export async function saveSettings(_prev: ActionState, fd: FormData): Promise<Ac
     .select("hero_video_public_id, hero_image_public_id")
     .eq("id", 1)
     .maybeSingle();
-  const { error } = await client.from("site_settings").upsert({ id: 1, ...row });
+  let { error } = await client.from("site_settings").upsert({ id: 1, ...row });
+  // Live DB may not have delivery_* yet – keep the rest of the settings and ask for the SQL patch.
+  let deliveryPending = false;
+  if (error && /delivery_/i.test(error.message ?? "")) {
+    const { delivery_title: _t, delivery_text: _x, ...rest } = row;
+    ({ error } = await client.from("site_settings").upsert({ id: 1, ...rest }));
+    deliveryPending = !error;
+  }
   if (error) return failed("Не успяхме да запазим.");
   if (old?.hero_video_public_id && old.hero_video_public_id !== row.hero_video_public_id) {
     await deleteImage(old.hero_video_public_id, "video");
@@ -441,5 +489,8 @@ export async function saveSettings(_prev: ActionState, fd: FormData): Promise<Ac
     await deleteImage(old.hero_image_public_id);
   }
   revalidatePublic();
+  if (deliveryPending) {
+    return done("Запазено. За „Доставки“ пусни supabase/update-2026-12-13.sql в Supabase.");
+  }
   return done();
 }

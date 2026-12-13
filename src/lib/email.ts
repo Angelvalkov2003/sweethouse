@@ -2,7 +2,7 @@ import "server-only";
 import { render } from "@react-email/components";
 import { Resend } from "resend";
 import { CustomerConfirmationEmail, ShopNotificationEmail, type EmailOrder } from "@/emails/OrderEmails";
-import { contactEmail, resendApiKey, resendFrom } from "./server-env";
+import { ordersEmail, resendApiKey, resendFrom } from "./server-env";
 
 let client: Resend | null = null;
 function resend(): Resend | null {
@@ -11,11 +11,11 @@ function resend(): Resend | null {
   return client;
 }
 
-/** Sends the new-order notification to CONTACT_EMAIL. Returns true on success. */
+/** Sends the new-order notification to ORDERS_EMAIL / CONTACT_EMAIL. Returns true on success. */
 export async function sendShopNotification(order: EmailOrder, subject: string): Promise<boolean> {
   const r = resend();
-  if (!r || !contactEmail) {
-    console.error("[email] Resend or CONTACT_EMAIL not configured – notification not sent");
+  if (!r || !ordersEmail) {
+    console.error("[email] Resend or ORDERS_EMAIL/CONTACT_EMAIL not configured – notification not sent");
     return false;
   }
   try {
@@ -23,7 +23,7 @@ export async function sendShopNotification(order: EmailOrder, subject: string): 
     const [html, text] = await Promise.all([render(element), render(element, { plainText: true })]);
     const { error } = await r.emails.send({
       from: resendFrom,
-      to: contactEmail,
+      to: ordersEmail,
       subject,
       html,
       text,

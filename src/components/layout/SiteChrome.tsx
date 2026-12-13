@@ -3,6 +3,7 @@ import { SITE, SITE_NAME } from "@/config/site";
 import { getSettings } from "@/lib/data/public";
 import { siteUrl } from "@/lib/env";
 import { openingHoursSpecification } from "@/lib/hours";
+import { FloatingCtas } from "./FloatingCtas";
 import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { MobileBar } from "./MobileBar";
@@ -62,7 +63,8 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer settings={settings} />
-      <MobileBar phone={settings.phone} />
+      <FloatingCtas />
+      <MobileBar />
       <RevealObserver />
       <script
         type="application/ld+json"

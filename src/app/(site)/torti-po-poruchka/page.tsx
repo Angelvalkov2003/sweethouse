@@ -10,6 +10,7 @@ import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS } from "@/config/site";
 import { getCakeFlavors, getCakeOccasions, getFaqs, getGallery, getSettings } from "@/lib/data/public";
 import { toFormSettings } from "@/lib/form-settings";
+import { reveal } from "@/lib/reveal";
 
 export const revalidate = 3600;
 
@@ -144,22 +145,35 @@ export default async function CustomCakesPage() {
   );
 }
 
-/** The fillings as a printed card from the pâtisserie counter. */
-function Flavors({ flavors }: { flavors: { name: string; description: string | null }[] }) {
+/** Fillings: photos + text when any flavour has a photo; otherwise the printed-card list. */
+function Flavors({ flavors }: { flavors: { name: string; description: string | null; image_url: string | null }[] }) {
+  const withPhotos = flavors.some((f) => f.image_url);
   return (
     <Section id="vkusove" labelledBy="vkusove-h">
       <Container>
         <SectionHeading id="vkusove-h" title="Вкусове" intro="Избери пълнеж за тортата – ще го отбележиш и в заявката." />
-        <div className="menu-card mt-12 max-w-[60rem]">
-          <ul className="grid gap-x-14 sm:grid-cols-2">
-            {flavors.map((f) => (
-              <li key={f.name} className="border-b border-rose/30 py-5 last:border-b-0 sm:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
-                <h3 className="font-display text-[1.3rem] leading-snug text-wine">{f.name}</h3>
-                {f.description && <p className="mt-1 text-small leading-relaxed text-plum/80">{f.description}</p>}
+        {withPhotos ? (
+          <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-3 md:gap-x-12 md:gap-y-16">
+            {flavors.map((f, i) => (
+              <li key={f.name} className="flex flex-col items-center text-center" {...reveal("up", (i % 3) * 100)}>
+                <Photo src={f.image_url} alt="" sizes="(min-width: 768px) 20rem, 45vw" className="w-full" />
+                <h3 className="mt-6 font-display text-[1.2rem] leading-snug text-wine md:text-[1.35rem]">{f.name}</h3>
+                {f.description && <p className="mt-2 max-w-[28ch] text-small leading-relaxed text-plum/80">{f.description}</p>}
               </li>
             ))}
           </ul>
-        </div>
+        ) : (
+          <div className="menu-card mt-12 max-w-[60rem]">
+            <ul className="grid gap-x-14 sm:grid-cols-2">
+              {flavors.map((f) => (
+                <li key={f.name} className="border-b border-rose/30 py-5 last:border-b-0 sm:[&:nth-last-child(2):nth-child(odd)]:border-b-0">
+                  <h3 className="font-display text-[1.3rem] leading-snug text-wine">{f.name}</h3>
+                  {f.description && <p className="mt-1 text-small leading-relaxed text-plum/80">{f.description}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </Container>
     </Section>
   );

@@ -101,6 +101,9 @@ create table public.site_settings (
   hero_image_url         text,
   hero_image_public_id   text,
   highlights_title       text not null default 'Акценти на седмицата' check (length(trim(highlights_title)) > 0),
+  -- Footer / page „Доставки“ – empty text hides the page and the link
+  delivery_title         text not null default 'Доставки и срокове' check (length(trim(delivery_title)) > 0),
+  delivery_text          text,
   updated_at             timestamptz not null default now(),
   constraint opening_hours_is_array check (jsonb_typeof(opening_hours) = 'array')
 );
@@ -199,6 +202,7 @@ create table public.highlights (
   image_public_id  text,
   link_url         text check (link_url is null or link_url ~ '^(/|https://)'),
   link_label       text,
+  price_cents      integer check (price_cents is null or price_cents >= 0),
   starts_on        date,
   ends_on          date,
   sort_order       integer not null default 0,
@@ -223,13 +227,15 @@ create table public.cake_occasions (
 
 -- Вкусовете за торти: списък на страницата и падащо меню във формата
 create table public.cake_flavors (
-  id           uuid primary key default gen_random_uuid(),
-  name         text not null check (length(trim(name)) > 0),
-  description  text,
-  sort_order   integer not null default 0,
-  is_visible   boolean not null default true,
-  created_at   timestamptz not null default now(),
-  updated_at   timestamptz not null default now()
+  id               uuid primary key default gen_random_uuid(),
+  name             text not null check (length(trim(name)) > 0),
+  description      text,
+  image_url        text,
+  image_public_id  text,
+  sort_order       integer not null default 0,
+  is_visible       boolean not null default true,
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now()
 );
 
 create table public.faqs (
@@ -442,7 +448,7 @@ insert into public.gallery_images (url, alt, sort_order) values
 
 -- Акценти: коледните изделия от снимките на сладкарницата. Сменят се от админа („Акценти“).
 insert into public.highlights (title, image_url, link_url, link_label, sort_order) values
-  ('Коледни торти',             '/images/koledna-torta-dyado-koleda.webp', '/torti-po-poruchka#zayavka', 'Поръчай торта', 10),
+  ('Коледни торти',             '/images/koledna-torta-dyado-koleda.webp', '/torti-po-poruchka#zayavka', 'Виж', 10),
   ('Коледни меденки',           '/images/koledni-medenki.webp',            null,                         null,            20),
   ('Коледна елха',              '/images/koledna-elha.webp',               null,                         null,            30),
   ('Коледни десерти на клечка', '/images/koledni-sladoledki.webp',         null,                         null,            40);

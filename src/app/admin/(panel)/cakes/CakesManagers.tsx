@@ -17,7 +17,7 @@ export function FlavorsManager({ flavors }: { flavors: CakeFlavor[] }) {
     <Block
       id="flavors-h"
       title="Вкусове"
-      intro="Показват се на страницата като списък и във формата за торта като падащо меню (с отговор „Ще уточним по телефона“). Без вкусове във формата остава свободно поле. Влачи за подредба."
+      intro="На страницата: снимка + текст, ако има качена снимка (иначе само списък). Във формата за торта са падащо меню. Без вкусове във формата остава свободно поле. Влачи за подредба."
     >
       {flavors.length > 0 && (
         <SortableList
@@ -29,6 +29,7 @@ export function FlavorsManager({ flavors }: { flavors: CakeFlavor[] }) {
             <Row
               handle={handle}
               title={f.name}
+              image={f.image_url}
               hidden={!f.is_visible}
               open={open === f.id}
               onToggle={() => setOpen(open === f.id ? null : f.id)}
@@ -63,6 +64,13 @@ function FlavorForm({ flavor }: { flavor?: CakeFlavor }) {
         defaultValue={flavor?.description ?? ""}
         placeholder="Блат, крем и плодове – с няколко думи."
         error={state.errors?.description}
+      />
+      <ImageField
+        folder="cakes"
+        label="Снимка"
+        defaultUrl={flavor?.image_url ?? null}
+        defaultPublicId={flavor?.image_public_id ?? null}
+        hint="По желание. Ако поне един вкус има снимка, на сайта се показват снимки и текст."
       />
       <Toggle name="is_visible" label="Видим на сайта" defaultChecked={flavor?.is_visible ?? true} />
       <div className="flex flex-wrap items-center gap-4">

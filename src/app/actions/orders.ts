@@ -8,6 +8,7 @@ import { verifyUpload, isCloudinaryConfigured } from "@/lib/cloudinary";
 import { formatDate, formatPrice, formatShortDate, normalizeBgPhone, orderNumber } from "@/lib/format";
 import { addDays, minPickupDate, validatePickup } from "@/lib/hours";
 import { currentIpHash, memoryCount, memoryRecord } from "@/lib/security";
+import { ordersEmail } from "@/lib/server-env";
 import { getAdminSupabase } from "@/lib/supabase/admin";
 import { MAX_REFERENCE_BYTES, orderSchema, type SubmitResult } from "@/lib/validation/order";
 import { ORDER_TYPE_LABELS, type OrderItem, type OrderType, type ReferenceImage } from "@/types/database";
@@ -214,7 +215,7 @@ export async function submitOrder(input: unknown): Promise<SubmitResult> {
   }
   if (saved && !mailed) console.error(`[orders] ${number} saved, but the notification email failed`);
 
-  after(() => sendCustomerConfirmation(emailOrder, settings.phone, settings.email));
+  after(() => sendCustomerConfirmation(emailOrder, settings.phone, ordersEmail || settings.email));
 
   return { ok: true, number, saved };
 }

@@ -7,7 +7,10 @@ export const isSupabaseConfigured = isSupabasePublicConfigured && isSupabaseAdmi
 
 export const resendApiKey = process.env.RESEND_API_KEY || "";
 export const resendFrom = process.env.RESEND_FROM_EMAIL || "Sweet House <onboarding@resend.dev>";
-export const contactEmail = process.env.CONTACT_EMAIL || "";
+/** Inbox for new order notifications. Prefer ORDERS_EMAIL (info.rozovatakashta…); fall back to CONTACT_EMAIL. */
+export const ordersEmail = process.env.ORDERS_EMAIL || process.env.CONTACT_EMAIL || "";
+/** @deprecated use ordersEmail – kept so older deploys that only set CONTACT_EMAIL still work. */
+export const contactEmail = ordersEmail;
 
 export const adminPassword = process.env.ADMIN_PASSWORD || "";
 export const adminSessionSecret = process.env.ADMIN_SESSION_SECRET || "";
