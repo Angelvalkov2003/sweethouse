@@ -37,15 +37,37 @@
 
   --animate-unveil: unveil 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-rise: rise 450ms ease-out 850ms both;
-  /* Hero entrance, one after another: heading from above, text from the left, buttons from below. */
-  --animate-hero-drop: hero-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
-  --animate-hero-left: hero-left 800ms cubic-bezier(0.22, 1, 0.36, 1) 550ms both;
-  --animate-hero-up: hero-up 800ms cubic-bezier(0.22, 1, 0.36, 1) 950ms both;
+  /* Hero: quiet, brand-led entrance – image settles, panel rises, type and bow follow. */
+  --animate-hero-zoom: hero-zoom 9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-hero-panel: hero-panel 850ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  --animate-hero-drop: hero-drop 780ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+  --animate-hero-left: hero-left 780ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
+  --animate-hero-up: hero-up 780ms cubic-bezier(0.22, 1, 0.36, 1) 780ms both;
+  --animate-hero-bow: hero-bow 700ms cubic-bezier(0.22, 1, 0.36, 1) 480ms both;
+  --animate-hero-line: hero-line 650ms cubic-bezier(0.22, 1, 0.36, 1) 560ms both;
 
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.07);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  @keyframes hero-panel {
+    from {
+      opacity: 0;
+      transform: translateY(2.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
   @keyframes hero-drop {
     from {
       opacity: 0;
-      transform: translateY(-36px);
+      transform: translateY(-1.1rem);
     }
     to {
       opacity: 1;
@@ -55,7 +77,7 @@
   @keyframes hero-left {
     from {
       opacity: 0;
-      transform: translateX(-40px);
+      transform: translateX(-1.25rem);
     }
     to {
       opacity: 1;
@@ -65,11 +87,29 @@
   @keyframes hero-up {
     from {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(1rem);
     }
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  @keyframes hero-bow {
+    from {
+      opacity: 0;
+      transform: scale(0.82);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes hero-line {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 
@@ -178,6 +218,22 @@
   @media (min-width: 768px) {
     .panel {
       padding: 2.5rem;
+    }
+  }
+
+  /* Hero bow: the ribbon pops in, then the rose hairline grows from the bow. */
+  .hero-bow img {
+    transform-origin: center;
+  }
+  .hero-bow > span {
+    transform-origin: left center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-bow img {
+      animation: var(--animate-hero-bow);
+    }
+    .hero-bow > span {
+      animation: var(--animate-hero-line);
     }
   }
 

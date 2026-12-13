@@ -35,88 +35,91 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* 1. Welcome: on phones a full-size portrait; on desktop text left + the same portrait on the right (no wide background). */}
+      {/* 1. Welcome: phones – full portrait with the panel high over it; desktop – text left, portrait right. */}
       <section aria-labelledby="hero-heading" className="overflow-x-clip">
-        {/* Phone / tablet: full-width 4:5 shot */}
-        <div className="relative aspect-[4/5] w-full max-w-[100%] overflow-hidden bg-petal lg:hidden">
-          {settings.hero_video_url ? (
-            <HeroVideo
-              src={settings.hero_video_url}
-              poster={
-                settings.hero_image_url
-                  ? imageAtWidth(settings.hero_image_url, 1080)
-                  : heroVideoPoster(settings.hero_video_url, 1080) ?? PHOTOS.heroPhone.src
-              }
+        <div className="relative">
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-petal lg:hidden">
+            {settings.hero_video_url ? (
+              <HeroVideo
+                src={settings.hero_video_url}
+                poster={
+                  settings.hero_image_url
+                    ? imageAtWidth(settings.hero_image_url, 1080)
+                    : heroVideoPoster(settings.hero_video_url, 1080) ?? PHOTOS.heroPhone.src
+                }
+              />
+            ) : (
+              <SmartImage
+                src={settings.hero_image_url ?? PHOTOS.heroPhone.src}
+                alt={settings.hero_image_url ? "" : PHOTOS.heroPhone.alt}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-[50%_40%] motion-safe:animate-hero-zoom"
+              />
+            )}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-gradient-to-t from-white via-white/75 to-transparent"
             />
-          ) : (
-            <SmartImage
-              src={settings.hero_image_url ?? PHOTOS.heroPhone.src}
-              alt={settings.hero_image_url ? "" : PHOTOS.heroPhone.alt}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-[50%_42%]"
-            />
-          )}
-        </div>
+          </div>
 
-        <Container className="pb-16 pt-0 lg:pb-20 lg:pt-14">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-16">
-            <div className="panel relative z-10 -mt-14 bg-white sm:-mt-20 lg:mt-0">
-              <h1 id="hero-heading" className="text-display text-balance motion-safe:animate-hero-drop">
-                Заслужаваш торта и&nbsp;кафе.
-              </h1>
-              <Bow align="left" className="mt-5 motion-safe:animate-hero-left md:mt-6" />
-              <p className="mt-5 max-w-[32rem] leading-relaxed text-plum/90 motion-safe:animate-hero-left sm:text-lg md:mt-6 lg:text-xl lg:leading-relaxed">
-                Розовата къща на ул.&nbsp;„Търговска“ 78 в&nbsp;Стамболийски. Торти по поръчка, бенто торти, авторски
-                десерти и bubble tea – всичко правим тук, на място.
-              </p>
-              {/* Desktop only: phones already have the fixed bottom bar with the same two actions. */}
-              <div className="mt-9 hidden flex-wrap items-center gap-x-8 gap-y-3 motion-safe:animate-hero-up lg:flex">
-                <ButtonLink href="/torti-po-poruchka#zayavka">Поръчай торта</ButtonLink>
-                {secondary && (
-                  <ButtonLink href={secondary.href} variant="quiet" className="text-lg">
-                    {secondary.label}
-                  </ButtonLink>
+          <Container className="relative z-10 -mt-36 pb-12 sm:-mt-44 sm:pb-16 lg:mt-0 lg:pb-20 lg:pt-14">
+            <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-16">
+              <div className="panel bg-white motion-safe:animate-hero-panel">
+                <h1 id="hero-heading" className="text-display text-balance motion-safe:animate-hero-drop">
+                  Заслужаваш торта и&nbsp;кафе.
+                </h1>
+                <Bow align="left" className="hero-bow mt-5 md:mt-6" />
+                <p className="mt-5 max-w-[32rem] leading-relaxed text-plum/90 motion-safe:animate-hero-left sm:text-lg md:mt-6 lg:text-xl lg:leading-relaxed">
+                  Розовата къща на ул.&nbsp;„Търговска“ 78 в&nbsp;Стамболийски. Торти по поръчка, бенто торти, авторски
+                  десерти и bubble tea – всичко правим тук, на място.
+                </p>
+                <div className="mt-9 hidden flex-wrap items-center gap-x-8 gap-y-3 motion-safe:animate-hero-up lg:flex">
+                  <ButtonLink href="/torti-po-poruchka#zayavka">Поръчай торта</ButtonLink>
+                  {secondary && (
+                    <ButtonLink href={secondary.href} variant="quiet" className="text-lg">
+                      {secondary.label}
+                    </ButtonLink>
+                  )}
+                </div>
+              </div>
+
+              <div className="relative mx-auto hidden w-full max-w-[28rem] overflow-hidden xl:max-w-[32rem] lg:block motion-safe:animate-hero-panel [animation-delay:140ms]">
+                {settings.hero_video_url ? (
+                  <div className="relative aspect-[4/5] overflow-hidden bg-petal">
+                    <HeroVideo
+                      src={settings.hero_video_url}
+                      poster={
+                        settings.hero_image_url
+                          ? imageAtWidth(settings.hero_image_url, 1200)
+                          : heroVideoPoster(settings.hero_video_url, 1200) ?? PHOTOS.heroPhone.src
+                      }
+                    />
+                  </div>
+                ) : (
+                  <Photo
+                    src={settings.hero_image_url ?? PHOTOS.heroPhone.src}
+                    alt={settings.hero_image_url ? "" : PHOTOS.heroPhone.alt}
+                    sizes="(min-width: 1280px) 32rem, 28rem"
+                    framed
+                    priority
+                    className="[&_img]:motion-safe:animate-hero-zoom"
+                  />
                 )}
               </div>
             </div>
 
-            {/* Desktop: the phone portrait sits beside the panel, not as a background. */}
-            <div className="relative mx-auto hidden w-full max-w-[28rem] lg:block xl:max-w-[32rem]">
-              {settings.hero_video_url ? (
-                <div className="relative aspect-[4/5] overflow-hidden bg-petal">
-                  <HeroVideo
-                    src={settings.hero_video_url}
-                    poster={
-                      settings.hero_image_url
-                        ? imageAtWidth(settings.hero_image_url, 1200)
-                        : heroVideoPoster(settings.hero_video_url, 1200) ?? PHOTOS.heroPhone.src
-                    }
-                  />
-                </div>
-              ) : (
-                <Photo
-                  src={settings.hero_image_url ?? PHOTOS.heroPhone.src}
-                  alt={settings.hero_image_url ? "" : PHOTOS.heroPhone.alt}
-                  sizes="(min-width: 1280px) 32rem, 28rem"
-                  framed
-                  priority
-                  animate
-                />
-              )}
+            <div className="mt-6 text-small lg:mt-10 lg:text-right">
+              <OpenStatus hours={settings.opening_hours} className="font-medium" />
+              <p className="mt-1">
+                <a href={`tel:${phoneToTel(settings.phone)}`} className="link tabular-nums">
+                  {settings.phone}
+                </a>
+              </p>
             </div>
-          </div>
-
-          <div className="mt-8 text-small lg:mt-10 lg:text-right">
-            <OpenStatus hours={settings.opening_hours} className="font-medium" />
-            <p className="mt-1">
-              <a href={`tel:${phoneToTel(settings.phone)}`} className="link tabular-nums">
-                {settings.phone}
-              </a>
-            </p>
-          </div>
-        </Container>
+          </Container>
+        </div>
       </section>
 
       {/* 2. Highlights of the week/month */}
