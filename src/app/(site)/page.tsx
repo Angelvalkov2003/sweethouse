@@ -28,68 +28,51 @@ export default async function HomePage() {
   ]);
   const secondary = settings.menu_enabled
     ? { href: "/menu", label: "Виж менюто" }
-    : quick.length > 0
-      ? { href: "#za-vkashti", label: settings.quick_title }
-      : null;
+    : { href: "#za-vkashti", label: "Поръчай за вкъщи" };
   const quickIntro =
     settings.quick_intro ??
     "Добави каквото искаш, избери кога да го вземеш от сладкарницата – ще ти се обадим, за да потвърдим.";
 
   return (
     <>
-      {/* 1. Banner: admin video/photo, otherwise the built-in salon shots (phone + desktop). The welcome panel sits over its lower edge. */}
-      <section aria-labelledby="hero-heading">
-        <div className="relative">
-          {/* On lg+ the banner fills the first screen below the header, leaving room for the panel's overhang. */}
-          <div className="relative h-[min(52svh,26rem)] w-full overflow-hidden bg-petal sm:h-[min(56svh,36rem)] lg:h-[calc(100svh-9.5rem)] lg:max-h-[54rem] lg:min-h-[32rem]">
-            {settings.hero_video_url ? (
-              <HeroVideo
-                src={settings.hero_video_url}
-                poster={
-                  settings.hero_image_url
-                    ? imageAtWidth(settings.hero_image_url, 1920)
-                    : heroVideoPoster(settings.hero_video_url, 1920) ?? PHOTOS.heroDesktop.src
-                }
-              />
-            ) : settings.hero_image_url ? (
-              <SmartImage src={settings.hero_image_url} alt="" fill priority sizes="100vw" className="object-cover" />
-            ) : (
-              <>
-                {/* Phone / tablet: the portrait shot of the counter. Desktop: the wide salon. */}
-                <SmartImage
-                  src={PHOTOS.heroPhone.src}
-                  alt={PHOTOS.heroPhone.alt}
-                  fill
-                  priority
-                  sizes="100vw"
-                  className="object-cover object-[50%_42%] lg:hidden"
-                />
-                <SmartImage
-                  src={PHOTOS.heroDesktop.src}
-                  alt={PHOTOS.heroDesktop.alt}
-                  fill
-                  priority
-                  sizes="100vw"
-                  className="hidden object-cover object-[50%_45%] lg:block"
-                />
-              </>
-            )}
-          </div>
+      {/* 1. Welcome: on phones a full-size portrait; on desktop text left + the same portrait on the right (no wide background). */}
+      <section aria-labelledby="hero-heading" className="overflow-x-clip">
+        {/* Phone / tablet: full-width 4:5 shot */}
+        <div className="relative aspect-[4/5] w-full max-w-[100%] overflow-hidden bg-petal lg:hidden">
+          {settings.hero_video_url ? (
+            <HeroVideo
+              src={settings.hero_video_url}
+              poster={
+                settings.hero_image_url
+                  ? imageAtWidth(settings.hero_image_url, 1080)
+                  : heroVideoPoster(settings.hero_video_url, 1080) ?? PHOTOS.heroPhone.src
+              }
+            />
+          ) : (
+            <SmartImage
+              src={settings.hero_image_url ?? PHOTOS.heroPhone.src}
+              alt={settings.hero_image_url ? "" : PHOTOS.heroPhone.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[50%_42%]"
+            />
+          )}
+        </div>
 
-          <Container className="relative -mt-12 sm:-mt-20 lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0">
-            <div className="panel bg-white sm:max-w-[36rem] lg:w-[37rem] lg:max-w-none lg:translate-y-12">
-              <h1
-                id="hero-heading"
-                className="text-display text-balance motion-safe:animate-hero-drop lg:[@media(max-height:52rem)]:text-[3.4rem]"
-              >
+        <Container className="pb-16 pt-0 lg:pb-20 lg:pt-14">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14 xl:gap-16">
+            <div className="panel relative z-10 -mt-14 bg-white sm:-mt-20 lg:mt-0">
+              <h1 id="hero-heading" className="text-display text-balance motion-safe:animate-hero-drop">
                 Заслужаваш торта и&nbsp;кафе.
               </h1>
               <Bow align="left" className="mt-5 motion-safe:animate-hero-left md:mt-6" />
-              <p className="mt-5 max-w-[32rem] leading-relaxed text-plum/90 motion-safe:animate-hero-left sm:text-lg md:mt-6 lg:text-xl lg:leading-relaxed lg:[@media(max-height:52rem)]:text-lg">
+              <p className="mt-5 max-w-[32rem] leading-relaxed text-plum/90 motion-safe:animate-hero-left sm:text-lg md:mt-6 lg:text-xl lg:leading-relaxed">
                 Розовата къща на ул.&nbsp;„Търговска“ 78 в&nbsp;Стамболийски. Торти по поръчка, бенто торти, авторски
                 десерти и bubble tea – всичко правим тук, на място.
               </p>
-              <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 motion-safe:animate-hero-up md:mt-9">
+              {/* Desktop only: phones already have the fixed bottom bar with the same two actions. */}
+              <div className="mt-9 hidden flex-wrap items-center gap-x-8 gap-y-3 motion-safe:animate-hero-up lg:flex">
                 <ButtonLink href="/torti-po-poruchka#zayavka">Поръчай торта</ButtonLink>
                 {secondary && (
                   <ButtonLink href={secondary.href} variant="quiet" className="text-lg">
@@ -98,11 +81,34 @@ export default async function HomePage() {
                 )}
               </div>
             </div>
-          </Container>
-        </div>
 
-        <Container className="pb-16 pt-8 md:pb-20 lg:pt-5">
-          <div className="text-small lg:ml-auto lg:w-max lg:text-right">
+            {/* Desktop: the phone portrait sits beside the panel, not as a background. */}
+            <div className="relative mx-auto hidden w-full max-w-[28rem] lg:block xl:max-w-[32rem]">
+              {settings.hero_video_url ? (
+                <div className="relative aspect-[4/5] overflow-hidden bg-petal">
+                  <HeroVideo
+                    src={settings.hero_video_url}
+                    poster={
+                      settings.hero_image_url
+                        ? imageAtWidth(settings.hero_image_url, 1200)
+                        : heroVideoPoster(settings.hero_video_url, 1200) ?? PHOTOS.heroPhone.src
+                    }
+                  />
+                </div>
+              ) : (
+                <Photo
+                  src={settings.hero_image_url ?? PHOTOS.heroPhone.src}
+                  alt={settings.hero_image_url ? "" : PHOTOS.heroPhone.alt}
+                  sizes="(min-width: 1280px) 32rem, 28rem"
+                  framed
+                  priority
+                  animate
+                />
+              )}
+            </div>
+          </div>
+
+          <div className="mt-8 text-small lg:mt-10 lg:text-right">
             <OpenStatus hours={settings.opening_hours} className="font-medium" />
             <p className="mt-1">
               <a href={`tel:${phoneToTel(settings.phone)}`} className="link tabular-nums">
@@ -182,9 +188,9 @@ export default async function HomePage() {
         </Section>
       )}
 
-      {/* 4. Custom cakes */}
+      {/* 4. Custom cakes – photo on the right from md up */}
       <Section cornice={quick.length > 0} labelledBy="cakes-heading">
-        <Container className="grid items-center gap-12 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
+        <Container className="grid items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-16">
           <div>
             <SectionHeading
               id="cakes-heading"
@@ -204,18 +210,25 @@ export default async function HomePage() {
           <Photo
             src={PHOTOS.tortaZaiche.src}
             alt={PHOTOS.tortaZaiche.alt}
-            sizes="(min-width: 768px) 40vw, 90vw"
+            sizes="(min-width: 768px) 36vw, 90vw"
             framed
             reveal={150}
-            className="mx-auto w-full max-w-[26rem]"
+            className="mx-auto hidden w-full max-w-[26rem] md:block"
           />
         </Container>
       </Section>
 
-      {/* 5. Birthdays & workshops */}
+      {/* 5. Birthdays & workshops – salon photo on the left from md up */}
       <Section tone="petal" labelledBy="events-heading">
-        <Container className="grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
-          <div className="md:order-2">
+        <Container className="grid items-center gap-12 md:grid-cols-[0.85fr_1.15fr] md:gap-16">
+          <Photo
+            src={PHOTOS.interiorDivani.src}
+            alt={PHOTOS.interiorDivani.alt}
+            sizes="(min-width: 768px) 32vw, 90vw"
+            reveal={150}
+            className="mx-auto hidden w-full max-w-[24rem] md:block"
+          />
+          <div>
             <SectionHeading
               id="events-heading"
               title="Рожден ден с торта, свещички и много смях."
@@ -228,13 +241,6 @@ export default async function HomePage() {
               </ButtonLink>
             </div>
           </div>
-          <Photo
-            src={PHOTOS.interiorDivani.src}
-            alt={PHOTOS.interiorDivani.alt}
-            sizes="(min-width: 768px) 36vw, 90vw"
-            reveal={150}
-            className="mx-auto w-full max-w-[24rem] md:order-1"
-          />
         </Container>
       </Section>
 

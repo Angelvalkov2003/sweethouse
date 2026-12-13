@@ -99,6 +99,7 @@
     color: var(--color-plum);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 6rem;
+    overflow-x: clip;
   }
   body {
     font-family: var(--font-sans);
@@ -107,6 +108,7 @@
     font-feature-settings: "locl";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
   @media (min-width: 768px) {
     body {

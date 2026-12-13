@@ -59,7 +59,7 @@ export function HighlightsSlider({ items, label, heading }: { items: HighlightCa
         onScroll={update}
         aria-label={label}
         tabIndex={scrollable ? 0 : undefined}
-        className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:px-8 md:gap-10 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 mt-12 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:-mx-8 sm:scroll-px-8 sm:gap-8 sm:px-8 md:gap-10 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((h, i) => (
           <li
