@@ -67,7 +67,6 @@ export const NAV_LINKS = [
   { href: "/torti-po-poruchka", label: "Торти по поръчка" },
   { href: "/sabitiya", label: "Събития" },
   { href: "/za-nas", label: "За нас" },
-  { href: "/#visit", label: "Контакти" },
 ] as const;
 
 /** Main navigation; "Меню" only while the menu page is switched on in the admin. */
