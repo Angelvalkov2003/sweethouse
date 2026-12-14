@@ -11,9 +11,14 @@ export function Logo({ variant = "horizontal", className = "" }: { variant?: "ho
   );
 }
 
-export function LogoLink({ className = "" }: { className?: string }) {
+export function LogoLink({ className = "", onClick }: { className?: string; onClick?: () => void }) {
   return (
-    <Link href="/" className={`inline-flex shrink-0 items-center py-2 ${className}`} aria-label={`${SITE_NAME} – начало`}>
+    <Link
+      href="/"
+      onClick={onClick}
+      className={`inline-flex shrink-0 items-center py-2 ${className}`}
+      aria-label={`${SITE_NAME} – начало`}
+    >
       <Logo className="w-[8.5rem] md:w-[10rem]" />
     </Link>
   );

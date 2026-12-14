@@ -26,15 +26,24 @@ export function Header({
   const links = navLinks(menuEnabled);
   const count = useCartCount();
   const [open, setOpen] = useState(false);
+  const [hash, setHash] = useState("");
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [lastPath, setLastPath] = useState(pathname);
 
-  // Close the panel on navigation.
+  // Close the panel on path navigation (other pages).
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setOpen(false);
   }
+
+  // Keep hash in sync for „Контакти“ (/#visit) active state; soft nav may skip hashchange.
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -55,16 +64,39 @@ export function Header({
     };
   }, [open]);
 
+  /** Close drawer + sync hash after same-page jumps (Начало ↔ Контакти). */
+  function onNavClick(href: string) {
+    setOpen(false);
+    // Optimistic: path stays "/" so we mark before the browser finishes the jump.
+    if (href === "/#visit") setHash("#visit");
+    else if (href === "/") setHash("");
+    window.setTimeout(() => setHash(window.location.hash), 50);
+  }
+
   const isActive = (href: string) => {
-    const path = href.split("#")[0] || "/";
-    if (path === "/") return false; // hash jumps like /#visit stay unmarked
+    const [pathPart, fragment] = href.split("#");
+    const path = pathPart || "/";
+
+    if (fragment === "visit") {
+      return (pathname === "/" && hash === "#visit") || pathname === "/kontakti";
+    }
+    if (path === "/") {
+      return pathname === "/" && hash !== "#visit";
+    }
     return pathname === path || pathname.startsWith(`${path}/`);
   };
+
+  const mobileLinks = [{ href: "/", label: "Начало" }, ...links, { href: "/poruchka", label: "Моята поръчка" }];
 
   return (
     <header className="sticky top-0 z-40 border-b border-rose/25 bg-white">
       <div className="mx-auto flex h-[4.5rem] max-w-site items-center justify-between gap-6 px-5 sm:px-8 md:h-20">
-        <LogoLink />
+        <LogoLink
+          onClick={() => {
+            setHash("");
+            window.setTimeout(() => setHash(window.location.hash), 50);
+          }}
+        />
 
         <nav aria-label="Основна навигация" className="hidden lg:block">
           <ul className="flex items-center gap-9">
@@ -73,6 +105,11 @@ export function Header({
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
+                  onClick={() => {
+                    if (l.href === "/#visit") setHash("#visit");
+                    else if (!l.href.includes("#")) setHash("");
+                    window.setTimeout(() => setHash(window.location.hash), 50);
+                  }}
                   className="relative py-2 text-[0.95rem] font-medium tracking-[0.02em] text-plum transition-colors hover:text-wine aria-[current=page]:text-wine after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-wine after:opacity-0 aria-[current=page]:after:opacity-100"
                 >
                   {l.label}
@@ -145,7 +182,7 @@ export function Header({
 
         <nav aria-label="Мобилна навигация" className="flex-1 px-6 pt-6">
           <ul>
-            {[{ href: "/", label: "Начало" }, ...links, { href: "/poruchka", label: "Моята поръчка" }].map((l, i) => (
+            {mobileLinks.map((l, i) => (
               <li
                 key={l.href}
                 style={{ transitionDelay: open ? `${180 + i * 55}ms` : "0ms" }}
@@ -153,7 +190,8 @@ export function Header({
               >
                 <Link
                   href={l.href}
-                  aria-current={pathname === l.href ? "page" : undefined}
+                  aria-current={isActive(l.href) ? "page" : undefined}
+                  onClick={() => onNavClick(l.href)}
                   className="flex min-h-[3.75rem] items-center justify-between font-display text-[1.6rem] text-wine aria-[current=page]:text-rose"
                 >
                   {l.label}
@@ -173,7 +211,11 @@ export function Header({
             {phone}
           </a>
           <SocialLinks urls={socials} className="mt-5" />
-          <Link href="/torti-po-poruchka#zayavka" className={buttonClass("primary", "mt-6 w-full")}>
+          <Link
+            href="/torti-po-poruchka#zayavka"
+            className={buttonClass("primary", "mt-6 w-full")}
+            onClick={() => onNavClick("/torti-po-poruchka#zayavka")}
+          >
             Поръчай торта
           </Link>
         </div>

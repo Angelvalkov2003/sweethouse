@@ -5,10 +5,11 @@ import { hoursSummary } from "@/lib/hours";
 import { mapsEmbed, mapsLink } from "@/lib/maps";
 import type { SiteSettings } from "@/types/database";
 import { OpenStatus } from "@/components/layout/OpenStatus";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { MapEmbed } from "./MapEmbed";
 import { reveal } from "@/lib/reveal";
 
-/** Hours, address, parking and the click-to-load map. */
+/** Hours, address, parking, socials and the click-to-load map. */
 export function VisitUs({
   settings,
   headingId = "visit-heading",
@@ -64,6 +65,16 @@ export function VisitUs({
               </dd>
             </div>
           </dl>
+
+          <SocialLinks
+            urls={{
+              instagram: settings.instagram_url,
+              facebook: settings.facebook_url,
+              tiktok: settings.tiktok_url,
+            }}
+            email={settings.email}
+            className="mt-8"
+          />
         </div>
 
         <div {...reveal("right", 150)}>

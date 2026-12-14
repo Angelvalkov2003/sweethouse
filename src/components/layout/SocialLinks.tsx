@@ -33,20 +33,36 @@ const ICONS: Record<keyof SocialUrls, { label: string; icon: ReactNode }> = {
   },
 };
 
-/** Round petal buttons for the social profiles that are filled in. */
-export function SocialLinks({ urls, className = "" }: { urls: SocialUrls; className?: string }) {
+const EMAIL_ICON = (
+  <path
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.6"
+    strokeLinejoin="round"
+    d="M4 7.5h16v9H4v-9zm0 0l8 5.5 8-5.5"
+  />
+);
+
+const chip =
+  "inline-flex size-12 items-center justify-center rounded-full border border-rose/45 bg-petal text-wine transition-colors hover:border-rose hover:bg-blush/50";
+
+/** Round petal buttons for the social profiles that are filled in (optional email too). */
+export function SocialLinks({
+  urls,
+  email,
+  className = "",
+}: {
+  urls: SocialUrls;
+  email?: string | null;
+  className?: string;
+}) {
   const items = (Object.keys(ICONS) as (keyof SocialUrls)[]).filter((k) => urls[k]);
-  if (items.length === 0) return null;
+  if (items.length === 0 && !email) return null;
   return (
-    <ul className={`flex items-center gap-3 ${className}`}>
+    <ul className={`flex flex-wrap items-center gap-3 ${className}`}>
       {items.map((k) => (
         <li key={k}>
-          <a
-            href={urls[k]!}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex size-12 items-center justify-center rounded-full border border-rose/45 bg-petal text-wine transition-colors hover:border-rose hover:bg-blush/50"
-          >
+          <a href={urls[k]!} target="_blank" rel="noopener noreferrer" className={chip}>
             <span className="sr-only">{ICONS[k].label}</span>
             <svg viewBox="0 0 24 24" className="size-[1.35rem]" aria-hidden="true">
               {ICONS[k].icon}
@@ -54,6 +70,16 @@ export function SocialLinks({ urls, className = "" }: { urls: SocialUrls; classN
           </a>
         </li>
       ))}
+      {email && (
+        <li>
+          <a href={`mailto:${email}`} className={chip}>
+            <span className="sr-only">Имейл</span>
+            <svg viewBox="0 0 24 24" className="size-[1.35rem]" aria-hidden="true">
+              {EMAIL_ICON}
+            </svg>
+          </a>
+        </li>
+      )}
     </ul>
   );
 }
