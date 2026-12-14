@@ -55,7 +55,11 @@ export function Header({
     };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => {
+    const path = href.split("#")[0] || "/";
+    if (path === "/") return false; // hash jumps like /#visit stay unmarked
+    return pathname === path || pathname.startsWith(`${path}/`);
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-rose/25 bg-white">

@@ -9,11 +9,14 @@ export function ProductCard({
   product: p,
   index,
   ordersEnabled,
+  showPrice = true,
   className = "",
 }: {
   product: Product;
   index: number;
   ordersEnabled: boolean;
+  /** Home „за вкъщи“ showcase can hide price until ready to sell from the site. */
+  showPrice?: boolean;
   className?: string;
 }) {
   const price = priceLabel(p.price_cents, p.price_prefix);
@@ -27,11 +30,15 @@ export function ProductCard({
         )}
       </div>
       <h3 className="mt-6 font-display text-[1.2rem] leading-snug text-wine md:text-[1.45rem]">{p.name}</h3>
-      <span className="mt-3 h-px w-8 bg-rose/60" aria-hidden="true" />
-      <p className={`mt-3 tabular-nums ${p.price_cents === null ? "text-small italic text-plum/75" : "font-display text-[1.2rem] text-wine md:text-[1.3rem]"}`}>
-        {price}
-        {p.price_cents !== null && p.unit && <span className="font-sans text-small text-plum/65"> / {p.unit}</span>}
-      </p>
+      {showPrice && (
+        <>
+          <span className="mt-3 h-px w-8 bg-rose/60" aria-hidden="true" />
+          <p className={`mt-3 tabular-nums ${p.price_cents === null ? "text-small italic text-plum/75" : "font-display text-[1.2rem] text-wine md:text-[1.3rem]"}`}>
+            {price}
+            {p.price_cents !== null && p.unit && <span className="font-sans text-small text-plum/65"> / {p.unit}</span>}
+          </p>
+        </>
+      )}
       {description && <p className="mt-2 max-w-[30ch] text-small leading-relaxed text-plum/80">{description}</p>}
       {(p.tags.length > 0 || p.allergens.length > 0) && (
         <p className="mt-2 max-w-[30ch] text-[0.85rem] text-plum/70">

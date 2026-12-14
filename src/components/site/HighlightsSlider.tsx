@@ -68,12 +68,23 @@ export function HighlightsSlider({ items, label, heading }: { items: HighlightCa
             aria-label={`${i + 1} от ${items.length}`}
             aria-roledescription="слайд"
           >
-            <HighlightMedia href={h.link_url} label={h.link_label || "Виж"} src={h.src} />
-            <h3 className="mt-5 text-[1.375rem] leading-tight md:text-h3">{h.title}</h3>
-            {h.price_cents != null && (
-              <p className="mt-2 font-display text-[1.15rem] tabular-nums text-wine">{formatPrice(h.price_cents)}</p>
-            )}
-            {h.description && <p className="mt-2 max-w-[36ch] text-small text-plum/85 md:text-base">{h.description}</p>}
+            <div className="flex w-full flex-col items-center text-center">
+              <div className="w-full">
+                <HighlightMedia href={h.link_url} label={h.link_label || "Виж"} src={h.src} />
+              </div>
+              <h3 className="mt-6 font-display text-[1.2rem] leading-snug text-wine md:text-[1.45rem]">{h.title}</h3>
+              {h.price_cents != null && (
+                <>
+                  <span className="mt-3 h-px w-8 bg-rose/60" aria-hidden="true" />
+                  <p className="mt-3 font-display text-[1.2rem] tabular-nums text-wine md:text-[1.3rem]">
+                    {formatPrice(h.price_cents)}
+                  </p>
+                </>
+              )}
+              {h.description && (
+                <p className="mt-2 max-w-[30ch] text-small leading-relaxed text-plum/80 md:text-base">{h.description}</p>
+              )}
+            </div>
           </li>
         ))}
       </ul>

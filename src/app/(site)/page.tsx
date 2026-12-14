@@ -135,32 +135,26 @@ export default async function HomePage() {
         </Section>
       )}
 
-      {/* 3. Quick order: what can be ordered for home right now */}
+      {/* 3. Showcase for home: same ProductCard look, no add-to-order (informational until box photos). */}
       {quick.length > 0 && (
         <Section id="za-vkashti" labelledBy="quick-heading" className="scroll-mt-16">
           {quick.length < 3 ? (
-            // One or two dishes would leave a gap in a three-column grid, so they sit beside the heading.
             <Container className="grid items-center gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
               <div>
                 <SectionHeading id="quick-heading" title={settings.quick_title} intro={quickIntro} />
-                <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" {...reveal("up", 250)}>
-                  {settings.orders_enabled && (
-                    <ButtonLink href="/poruchka" variant="secondary">
-                      Към поръчката
-                    </ButtonLink>
-                  )}
-                  {settings.menu_enabled && (
+                {settings.menu_enabled && (
+                  <div className="mt-9" {...reveal("up", 250)}>
                     <ButtonLink href="/menu" variant="quiet">
                       Цялото меню
                     </ButtonLink>
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
               <ul
                 className={`grid gap-x-6 gap-y-14 md:gap-x-10 ${quick.length === 2 ? "grid-cols-2" : "mx-auto w-full max-w-[22rem]"}`}
               >
                 {quick.map((p, i) => (
-                  <ProductCard key={p.id} product={p} index={i} ordersEnabled={settings.orders_enabled} />
+                  <ProductCard key={p.id} product={p} index={i} ordersEnabled={false} showPrice={false} />
                 ))}
               </ul>
             </Container>
@@ -176,16 +170,9 @@ export default async function HomePage() {
               </div>
               <ul className="mt-14 grid grid-cols-2 gap-x-6 gap-y-14 md:grid-cols-3 md:gap-x-12 md:gap-y-16">
                 {quick.map((p, i) => (
-                  <ProductCard key={p.id} product={p} index={i} ordersEnabled={settings.orders_enabled} />
+                  <ProductCard key={p.id} product={p} index={i} ordersEnabled={false} showPrice={false} />
                 ))}
               </ul>
-              {settings.orders_enabled && (
-                <p className="mt-14 text-center" {...reveal("up")}>
-                  <ButtonLink href="/poruchka" variant="secondary">
-                    Към поръчката
-                  </ButtonLink>
-                </p>
-              )}
             </Container>
           )}
         </Section>
