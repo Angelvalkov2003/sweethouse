@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import { SITE_NAME } from "@/config/site";
 
 /** The logo files, converted 1:1 from the EPS sources and recoloured to brand wine (#76172D). */
@@ -11,7 +12,13 @@ export function Logo({ variant = "horizontal", className = "" }: { variant?: "ho
   );
 }
 
-export function LogoLink({ className = "", onClick }: { className?: string; onClick?: () => void }) {
+export function LogoLink({
+  className = "",
+  onClick,
+}: {
+  className?: string;
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
+}) {
   return (
     <Link
       href="/"

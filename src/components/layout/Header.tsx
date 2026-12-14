@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Bow } from "@/components/brand/Bow";
 import { Logo, LogoLink } from "@/components/brand/Logo";
 import { buttonClass } from "@/components/ui/Button";
@@ -10,6 +10,19 @@ import { navLinks } from "@/config/site";
 import { useCartCount } from "@/lib/cart";
 import { phoneToTel } from "@/lib/format";
 import { SocialLinks, type SocialUrls } from "./SocialLinks";
+
+const VISIT_HREF = "/#visit";
+
+function scrollToTop() {
+  window.history.replaceState(null, "", "/");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function scrollToVisit() {
+  const el = document.getElementById("visit");
+  window.history.replaceState(null, "", VISIT_HREF);
+  el?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 export function Header({
   phone,
@@ -26,23 +39,50 @@ export function Header({
   const links = navLinks(menuEnabled);
   const count = useCartCount();
   const [open, setOpen] = useState(false);
-  const [hash, setHash] = useState("");
+  /** True while the home „Посети ни“ block is in the active scroll band (or /kontakti). */
+  const [atVisit, setAtVisit] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [lastPath, setLastPath] = useState(pathname);
 
-  // Close the panel on path navigation (other pages).
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setOpen(false);
   }
 
-  // Keep hash in sync for „Контакти“ (/#visit) active state; soft nav may skip hashchange.
+  // Scroll-spy: mark Контакти when #visit is near the top of the viewport on the home page.
   useEffect(() => {
-    const sync = () => setHash(window.location.hash);
-    sync();
-    window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    if (pathname === "/kontakti") {
+      setAtVisit(true);
+      return;
+    }
+    if (pathname !== "/") {
+      setAtVisit(false);
+      return;
+    }
+
+    const el = document.getElementById("visit");
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => setAtVisit(entry.isIntersecting),
+      {
+        // Band just under the sticky header: when „Посети ни“ enters it, Contakti is active.
+        rootMargin: "-18% 0px -62% 0px",
+        threshold: 0,
+      },
+    );
+    io.observe(el);
+
+    // Arrive via /#visit from another page (or refresh).
+    if (window.location.hash === "#visit") {
+      requestAnimationFrame(() => {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        setAtVisit(true);
+      });
+    }
+
+    return () => io.disconnect();
   }, [pathname]);
 
   useEffect(() => {
@@ -55,7 +95,6 @@ export function Header({
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    // Focus the first link once the drawer has started sliding in.
     const t = window.setTimeout(() => panelRef.current?.querySelector<HTMLAnchorElement>("nav a")?.focus({ preventScroll: true }), 120);
     return () => {
       window.clearTimeout(t);
@@ -64,26 +103,32 @@ export function Header({
     };
   }, [open]);
 
-  /** Close drawer + sync hash after same-page jumps (Начало ↔ Контакти). */
-  function onNavClick(href: string) {
+  function goHome(e: MouseEvent<HTMLAnchorElement>) {
     setOpen(false);
-    // Optimistic: path stays "/" so we mark before the browser finishes the jump.
-    if (href === "/#visit") setHash("#visit");
-    else if (href === "/") setHash("");
-    window.setTimeout(() => setHash(window.location.hash), 50);
+    setAtVisit(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      scrollToTop();
+    }
+  }
+
+  function goVisit(e: MouseEvent<HTMLAnchorElement>) {
+    setOpen(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      scrollToVisit();
+      setAtVisit(true);
+    }
+  }
+
+  function closeMenu() {
+    setOpen(false);
   }
 
   const isActive = (href: string) => {
-    const [pathPart, fragment] = href.split("#");
-    const path = pathPart || "/";
-
-    if (fragment === "visit") {
-      return (pathname === "/" && hash === "#visit") || pathname === "/kontakti";
-    }
-    if (path === "/") {
-      return pathname === "/" && hash !== "#visit";
-    }
-    return pathname === path || pathname.startsWith(`${path}/`);
+    if (href === VISIT_HREF) return atVisit || pathname === "/kontakti";
+    if (href === "/") return pathname === "/" && !atVisit;
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   const mobileLinks = [{ href: "/", label: "Начало" }, ...links, { href: "/poruchka", label: "Моята поръчка" }];
@@ -91,12 +136,7 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-rose/25 bg-white">
       <div className="mx-auto flex h-[4.5rem] max-w-site items-center justify-between gap-6 px-5 sm:px-8 md:h-20">
-        <LogoLink
-          onClick={() => {
-            setHash("");
-            window.setTimeout(() => setHash(window.location.hash), 50);
-          }}
-        />
+        <LogoLink onClick={goHome} />
 
         <nav aria-label="Основна навигация" className="hidden lg:block">
           <ul className="flex items-center gap-9">
@@ -105,11 +145,7 @@ export function Header({
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  onClick={() => {
-                    if (l.href === "/#visit") setHash("#visit");
-                    else if (!l.href.includes("#")) setHash("");
-                    window.setTimeout(() => setHash(window.location.hash), 50);
-                  }}
+                  onClick={l.href === VISIT_HREF ? goVisit : undefined}
                   className="relative py-2 text-[0.95rem] font-medium tracking-[0.02em] text-plum transition-colors hover:text-wine aria-[current=page]:text-wine after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-wine after:opacity-0 aria-[current=page]:after:opacity-100"
                 >
                   {l.label}
@@ -148,7 +184,6 @@ export function Header({
         </div>
       </div>
 
-      {/* Mobile drawer: slides in from the right over a blurred, softly tinted page. */}
       <div
         aria-hidden="true"
         onClick={() => setOpen(false)}
@@ -191,7 +226,13 @@ export function Header({
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  onClick={() => onNavClick(l.href)}
+                  onClick={
+                    l.href === "/"
+                      ? goHome
+                      : l.href === VISIT_HREF
+                        ? goVisit
+                        : closeMenu
+                  }
                   className="flex min-h-[3.75rem] items-center justify-between font-display text-[1.6rem] text-wine aria-[current=page]:text-rose"
                 >
                   {l.label}
@@ -211,11 +252,7 @@ export function Header({
             {phone}
           </a>
           <SocialLinks urls={socials} className="mt-5" />
-          <Link
-            href="/torti-po-poruchka#zayavka"
-            className={buttonClass("primary", "mt-6 w-full")}
-            onClick={() => onNavClick("/torti-po-poruchka#zayavka")}
-          >
+          <Link href="/torti-po-poruchka#zayavka" className={buttonClass("primary", "mt-6 w-full")} onClick={closeMenu}>
             Поръчай торта
           </Link>
         </div>
