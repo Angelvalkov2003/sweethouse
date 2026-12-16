@@ -17,11 +17,7 @@ export const metadata: Metadata = {
   title: { absolute: SEO.titleDefault },
   description: SEO.description,
   alternates: { canonical: "/" },
-  openGraph: {
-    title: SEO.titleDefault,
-    description: SEO.description,
-    url: "/",
-  },
+  // openGraph comes from the root layout; a page-level openGraph would drop the shared banner image.
 };
 
 export default async function HomePage() {
