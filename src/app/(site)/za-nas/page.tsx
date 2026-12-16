@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/site/PageIntro";
-import { Photo } from "@/components/ui/Photo";
+import { PhotoGallery } from "@/components/site/PhotoGallery";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS } from "@/config/site";
@@ -29,26 +29,12 @@ export default async function AboutPage() {
       </PageIntro>
 
       <Container>
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 md:gap-10">
-          <Photo
-            src={PHOTOS.interiorZala.src}
-            alt={PHOTOS.interiorZala.alt}
-            sizes="(min-width: 768px) 30vw, 45vw"
-            priority
-          />
-          <Photo
-            src={PHOTOS.interiorVitrina.src}
-            alt={PHOTOS.interiorVitrina.alt}
-            sizes="(min-width: 768px) 30vw, 90vw"
-            priority
-            className="order-first col-span-2 md:order-none md:col-span-1"
-          />
-          <Photo
-            src={PHOTOS.interiorDivani.src}
-            alt={PHOTOS.interiorDivani.alt}
-            sizes="(min-width: 768px) 30vw, 45vw"
-          />
-        </div>
+        {/* The vitrina leads on phones (full width); each photo opens in the zoomable lightbox. */}
+        <PhotoGallery
+          photos={[PHOTOS.interiorZala, PHOTOS.interiorVitrina, PHOTOS.interiorDivani]}
+          feature={1}
+          priority
+        />
       </Container>
 
       <Section labelledBy="story-h">

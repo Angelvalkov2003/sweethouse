@@ -114,7 +114,7 @@ function HighlightCardView({
   const [pop, setPop] = useState(false);
 
   function add() {
-    addToCart({ id: cartId, name: item.title, price_cents: item.price_cents, unit: "бр." }, 1);
+    addToCart({ id: cartId, name: item.title, price_cents: item.price_cents, unit: "бр.", image: item.src }, 1);
     onHintDismiss();
     setPop(true);
     window.setTimeout(() => setPop(false), 720);

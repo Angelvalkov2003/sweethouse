@@ -8,6 +8,8 @@ export interface CartItem {
   name: string;
   price_cents: number | null;
   unit: string;
+  /** Product photo for the order list (older saved lists may not have one). */
+  image?: string | null;
   quantity: number;
 }
 

@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 import { Bow } from "@/components/brand/Bow";
 import { CartBurst } from "@/components/ui/CartBurst";
-import { ImageLightbox, lightboxRectFromEvent, type LightboxRect } from "@/components/ui/ImageLightbox";
+import { ImageLightbox, lightboxRectFromEvent, preloadLightboxImage, type LightboxRect } from "@/components/ui/ImageLightbox";
 import { Photo } from "@/components/ui/Photo";
 import { addToCart, useCart } from "@/lib/cart";
 import { priceLabel } from "@/lib/format";
@@ -43,7 +43,7 @@ function DessertCard({ dessert: d, onOpen }: { dessert: Dessert; onOpen: () => v
   function add(e: MouseEvent) {
     e.stopPropagation();
     if (!d.is_orderable) return;
-    addToCart({ id: cartId, name: d.name, price_cents: d.price_cents, unit: d.unit }, 1);
+    addToCart({ id: cartId, name: d.name, price_cents: d.price_cents, unit: d.unit, image: d.image_url }, 1);
     playAdd();
   }
 
@@ -97,6 +97,11 @@ function DessertModal({ dessert: d, onClose }: { dessert: Dessert; onClose: () =
   const [lightbox, setLightbox] = useState(false);
   const [fromRect, setFromRect] = useState<LightboxRect | null>(null);
 
+  // Warm the full-size photo as soon as the card opens, so "Увеличи" is instant.
+  useEffect(() => {
+    if (d.image_url) void preloadLightboxImage(d.image_url);
+  }, [d.image_url]);
+
   useEffect(() => {
     if (lightbox) return;
     const prev = document.body.style.overflow;
@@ -113,7 +118,7 @@ function DessertModal({ dessert: d, onClose }: { dessert: Dessert; onClose: () =
   }, [onClose, lightbox]);
 
   function add() {
-    addToCart({ id: cartId, name: d.name, price_cents: d.price_cents, unit: d.unit }, 1);
+    addToCart({ id: cartId, name: d.name, price_cents: d.price_cents, unit: d.unit, image: d.image_url }, 1);
     setPop(true);
     window.setTimeout(() => setPop(false), 720);
   }
@@ -203,9 +208,8 @@ function DessertModal({ dessert: d, onClose }: { dessert: Dessert; onClose: () =
 
       {d.image_url && (
         <ImageLightbox
-          src={d.image_url}
-          alt={d.name}
-          open={lightbox}
+          images={[{ src: d.image_url, alt: d.name }]}
+          index={lightbox ? 0 : null}
           fromRect={fromRect}
           onClose={() => {
             setLightbox(false);

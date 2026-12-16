@@ -15,6 +15,11 @@ export function PageLoader({ label = "Зареждане" }: { label?: string })
               values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
             />
           </filter>
+          {/* Phones: smaller drops need a finer blur, or the threshold swallows them. */}
+          <filter id="page-loader-goo-sm" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" />
+          </filter>
         </defs>
       </svg>
 
@@ -22,13 +27,27 @@ export function PageLoader({ label = "Зареждане" }: { label?: string })
         <div className="page-loader__water" aria-hidden="true" style={{ filter: "url(#page-loader-goo)" }}>
           <span className="page-loader__blob page-loader__blob--main" />
           <span className="page-loader__blob page-loader__blob--wave" />
-          <span className="page-loader__drop page-loader__drop--1" />
-          <span className="page-loader__drop page-loader__drop--2" />
-          <span className="page-loader__drop page-loader__drop--3" />
-          <span className="page-loader__drop page-loader__drop--4" />
-          <span className="page-loader__drop page-loader__drop--5" />
-          <span className="page-loader__drop page-loader__drop--6" />
-          <span className="page-loader__drop page-loader__drop--7" />
+          <span className="page-loader__drop page-loader__drop--1">
+            <i />
+          </span>
+          <span className="page-loader__drop page-loader__drop--2">
+            <i />
+          </span>
+          <span className="page-loader__drop page-loader__drop--3">
+            <i />
+          </span>
+          <span className="page-loader__drop page-loader__drop--4">
+            <i />
+          </span>
+          <span className="page-loader__drop page-loader__drop--5">
+            <i />
+          </span>
+          <span className="page-loader__drop page-loader__drop--6">
+            <i />
+          </span>
+          <span className="page-loader__drop page-loader__drop--7">
+            <i />
+          </span>
           <span className="page-loader__ripple page-loader__ripple--a" />
           <span className="page-loader__ripple page-loader__ripple--b" />
         </div>

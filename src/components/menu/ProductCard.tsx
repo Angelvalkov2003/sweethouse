@@ -47,7 +47,7 @@ export function ProductCard({
           {p.allergens.length > 0 && <span>Алергени: {p.allergens.join(", ")}</span>}
         </p>
       )}
-      {p.is_orderable && ordersEnabled && <AddToOrder id={p.id} name={p.name} price_cents={p.price_cents} unit={p.unit} />}
+      {p.is_orderable && ordersEnabled && <AddToOrder id={p.id} name={p.name} price_cents={p.price_cents} unit={p.unit} image={p.image_url} />}
     </li>
   );
 }
