@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Bow } from "@/components/brand/Bow";
 import { OpenStatus } from "@/components/layout/OpenStatus";
@@ -11,6 +12,7 @@ import { Photo } from "@/components/ui/Photo";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
+import { SEO } from "@/config/seo";
 import { PHOTOS, SITE } from "@/config/site";
 import { getGallery, getHighlights, getQuickProducts, getSettings } from "@/lib/data/public";
 import { phoneToTel } from "@/lib/format";
@@ -18,6 +20,17 @@ import { heroVideoPoster, imageAtWidth } from "@/lib/media";
 import { reveal } from "@/lib/reveal";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: { absolute: SEO.titleDefault },
+  description: SEO.description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: SEO.titleDefault,
+    description: SEO.description,
+    url: "/",
+  },
+};
 
 export default async function HomePage() {
   const [settings, quick, gallery, highlights] = await Promise.all([

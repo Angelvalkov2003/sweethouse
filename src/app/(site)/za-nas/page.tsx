@@ -10,9 +10,9 @@ import { hoursSummary } from "@/lib/hours";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "За нас",
+  title: "За нас – сладкарница Розовата къща",
   description:
-    "Sweet House – Розовата къща е сладкарница и кафе в Стамболийски, близо до Пловдив и Пазарджик. Всички десерти приготвяме на място с подбрани продукти.",
+    "Сладкарница и кафе Sweet House – Розовата къща в Стамболийски, близо до Пловдив и Пазарджик. Десертите приготвяме на място с подбрани продукти.",
   alternates: { canonical: "/za-nas" },
 };
 

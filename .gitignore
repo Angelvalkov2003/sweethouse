@@ -51,6 +51,7 @@ PROMPT.md
 # local tooling output
 /.playwright-mcp/
 /screenshots/
+/scripts/.tmp/
 
 # Claude local settings
 /.claude/settings.local.json

@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
-import { SITE, SITE_NAME, SITE_SHORT_NAME } from "@/config/site";
+import { SEO } from "@/config/seo";
+import { SITE_NAME, SITE_SHORT_NAME } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
     short_name: SITE_SHORT_NAME,
-    description: SITE.description,
+    description: SEO.description,
     lang: "bg",
     start_url: "/",
     display: "standalone",

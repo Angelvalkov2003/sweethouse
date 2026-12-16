@@ -9,9 +9,9 @@ import { phoneToTel } from "@/lib/format";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Контакти",
+  title: "Контакти – сладкарница в Стамболийски",
   description:
-    "Sweet House – Розовата къща: ул. „Търговска“ 78, Стамболийски. Телефон 0885 299 977. Отворено всеки ден 08:00 – 20:00. Безплатно паркиране на улицата.",
+    "Сладкарница Sweet House – Розовата къща: ул. „Търговска“ 78, Стамболийски. Телефон 0885 299 977. Отворено всеки ден 08:00 – 20:00. Безплатно паркиране.",
   alternates: { canonical: "/kontakti" },
 };
 

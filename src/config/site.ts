@@ -59,7 +59,7 @@ export const SITE = {
   region: "близо до Пловдив и Пазарджик",
   instagramHandle: "sweethouse.pinkhouse",
   description:
-    "Сладкарница и кафе в Стамболийски, близо до Пловдив и Пазарджик. Торти по поръчка за рожден ден и детски празник, бутикови бенто торти, авторски десерти, кафе и bubble tea.",
+    "Сладкарница и кафе Sweet House – Розовата къща в Стамболийски, близо до Пловдив и Пазарджик. Торти по поръчка за рожден ден и детски празник, бутикови бенто торти, авторски десерти, кафе и bubble tea.",
 } as const;
 
 export const NAV_LINKS = [
@@ -101,9 +101,7 @@ export const DEFAULT_GALLERY = [
   PHOTOS.tortaZaiche,
   PHOTOS.tortaMiniMaus,
   PHOTOS.kolednaKutiya,
-  PHOTOS.tarteleti,
   PHOTOS.tortaVlakche,
-  PHOTOS.lyubovni,
   PHOTOS.kolednaDyado,
   PHOTOS.tortaOtSkapoto,
 ] as const;
@@ -118,23 +116,56 @@ export const DEFAULT_CAKE_OCCASIONS = [
 
 /** Fallback highlights for the home slider. Must match the seed in supabase/database.sql. */
 export const DEFAULT_HIGHLIGHTS = [
-  { title: "Коледни торти", image: PHOTOS.kolednaDyado, link_url: "/torti-po-poruchka#zayavka", link_label: "Виж", price_cents: null as number | null },
-  { title: "Коледни меденки", image: PHOTOS.koledniMedenki, link_url: "/#za-vkashti", link_label: "Виж", price_cents: null as number | null },
-  { title: "Коледна елха", image: PHOTOS.kolednaElha, link_url: "/#za-vkashti", link_label: "Виж", price_cents: null as number | null },
-  { title: "Коледни десерти на клечка", image: PHOTOS.koledniSladoledki, link_url: "/#za-vkashti", link_label: "Виж", price_cents: null as number | null },
+  {
+    title: "Коледна кутия с бисквити",
+    image: {
+      src: "https://res.cloudinary.com/dx3ynnumm/image/upload/v1797059705/sweethouse/highlights/c2yc55223dcw6vemkxnl.jpg",
+      alt: "Коледна кутия с бисквити",
+    },
+    link_url: null as string | null,
+    link_label: null as string | null,
+    price_cents: 1500 as number | null,
+  },
+  {
+    title: "Коледни торти",
+    image: PHOTOS.kolednaDyado,
+    link_url: "/torti-po-poruchka#zayavka",
+    link_label: "Виж",
+    price_cents: 2700 as number | null,
+  },
+  {
+    title: "Коледни бисквитки с пожелание",
+    image: PHOTOS.koledniMedenki,
+    link_url: null as string | null,
+    link_label: null as string | null,
+    price_cents: 290 as number | null,
+  },
+  {
+    title: "Коледно шоколаово руло",
+    image: {
+      src: "https://res.cloudinary.com/dx3ynnumm/image/upload/v1797062690/sweethouse/highlights/ewmox8io0kk3ttsmft0s.jpg",
+      alt: "Коледно шоколадово руло",
+    },
+    link_url: null as string | null,
+    link_label: null as string | null,
+    price_cents: 1400 as number | null,
+  },
 ] as const;
 
 export const DEFAULT_FAQS = [
   {
     question: "Къде се намирате?",
     answer:
-      "На ул. „Търговска“ 78 в Стамболийски – на 5 минути от Еко парк Стамболийски. Удобно е и ако идваш от Пловдив или Пазарджик.",
+      "На ул. „Търговска“ 78 в град Стамболийски. Между градовете Пловдив и Пазарджик. На 10 минути от магистралата и на 5 минути от Еко парк Стамболийски",
   },
   {
     question: "Има ли къде да паркирам?",
     answer: "Да. Пред сладкарницата има безплатни места на улицата, а наблизо има и платен паркинг.",
   },
-  { question: "Кога сте отворени?", answer: "Всеки ден, от понеделник до неделя, от 08:00 до 20:00." },
+  {
+    question: "Какво е работното ви време?",
+    answer: "Всеки ден, от понеделник до неделя, от 08:00 до 20:00.",
+  },
   {
     question: "Правите ли детски рождени дни и работилници?",
     answer:
@@ -142,7 +173,11 @@ export const DEFAULT_FAQS = [
   },
   {
     question: "Плаща ли се онлайн?",
-    answer: "Не. Онлайн изпращаш само заявка. Заявката е потвърдена, след като ти се обадим и уточним детайлите.",
+    answer: "Да. Може да платите чрез банков превод след потвърждение от нас за поръчката.",
+  },
+  {
+    question: "Може ли да платя с карта на място?",
+    answer: "Да. Имаме Пос терминал.",
   },
 ] as const;
 

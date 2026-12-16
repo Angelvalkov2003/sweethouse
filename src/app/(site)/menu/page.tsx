@@ -13,9 +13,9 @@ import { phoneToTel } from "@/lib/format";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Меню",
+  title: "Меню на сладкарницата",
   description:
-    "Менюто на Sweet House – Розовата къща в Стамболийски: торти по поръчка, бенто торти, авторски десерти, сладкиши, кафе, bubble tea и освежаващи напитки.",
+    "Меню на сладкарница Sweet House – Розовата къща в Стамболийски: торти по поръчка, бенто торти, авторски десерти, сладкиши, кафе, bubble tea и напитки.",
   alternates: { canonical: "/menu" },
 };
 

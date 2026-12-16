@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SEO } from "@/config/seo";
 import { SITE, SITE_NAME } from "@/config/site";
 import { getSettings } from "@/lib/data/public";
 import { siteUrl } from "@/lib/env";
@@ -21,22 +22,30 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
   const sameAs = [settings.instagram_url, settings.facebook_url, settings.tiktok_url].filter(Boolean);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": ["Bakery", "CafeOrCoffeeShop"],
+    "@type": ["Bakery", "CafeOrCoffeeShop", "LocalBusiness"],
     "@id": `${siteUrl}/#business`,
     name: SITE_NAME,
+    alternateName: [...SEO.alternateNames],
     url: siteUrl,
-    image: `${siteUrl}/opengraph-image`,
+    image: [`${siteUrl}/opengraph-image`, `${siteUrl}/images/interior-vitrina.webp`],
     logo: `${siteUrl}/icons/icon-512.png`,
     telephone: settings.phone,
     email: settings.email,
-    description: SITE.description,
-    servesCuisine: ["Торти", "Десерти", "Кафе", "Bubble tea"],
+    description: SEO.description,
+    keywords: SEO.keywords.join(", "),
+    servesCuisine: ["Торти", "Десерти", "Сладкиши", "Кафе", "Bubble tea"],
+    priceRange: "$$",
+    currenciesAccepted: "EUR, BGN",
+    paymentAccepted: "Cash, Credit Card, Bank Transfer",
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.streetAddress,
       addressLocality: SITE.city,
+      addressRegion: "Пловдив",
       addressCountry: SITE.country,
+      postalCode: "4210",
     },
+    areaServed: SEO.areaServed.map((name) => ({ "@type": "City", name })),
     openingHoursSpecification: openingHoursSpecification(settings.opening_hours),
     ...(settings.maps_url ? { hasMap: settings.maps_url } : {}),
     ...(sameAs.length ? { sameAs } : {}),
