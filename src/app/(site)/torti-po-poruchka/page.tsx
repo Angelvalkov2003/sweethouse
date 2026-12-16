@@ -8,7 +8,7 @@ import { Photo } from "@/components/ui/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container, Section, SectionHeading } from "@/components/ui/Section";
 import { PHOTOS } from "@/config/site";
-import { getCakeFlavors, getCakeOccasions, getFaqs, getGallery, getSettings } from "@/lib/data/public";
+import { getCakeFlavors, getFaqs, getGallery, getSettings } from "@/lib/data/public";
 import { toFormSettings } from "@/lib/form-settings";
 import { reveal } from "@/lib/reveal";
 
@@ -30,11 +30,10 @@ export const metadata: Metadata = {
 };
 
 export default async function CustomCakesPage() {
-  const [settings, faqs, gallery, occasions, flavors] = await Promise.all([
+  const [settings, faqs, gallery, flavors] = await Promise.all([
     getSettings(),
     getFaqs(),
     getGallery(),
-    getCakeOccasions(),
     getCakeFlavors(),
   ]);
   const formSettings = toFormSettings(settings);
@@ -67,23 +66,6 @@ export default async function CustomCakesPage() {
           )}
         </div>
       </PageIntro>
-
-      {occasions.length > 0 && (
-        <Section cornice labelledBy="occasions-h">
-          <Container>
-            <SectionHeading id="occasions-h" title="За какъв повод?" />
-            <ul className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 md:gap-x-12 md:gap-y-16 lg:mx-auto lg:max-w-[56rem]">
-              {occasions.map((o) => (
-                <li key={o.title}>
-                  <Photo src={o.src} alt={o.title} sizes="(min-width: 1024px) 26rem, 45vw" />
-                  <h3 className="mt-4 text-[1.375rem] leading-tight md:text-h3">{o.title}</h3>
-                  {o.description && <p className="mt-1 text-small md:text-base">{o.description}</p>}
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      )}
 
       <Section tone="petal" labelledBy="how-h">
         <Container className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-16">

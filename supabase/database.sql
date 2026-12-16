@@ -20,6 +20,7 @@ begin;
 -- ---------------------------------------------------------------------
 drop table if exists public.admin_login_attempts cascade;
 drop table if exists public.highlights cascade;
+drop table if exists public.desserts cascade;
 drop table if exists public.cake_flavors cascade;
 drop table if exists public.cake_occasions cascade;
 drop table if exists public.faqs cascade;
@@ -198,6 +199,26 @@ create table public.gallery_images (
   updated_at  timestamptz not null default now()
 );
 
+-- Каталог „Нашите десерти“
+create table public.desserts (
+  id               uuid primary key default gen_random_uuid(),
+  name             text not null check (length(trim(name)) > 0),
+  slug             text not null unique check (slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$'),
+  description      text,
+  weight_label     text,
+  price_cents      integer check (price_cents is null or price_cents >= 0),
+  price_prefix     text,
+  unit             text not null default 'бр.' check (unit in ('бр.', 'парче', 'кг', 'порция', 'чаша')),
+  allergens        text[] not null default '{}' check (public.is_valid_allergen_list(allergens)),
+  image_url        text,
+  image_public_id  text,
+  sort_order       integer not null default 0,
+  is_visible       boolean not null default true,
+  is_orderable     boolean not null default true,
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now()
+);
+
 -- Акценти на седмицата/месеца (слайдърът на началната страница)
 create table public.highlights (
   id               uuid primary key default gen_random_uuid(),
@@ -271,6 +292,7 @@ create index orders_pickup_idx         on public.orders (pickup_date);
 create index orders_ip_created_idx     on public.orders (ip_hash, created_at desc);
 create index events_starts_idx         on public.events (starts_at) where is_visible;
 create index gallery_sort_idx          on public.gallery_images (sort_order) where is_visible;
+create index desserts_sort_idx         on public.desserts (sort_order) where is_visible;
 create index highlights_sort_idx       on public.highlights (sort_order) where is_visible;
 create index cake_occasions_sort_idx   on public.cake_occasions (sort_order) where is_visible;
 create index cake_flavors_sort_idx     on public.cake_flavors (sort_order) where is_visible;
@@ -283,6 +305,7 @@ create trigger products_updated_at       before update on public.products       
 create trigger orders_updated_at         before update on public.orders         for each row execute function public.set_updated_at();
 create trigger events_updated_at         before update on public.events         for each row execute function public.set_updated_at();
 create trigger gallery_images_updated_at before update on public.gallery_images for each row execute function public.set_updated_at();
+create trigger desserts_updated_at       before update on public.desserts       for each row execute function public.set_updated_at();
 create trigger highlights_updated_at     before update on public.highlights     for each row execute function public.set_updated_at();
 create trigger cake_occasions_updated_at before update on public.cake_occasions for each row execute function public.set_updated_at();
 create trigger cake_flavors_updated_at   before update on public.cake_flavors   for each row execute function public.set_updated_at();
@@ -300,6 +323,7 @@ alter table public.products             enable row level security;
 alter table public.orders               enable row level security;
 alter table public.events               enable row level security;
 alter table public.gallery_images       enable row level security;
+alter table public.desserts             enable row level security;
 alter table public.highlights           enable row level security;
 alter table public.cake_occasions       enable row level security;
 alter table public.cake_flavors         enable row level security;
@@ -325,6 +349,9 @@ create policy "Публично четене на видимите събити�
 create policy "Публично четене на видимите снимки" on public.gallery_images
   for select to anon, authenticated using (is_visible);
 
+create policy "Публично четене на видимите десерти" on public.desserts
+  for select to anon, authenticated using (is_visible);
+
 create policy "Публично четене на видимите акценти" on public.highlights
   for select to anon, authenticated using (is_visible);
 
@@ -348,7 +375,7 @@ grant execute on all functions in schema public to service_role;
 
 revoke all on all tables in schema public from anon, authenticated;
 grant select on public.site_settings, public.categories, public.products,
-  public.events, public.gallery_images, public.highlights, public.cake_occasions, public.cake_flavors,
+  public.events, public.gallery_images, public.desserts, public.highlights, public.cake_occasions, public.cake_flavors,
   public.faqs to anon, authenticated;
 -- orders и admin_login_attempts: без никакви права за anon / authenticated.
 

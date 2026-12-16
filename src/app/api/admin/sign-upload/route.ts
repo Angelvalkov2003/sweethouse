@@ -10,6 +10,7 @@ const FOLDERS: Record<string, CloudinaryFolder> = {
   highlights: "sweethouse/highlights",
   hero: "sweethouse/hero",
   cakes: "sweethouse/cakes",
+  desserts: "sweethouse/desserts",
 };
 
 /** Signature for admin uploads. Checks the session itself (not only the proxy). */

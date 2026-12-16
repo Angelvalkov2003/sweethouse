@@ -15,7 +15,15 @@ import { CSS } from "@dnd-kit/utilities";
 import { useState, useTransition, type ReactNode } from "react";
 import { reorder } from "@/app/admin/actions/menu";
 
-type Table = "categories" | "products" | "gallery_images" | "faqs" | "highlights" | "cake_occasions" | "cake_flavors";
+type Table =
+  | "categories"
+  | "products"
+  | "gallery_images"
+  | "faqs"
+  | "highlights"
+  | "cake_occasions"
+  | "cake_flavors"
+  | "desserts";
 
 /** Drag-and-drop list (mouse, touch and keyboard). Saves the new order immediately. */
 export function SortableList<T extends { id: string }>({

@@ -6,6 +6,7 @@ import type {
   CakeFlavor,
   CakeOccasion,
   Category,
+  Dessert,
   EventItem,
   Faq,
   GalleryImage,
@@ -138,6 +139,20 @@ export async function getAdminHighlight(id: string): Promise<Highlight | null> {
   if (!db) return null;
   const { data } = await db.from("highlights").select("*").eq("id", id).maybeSingle();
   return (data as Highlight) ?? null;
+}
+
+export async function getAdminDesserts(): Promise<Dessert[] | null> {
+  const db = getAdminSupabase();
+  if (!db) return null;
+  const { data } = await db.from("desserts").select("*").order("sort_order").order("name");
+  return (data ?? []) as Dessert[];
+}
+
+export async function getAdminDessert(id: string): Promise<Dessert | null> {
+  const db = getAdminSupabase();
+  if (!db) return null;
+  const { data } = await db.from("desserts").select("*").eq("id", id).maybeSingle();
+  return (data as Dessert) ?? null;
 }
 
 export async function getAdminCakeOccasions(): Promise<CakeOccasion[] | null> {

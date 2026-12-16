@@ -9,11 +9,11 @@ const LINKS = [
   { href: "/admin/orders", label: "Заявки" },
   { href: "/admin/menu", label: "Меню" },
   { href: "/admin/highlights", label: "Акценти" },
+  { href: "/admin/desserts", label: "Десерти" },
   { href: "/admin/cakes", label: "Торти" },
   { href: "/admin/events", label: "Събития" },
   { href: "/admin/gallery", label: "Галерия" },
   { href: "/admin/faqs", label: "Въпроси" },
-  { href: "/admin/settings", label: "Настройки" },
 ];
 
 export function AdminNav({ newCount }: { newCount: number }) {

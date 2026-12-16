@@ -9,6 +9,8 @@ export type RevealVariant = "up" | "left" | "right" | "zoom" | "unveil" | "line"
 export function reveal(variant: RevealVariant = "up", delayMs = 0) {
   return {
     "data-reveal": variant,
+    // `data-revealed` is stamped by RevealObserver on the real DOM; ignore attribute drift.
+    suppressHydrationWarning: true as const,
     style: (delayMs ? { "--reveal-delay": `${delayMs}ms` } : undefined) as CSSProperties | undefined,
   };
 }

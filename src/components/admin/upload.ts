@@ -7,7 +7,7 @@ export interface Uploaded {
   height: number;
 }
 
-export type UploadFolder = "products" | "gallery" | "events" | "categories" | "highlights" | "hero" | "cakes";
+export type UploadFolder = "products" | "gallery" | "events" | "categories" | "highlights" | "hero" | "cakes" | "desserts";
 
 export const ADMIN_MAX_BYTES = 10 * 1024 * 1024;
 /** Cloudinary's limit for a single (non-chunked) video upload on the free plan. */

@@ -7,7 +7,6 @@ import { HighlightsSlider } from "@/components/site/HighlightsSlider";
 import { ProductCard } from "@/components/menu/ProductCard";
 import { PhotoGallery } from "@/components/site/PhotoGallery";
 import { OrderSteps } from "@/components/site/OrderSteps";
-import { VisitUs } from "@/components/site/VisitUs";
 import { Photo } from "@/components/ui/Photo";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { ButtonLink } from "@/components/ui/Button";
@@ -215,8 +214,7 @@ export default async function HomePage() {
             alt={PHOTOS.tortaZaiche.alt}
             sizes="(min-width: 768px) 36vw, 90vw"
             framed
-            reveal={150}
-            className="mx-auto hidden w-full max-w-[26rem] md:block"
+            className="mx-auto w-full max-w-[26rem]"
           />
         </Container>
       </Section>
@@ -228,8 +226,7 @@ export default async function HomePage() {
             src={PHOTOS.interiorDivani.src}
             alt={PHOTOS.interiorDivani.alt}
             sizes="(min-width: 768px) 32vw, 90vw"
-            reveal={150}
-            className="mx-auto hidden w-full max-w-[24rem] md:block"
+            className="mx-auto w-full max-w-[24rem]"
           />
           <div>
             <SectionHeading
@@ -268,10 +265,6 @@ export default async function HomePage() {
         </Container>
       </Section>
 
-      {/* 7. Visit us */}
-      <Section id="visit" cornice labelledBy="visit-heading" className="scroll-mt-20">
-        <VisitUs settings={settings} />
-      </Section>
     </>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Onest, Yeseva_One } from "next/font/google";
+import { Caveat, Onest, Yeseva_One } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SEO } from "@/config/seo";
@@ -18,6 +18,12 @@ const onest = Onest({
   subsets: ["cyrillic", "latin"],
   display: "swap",
   variable: "--font-onest",
+});
+
+const caveat = Caveat({
+  subsets: ["cyrillic", "latin"],
+  display: "swap",
+  variable: "--font-caveat",
 });
 
 export const metadata: Metadata = {
@@ -66,7 +72,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="bg" className={`${yeseva.variable} ${onest.variable}`} suppressHydrationWarning>
+    <html lang="bg" className={`${yeseva.variable} ${onest.variable} ${caveat.variable}`} suppressHydrationWarning>
       <body className="min-h-dvh bg-white text-plum">
         {children}
         <Analytics />

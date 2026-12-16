@@ -82,8 +82,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </div>
 
           <nav aria-label="Долна навигация">
-            <h2 className="font-sans text-small font-semibold text-wine">Сайт</h2>
-            <ul className="mt-3 space-y-2 text-small">
+            <ul className="mt-0 space-y-2 text-small md:mt-0">
               {navLinks(settings.menu_enabled).map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="underline-offset-4 hover:text-wine hover:underline">
@@ -103,17 +102,40 @@ export function Footer({ settings }: { settings: SiteSettings }) {
                   </Link>
                 </li>
               )}
+              <li>
+                <Link href="/vaprosi" className={`font-medium text-wine ${footLink}`}>
+                  Въпроси
+                </Link>
+              </li>
             </ul>
           </nav>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-rose/40 py-6 text-small text-plum/80 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-rose/40 py-6 text-small text-plum/80 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {SITE_NAME}
           </p>
           <Link href="/poveritelnost" className={footLink}>
             Поверителност
           </Link>
+        </div>
+
+        <div className="border-t border-rose/30 pb-8 pt-8 sm:pb-10">
+          <a
+            href="https://avoex.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="avoex-cred group mx-auto flex w-fit flex-col items-center text-center"
+            aria-label="Изработено от Avoex"
+          >
+            <span className="avoex-cred__label">Изработено от:</span>
+            <span className="avoex-badge">
+              <span className="avoex-badge__ring" aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/avoex-remover-bg.png" alt="" width={96} height={96} className="avoex-badge__logo" />
+            </span>
+            <span className="avoex-badge__name">avoex</span>
+          </a>
         </div>
       </div>
     </footer>

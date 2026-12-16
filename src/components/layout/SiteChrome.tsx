@@ -11,6 +11,7 @@ import { MobileBar } from "./MobileBar";
 import { PromoBar } from "./PromoBar";
 import { promoScript } from "./promo-script";
 import { RevealObserver } from "./RevealObserver";
+import { RouteTransition } from "./RouteTransition";
 import { REVEAL_SCRIPT } from "@/lib/reveal";
 
 /** Header, promo strip, footer and mobile bar around every public page. */
@@ -74,6 +75,7 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
       <Footer settings={settings} />
       <FloatingCtas />
       <MobileBar />
+      <RouteTransition />
       <RevealObserver />
       <script
         type="application/ld+json"

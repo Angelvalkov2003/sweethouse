@@ -65,10 +65,10 @@ export const SITE = {
 export const NAV_LINKS = [
   { href: "/menu", label: "Меню" },
   { href: "/torti-po-poruchka", label: "Торти по поръчка" },
+  { href: "/deserti", label: "Нашите десерти" },
   { href: "/sabitiya", label: "Събития" },
   { href: "/za-nas", label: "За нас" },
-  /** Same-page jump to „Посети ни“ on the home page – not a separate contacts page. */
-  { href: "/#visit", label: "Контакти" },
+  { href: "/kontakti", label: "Посети ни" },
 ] as const;
 
 /** Main navigation; "Меню" only while the menu page is switched on in the admin. */

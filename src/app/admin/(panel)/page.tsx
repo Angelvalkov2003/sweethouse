@@ -81,9 +81,6 @@ export default async function DashboardPage() {
             <Link href="/admin/gallery" className={buttonClass("secondary")}>
               Качи снимки
             </Link>
-            <Link href="/admin/settings" className={buttonClass("secondary")}>
-              Промоция и работно време
-            </Link>
           </div>
         </section>
       </div>

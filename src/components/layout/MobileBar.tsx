@@ -2,11 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCartCount } from "@/lib/cart";
 
-/** Fixed bottom bar on phones: cake order + takeaway (same two actions as the floating corner on desktop). */
+/** Fixed bottom bar on phones: cake order + desserts (same two actions as the floating corner on desktop). */
 export function MobileBar() {
-  const count = useCartCount();
   const pathname = usePathname();
   if (pathname.startsWith("/poruchka") || pathname.startsWith("/admin")) return null;
   return (
@@ -19,16 +17,10 @@ export function MobileBar() {
           Поръчай торта
         </Link>
         <Link
-          href="/#za-vkashti"
-          className="inline-flex min-h-12 items-center justify-center gap-1.5 rounded-ui border border-wine px-2 text-center text-[0.95rem] font-semibold text-wine"
+          href="/deserti"
+          className="inline-flex min-h-12 items-center justify-center rounded-ui border border-wine px-2 text-center text-[0.95rem] font-semibold text-wine"
         >
-          За вкъщи
-          {count > 0 && (
-            <span className="inline-flex min-w-6 items-center justify-center rounded-full bg-petal px-1.5 text-sm text-wine tabular-nums">
-              <span className="sr-only">, продукти в поръчката: </span>
-              {count}
-            </span>
-          )}
+          Поръчай десерт
         </Link>
       </div>
     </div>

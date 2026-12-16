@@ -10,6 +10,7 @@ export type CloudinaryFolder =
   | "sweethouse/categories"
   | "sweethouse/highlights"
   | "sweethouse/cakes"
+  | "sweethouse/desserts"
   | "sweethouse/hero";
 
 export const IMAGE_FORMATS = "jpg,jpeg,png,webp";

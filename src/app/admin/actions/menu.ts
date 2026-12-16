@@ -74,7 +74,16 @@ export async function deleteCategory(fd: FormData) {
   redirect("/admin/menu");
 }
 
-const SORTABLE = ["categories", "products", "gallery_images", "faqs", "highlights", "cake_occasions", "cake_flavors"] as const;
+const SORTABLE = [
+  "categories",
+  "products",
+  "gallery_images",
+  "faqs",
+  "highlights",
+  "cake_occasions",
+  "cake_flavors",
+  "desserts",
+] as const;
 
 export async function reorder(table: (typeof SORTABLE)[number], ids: string[]): Promise<ActionState> {
   await requireAdmin();

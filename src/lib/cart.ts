@@ -67,6 +67,8 @@ export function useCartCount(): number {
 
 export const MAX_QTY = 50;
 
+export const CART_ADD_EVENT = "sh-cart-add";
+
 export function addToCart(item: Omit<CartItem, "quantity">, quantity: number) {
   const items = read();
   const existing = items.find((i) => i.id === item.id);
@@ -74,6 +76,9 @@ export function addToCart(item: Omit<CartItem, "quantity">, quantity: number) {
     ? items.map((i) => (i.id === item.id ? { ...i, ...item, quantity: Math.min(MAX_QTY, i.quantity + quantity) } : i))
     : [...items, { ...item, quantity: Math.min(MAX_QTY, quantity) }];
   write(next);
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(CART_ADD_EVENT, { detail: { id: item.id, quantity } }));
+  }
 }
 
 export function setQuantity(id: string, quantity: number) {

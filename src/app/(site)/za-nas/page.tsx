@@ -74,7 +74,7 @@ export default async function AboutPage() {
         <Container className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading id="cta-h" title="Заповядай на кафе и десерт." intro={`Работно време: ${hours.charAt(0).toLowerCase()}${hours.slice(1)}.`} />
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <ButtonLink href="/kontakti">Как да ни намериш</ButtonLink>
+            <ButtonLink href="/kontakti">Посети ни</ButtonLink>
             <ButtonLink href="/torti-po-poruchka" variant="quiet">
               Торти по поръчка
             </ButtonLink>

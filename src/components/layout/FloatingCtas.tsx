@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 /**
- * After the first screen, “Поръчай торта” and “За вкъщи” sit in the bottom-right corner
+ * After the first screen, “Поръчай торта” and “Поръчай десерт” sit in the bottom-right corner
  * on tablet and up. Phones keep the bottom bar (MobileBar) with the same two actions.
  */
 export function FloatingCtas() {
@@ -34,11 +34,11 @@ export function FloatingCtas() {
         Поръчай торта
       </Link>
       <Link
-        href="/#za-vkashti"
+        href="/deserti"
         tabIndex={show ? 0 : -1}
         className="pointer-events-auto inline-flex min-h-12 items-center justify-center border border-wine bg-white px-5 text-[0.95rem] font-semibold text-wine shadow-[0_16px_36px_-20px_rgb(74_32_42/0.45)] transition-colors hover:bg-petal"
       >
-        За вкъщи
+        Поръчай десерт
       </Link>
     </div>
   );

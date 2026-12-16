@@ -169,6 +169,27 @@ export interface Highlight {
   updated_at: string;
 }
 
+/** Catalog item on „Нашите десерти“. */
+export interface Dessert {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  /** e.g. "180 г" or "парче ~120 г" */
+  weight_label: string | null;
+  price_cents: number | null;
+  price_prefix: string | null;
+  unit: string;
+  allergens: string[];
+  image_url: string | null;
+  image_public_id: string | null;
+  sort_order: number;
+  is_visible: boolean;
+  is_orderable: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 /** "За какъв повод?" on the custom cakes page. */
 export interface CakeOccasion {
   id: string;

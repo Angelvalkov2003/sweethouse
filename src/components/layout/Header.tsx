@@ -7,21 +7,13 @@ import { Bow } from "@/components/brand/Bow";
 import { Logo, LogoLink } from "@/components/brand/Logo";
 import { buttonClass } from "@/components/ui/Button";
 import { navLinks } from "@/config/site";
-import { useCartCount } from "@/lib/cart";
+import { CART_ADD_EVENT, useCartCount } from "@/lib/cart";
 import { phoneToTel } from "@/lib/format";
 import { SocialLinks, type SocialUrls } from "./SocialLinks";
-
-const VISIT_HREF = "/#visit";
 
 function scrollToTop() {
   window.history.replaceState(null, "", "/");
   window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function scrollToVisit() {
-  const el = document.getElementById("visit");
-  window.history.replaceState(null, "", VISIT_HREF);
-  el?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 export function Header({
@@ -39,51 +31,29 @@ export function Header({
   const links = navLinks(menuEnabled);
   const count = useCartCount();
   const [open, setOpen] = useState(false);
-  /** True while the home „Посети ни“ block is in the active scroll band (or /kontakti). */
-  const [atVisit, setAtVisit] = useState(false);
+  const [cartPulse, setCartPulse] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [lastPath, setLastPath] = useState(pathname);
+
+  useEffect(() => {
+    let clearPulse = 0;
+    const onAdd = () => {
+      setCartPulse(true);
+      window.clearTimeout(clearPulse);
+      clearPulse = window.setTimeout(() => setCartPulse(false), 980);
+    };
+    window.addEventListener(CART_ADD_EVENT, onAdd);
+    return () => {
+      window.clearTimeout(clearPulse);
+      window.removeEventListener(CART_ADD_EVENT, onAdd);
+    };
+  }, []);
 
   if (lastPath !== pathname) {
     setLastPath(pathname);
     setOpen(false);
   }
-
-  // Scroll-spy: mark Контакти when #visit is near the top of the viewport on the home page.
-  useEffect(() => {
-    if (pathname === "/kontakti") {
-      setAtVisit(true);
-      return;
-    }
-    if (pathname !== "/") {
-      setAtVisit(false);
-      return;
-    }
-
-    const el = document.getElementById("visit");
-    if (!el) return;
-
-    const io = new IntersectionObserver(
-      ([entry]) => setAtVisit(entry.isIntersecting),
-      {
-        // Band just under the sticky header: when „Посети ни“ enters it, Contakti is active.
-        rootMargin: "-18% 0px -62% 0px",
-        threshold: 0,
-      },
-    );
-    io.observe(el);
-
-    // Arrive via /#visit from another page (or refresh).
-    if (window.location.hash === "#visit") {
-      requestAnimationFrame(() => {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-        setAtVisit(true);
-      });
-    }
-
-    return () => io.disconnect();
-  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -105,19 +75,9 @@ export function Header({
 
   function goHome(e: MouseEvent<HTMLAnchorElement>) {
     setOpen(false);
-    setAtVisit(false);
     if (pathname === "/") {
       e.preventDefault();
       scrollToTop();
-    }
-  }
-
-  function goVisit(e: MouseEvent<HTMLAnchorElement>) {
-    setOpen(false);
-    if (pathname === "/") {
-      e.preventDefault();
-      scrollToVisit();
-      setAtVisit(true);
     }
   }
 
@@ -126,8 +86,7 @@ export function Header({
   }
 
   const isActive = (href: string) => {
-    if (href === VISIT_HREF) return atVisit || pathname === "/kontakti";
-    if (href === "/") return pathname === "/" && !atVisit;
+    if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
@@ -145,7 +104,6 @@ export function Header({
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  onClick={l.href === VISIT_HREF ? goVisit : undefined}
                   className="relative py-2 text-[0.95rem] font-medium tracking-[0.02em] text-plum transition-colors hover:text-wine aria-[current=page]:text-wine after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-wine after:opacity-0 aria-[current=page]:after:opacity-100"
                 >
                   {l.label}
@@ -155,11 +113,46 @@ export function Header({
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link href="/poruchka" className={buttonClass("primary", "min-h-11 px-5 max-sm:hidden")}>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Link
+            href="/poruchka"
+            aria-label={count > 0 ? `Моята поръчка, ${count} продукта` : "Моята поръчка"}
+            className={`cart-icon relative inline-flex size-11 items-center justify-center text-wine sm:hidden ${cartPulse ? "cart-icon--pulse" : ""}`}
+          >
+            {cartPulse && (
+              <span className="cart-icon__fx" aria-hidden="true">
+                <span className="cart-icon__ring" />
+                <span className="cart-icon__drop cart-icon__drop--1" />
+                <span className="cart-icon__drop cart-icon__drop--2" />
+                <span className="cart-icon__drop cart-icon__drop--3" />
+                <span className="cart-icon__drop cart-icon__drop--4" />
+              </span>
+            )}
+            <svg viewBox="0 0 24 24" className="cart-icon__bag size-6" aria-hidden="true" fill="none">
+              <path
+                className="cart-icon__body"
+                d="M6.5 8.5h11l-.9 9.2a1.5 1.5 0 0 1-1.5 1.3H8.9a1.5 1.5 0 0 1-1.5-1.3L6.5 8.5Z"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+              <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            {count > 0 && (
+              <span className={`cart-icon__badge absolute right-0.5 top-0.5 inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-rose px-1 text-[0.65rem] font-semibold leading-none text-white tabular-nums ${cartPulse ? "cart-icon__badge--pop" : ""}`}>
+                {count}
+              </span>
+            )}
+          </Link>
+          <Link
+            href="/poruchka"
+            className={buttonClass("primary", `min-h-11 px-5 max-sm:hidden ${cartPulse ? "animate-cart-bump" : ""}`)}
+          >
             Поръчай
             {count > 0 && (
-              <span className="ml-1 inline-flex min-w-6 items-center justify-center rounded-full bg-white px-1.5 py-0.5 text-sm text-wine tabular-nums">
+              <span
+                className={`ml-1 inline-flex min-w-6 items-center justify-center rounded-full bg-white px-1.5 py-0.5 text-sm text-wine tabular-nums ${cartPulse ? "animate-cart-badge" : ""}`}
+              >
                 <span className="sr-only">, продукти в поръчката: </span>
                 {count}
               </span>
@@ -177,9 +170,6 @@ export function Header({
             <svg viewBox="0 0 24 24" className="size-7" aria-hidden="true">
               <path d="M4 8h16M7 16h13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
-            {count > 0 && !open && (
-              <span aria-hidden="true" className="absolute right-1.5 top-1.5 size-2.5 rounded-full bg-rose sm:hidden" />
-            )}
           </button>
         </div>
       </div>
@@ -226,13 +216,7 @@ export function Header({
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  onClick={
-                    l.href === "/"
-                      ? goHome
-                      : l.href === VISIT_HREF
-                        ? goVisit
-                        : closeMenu
-                  }
+                  onClick={l.href === "/" ? goHome : closeMenu}
                   className="flex min-h-[3.75rem] items-center justify-between font-display text-[1.6rem] text-wine aria-[current=page]:text-rose"
                 >
                   {l.label}

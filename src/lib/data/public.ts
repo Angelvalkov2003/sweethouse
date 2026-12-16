@@ -13,6 +13,7 @@ import type {
   CakeOccasion,
   Category,
   CategoryWithProducts,
+  Dessert,
   EventItem,
   Faq,
   GalleryImage,
@@ -133,6 +134,7 @@ export const getCakeFlavors = cache(async (): Promise<Pick<CakeFlavor, "name" | 
 });
 
 export type HighlightCard = {
+  id: string;
   title: string;
   description: string | null;
   src: string;
@@ -144,7 +146,8 @@ export type HighlightCard = {
 /** Visible highlights whose date range includes today (Sofia). */
 export const getHighlights = cache(async (): Promise<HighlightCard[]> => {
   const db = getPublicSupabase();
-  const fallback = DEFAULT_HIGHLIGHTS.map((h) => ({
+  const fallback = DEFAULT_HIGHLIGHTS.map((h, i) => ({
+    id: `fallback-hl-${i}`,
     title: h.title,
     description: null,
     src: h.image.src,
@@ -162,6 +165,7 @@ export const getHighlights = cache(async (): Promise<HighlightCard[]> => {
   return ((data ?? []) as Highlight[])
     .filter((h) => (!h.starts_on || h.starts_on <= today) && (!h.ends_on || h.ends_on >= today))
     .map((h) => ({
+      id: h.id,
       title: h.title,
       description: h.description,
       src: h.image_url,
@@ -182,6 +186,17 @@ export const getFaqs = cache(async (): Promise<{ question: string; answer: strin
   }
   const rows = (data ?? []) as Faq[];
   return rows.length ? rows.map((r) => ({ question: r.question, answer: r.answer })) : [];
+});
+
+export const getDesserts = cache(async (): Promise<Dessert[]> => {
+  const db = getPublicSupabase();
+  if (!db) return [];
+  const { data, error } = await db.from("desserts").select("*").eq("is_visible", true).order("sort_order").order("name");
+  if (error) {
+    logError("desserts", error);
+    return [];
+  }
+  return (data ?? []) as Dessert[];
 });
 
 export const getUpcomingEvents = cache(async (): Promise<EventItem[]> => {
